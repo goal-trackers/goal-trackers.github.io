@@ -2039,3 +2039,24 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .lg-topbrand .wordmark { -webkit-text-stroke: 4px rgba(17,17,17,.85); paint-order: stroke fill; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
   .lg-topbrand .wm-o { filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 1px 6px rgba(0,0,0,.5)); }
 }
+
+/* ── Efek 1: parallax Beranda ── */
+.dash-hero { position: relative; isolation: isolate; }
+.dash-hero .px-text { position: relative; will-change: transform, opacity; flex: 1 1 0; min-width: 0; }
+.px-layer { position: absolute; inset: -30px -10px auto; height: 220px; z-index: -1; pointer-events: none; will-change: transform; }
+.px-layer span, .px-layer i { position: absolute; display: block; }
+.px-layer span { border-radius: 50%; filter: blur(2px); opacity: .55; }
+.px-l1 span:nth-child(1) { width: 240px; height: 240px; left: -60px; top: -70px; background: #F8CFE0; }
+.px-l1 span:nth-child(2) { width: 200px; height: 200px; right: 22%; top: -40px; background: #D5F0F7; }
+.px-l2 span:nth-child(1) { width: 90px; height: 90px; right: 8%; top: 40px; background: #CFF2D6; opacity: .7; }
+.px-l2 span:nth-child(2) { width: 60px; height: 60px; left: 38%; top: 120px; background: #E8D3F5; opacity: .7; }
+.px-l2 i { font-style: normal; font-size: 22px; opacity: .8; }
+.px-l2 i:nth-of-type(1) { right: 34%; top: 6px; } .px-l2 i:nth-of-type(2) { left: 52%; top: 70px; }
+[data-theme="dark"] .px-layer span { opacity: .14; }
+@media (max-width: 767px) { .px-l1 span:nth-child(1) { width: 170px; height: 170px; } .px-l1 span:nth-child(2) { width: 140px; height: 140px; right: -30px; } .px-l2 i:nth-of-type(1) { right: 8%; top: 0; } }
+/* ── Efek 2: kartu muncul bertahap ── */
+.rv { opacity: 0; transform: translateY(28px) scale(.985); }
+.rv.rv-in { opacity: 1; transform: none; transition: opacity .55s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } .px-layer, .dash-hero .px-text { transform: none !important; opacity: 1 !important; } }
+.dash .page-head > .px-layer { flex: none !important; width: auto !important; }
+@media (max-width: 767px) { .dash .dash-hero > .px-text { flex: 1 1 100%; width: 100%; } }
