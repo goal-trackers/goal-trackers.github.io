@@ -2104,3 +2104,4 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .dash-hero .search-pill input::placeholder { color: rgba(255,255,255,.8); }
 .dash-hero .search-pill:focus-within { background: rgba(255,255,255,.26) !important; border-color: #fff !important; }
 @media (min-width: 768px) { .dash .dash-hero > .dash-right { align-self: start; margin-top: 0 !important; } }
+@media (min-width: 768px) { .dh-photo::after { inset: -44px 4% -24px auto !important; transform: translateY(-24px); } }
