@@ -150,10 +150,8 @@ function renderDashboard() {
   $('#page-dashboard').innerHTML = `
   <div class="dash">
     <div class="dash-main">
-      <div class="page-head dash-hero">
-        <div class="px-layer px-l1" data-px="0.22" aria-hidden="true"><span></span><span></span></div>
-        <div class="px-layer px-l2" data-px="0.45" aria-hidden="true"><span></span><span></span><i>🎯</i><i>✨</i></div>
-        <div class="px-text"><p class="eyebrow">${greet}</p><h1>Halo, ${esc(me.nama)} <span class="h-ic" style="--c:#E8D3F5" aria-hidden="true"><i class="bi bi-house-heart"></i></span></h1>${motto('dash')}</div>
+      <div class="page-head">
+        <div><p class="eyebrow">${greet}</p><h1>Halo, ${esc(me.nama)} <span class="h-ic" style="--c:#E8D3F5" aria-hidden="true"><i class="bi bi-house-heart"></i></span></h1>${motto('dash')}</div>
         <div class="dash-right"><p class="eyebrow dash-date">${fmtLong(today())}</p>
         <form class="search-pill" data-form="dashSearch" role="search"><i class="bi bi-search"></i><input id="dashSearch" name="q" type="search" placeholder="Cari goal lalu tekan Enter…" aria-label="Cari goal"></form></div>
       </div>

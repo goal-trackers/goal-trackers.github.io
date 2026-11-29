@@ -363,7 +363,6 @@ function navigateTo(page, opts = {}) {
   renderPage(page);
   window.scrollTo(0, 0);
   closeSheet();
-  if (typeof Motion !== 'undefined') Motion.onPage();
 }
 function goBack() {
   // Selaraskan dengan riwayat browser: biarkan popstate yang merender halaman sebelumnya
@@ -626,45 +625,3 @@ function keepRows(root, fn) {
       if (a.left < b.left || a.right > b.right) e.scrollBy({ left: (a.left + a.width / 2) - (b.left + b.width / 2), behavior: 'smooth' }); }   // geser horizontal saja, halaman tidak ikut bergulir
   });
 }
-
-// ============================================================
-// GERAK HALUS: parallax di Beranda (efek 1) & kartu muncul bertahap di semua halaman (efek 2)
-// Mati otomatis bila perangkat memakai "kurangi animasi".
-// ============================================================
-const Motion = {
-  reduce: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches),
-  ticking: false, io: null,
-  SEL: '.card, .gcard, .stat, .insight, .harta-item',
-  // Efek 2: hanya saat pindah halaman (bukan setiap kali data disegarkan)
-  onPage() {
-    if (this.reduce || typeof IntersectionObserver !== 'function') return;
-    const page = document.querySelector('.page.active'); if (!page) return;
-    if (!this.io) this.io = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el = e.target; this.io.unobserve(el);
-      el.style.transitionDelay = Math.min(240, (el.__rvIdx || 0) * 60) + 'ms';
-      el.classList.add('rv-in');
-      setTimeout(() => { el.classList.remove('rv', 'rv-in'); el.style.transitionDelay = ''; }, 900);
-    }), { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
-    let i = 0;
-    page.querySelectorAll(this.SEL).forEach(el => {
-      if (el.closest('.rv') || el.closest('.sheet')) return;
-      const r = el.getBoundingClientRect();
-      el.__rvIdx = r.top < innerHeight ? i++ : 0;
-      el.classList.add('rv'); this.io.observe(el);
-    });
-    this.parallax();
-  },
-  // Efek 1: lapisan dekorasi Beranda bergerak lebih pelan dari halaman, salam ikut bergeser & memudar
-  parallax() {
-    this.ticking = false;
-    if (this.reduce || S.ui.page !== 'dashboard') return;
-    const hero = document.querySelector('.page.active .dash-hero'); if (!hero) return;
-    const y = Math.max(0, window.scrollY || 0), h = hero.offsetHeight || 200;
-    if (y > h * 3) return;
-    hero.querySelectorAll('[data-px]').forEach(el => { el.style.transform = `translate3d(0,${(y * Number(el.dataset.px)).toFixed(1)}px,0)`; });
-    const t = hero.querySelector('.px-text');
-    if (t) { const p = Math.min(1, y / (h * 1.4)); t.style.transform = `translate3d(0,${(y * 0.18).toFixed(1)}px,0)`; t.style.opacity = (1 - p * 0.85).toFixed(2); }
-  }
-};
-window.addEventListener('scroll', () => { if (!Motion.ticking) { Motion.ticking = true; requestAnimationFrame(() => Motion.parallax()); } }, { passive: true });
