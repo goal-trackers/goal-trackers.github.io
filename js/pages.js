@@ -152,8 +152,8 @@ function renderDashboard() {
     <div class="dash-main">
       <div class="page-head dash-hero">
         <div class="dh-photo" aria-hidden="true"></div><div class="dh-shade" aria-hidden="true"></div>
-        <div class="dh-text"><p class="eyebrow">${greet}</p><h1>Halo, ${esc(me.nama)} <span class="h-ic" style="--c:#E8D3F5" aria-hidden="true"><i class="bi bi-house-heart"></i></span></h1>${motto('dash')}</div>
-        <div class="dash-right"><p class="eyebrow dash-date">${fmtLong(today())}</p>
+        <div class="dh-text"><p class="eyebrow dh-date">${fmtLong(today())}</p><p class="eyebrow">${greet}</p><h1>Halo, ${esc(me.nama)} <span class="h-ic" style="--c:#E8D3F5" aria-hidden="true"><i class="bi bi-house-heart"></i></span></h1>${motto('dash')}</div>
+        <div class="dash-right">
         <form class="search-pill" data-form="dashSearch" role="search"><i class="bi bi-search"></i><input id="dashSearch" name="q" type="search" placeholder="Cari goal lalu tekan Enter…" aria-label="Cari goal"></form></div>
       </div>
       <div class="stats">
