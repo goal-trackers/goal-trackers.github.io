@@ -625,3 +625,24 @@ function keepRows(root, fn) {
       if (a.left < b.left || a.right > b.right) e.scrollBy({ left: (a.left + a.width / 2) - (b.left + b.width / 2), behavior: 'smooth' }); }   // geser horizontal saja, halaman tidak ikut bergulir
   });
 }
+
+// ============================================================
+// BERANDA: foto keluarga bergerak lebih pelan dari halaman (parallax),
+// salam & ayat ikut bergeser lalu memudar. Mati bila "kurangi animasi".
+// ============================================================
+const HeroFx = {
+  reduce: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches),
+  ticking: false,
+  frame() {
+    HeroFx.ticking = false;
+    if (HeroFx.reduce || S.ui.page !== 'dashboard') return;
+    const hero = document.querySelector('#page-dashboard .dash-hero'); if (!hero) return;
+    const h = hero.offsetHeight || 400, top = hero.getBoundingClientRect().top + window.scrollY;
+    const y = Math.max(0, (window.scrollY || 0) - Math.max(0, top - 80));
+    if (y > h * 1.5) return;
+    const ph = hero.querySelector('.dh-photo'), tx = hero.querySelector('.dh-text');
+    if (ph) ph.style.transform = `translate3d(0,${(y * 0.5).toFixed(1)}px,0)`;
+    if (tx) { tx.style.transform = `translate3d(0,${(y * 0.3).toFixed(1)}px,0)`; tx.style.opacity = Math.max(0, 1 - y / (h * 0.45)).toFixed(2); }
+  }
+};
+window.addEventListener('scroll', () => { if (!HeroFx.ticking) { HeroFx.ticking = true; requestAnimationFrame(HeroFx.frame); } }, { passive: true });

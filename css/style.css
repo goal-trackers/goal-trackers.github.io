@@ -2039,3 +2039,29 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .lg-topbrand .wordmark { -webkit-text-stroke: 4px rgba(17,17,17,.85); paint-order: stroke fill; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
   .lg-topbrand .wm-o { filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 1px 6px rgba(0,0,0,.5)); }
 }
+
+/* ── Beranda: foto keluarga bergerak (parallax) ── */
+.dash .dash-hero { position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: min(70vh, 600px); padding: 26px 22px 22px !important; margin-bottom: 18px; background: #8E8AEE; }
+.dh-photo { position: absolute; inset: -14% 0; z-index: -2; background: url('../img/beranda.webp?v=1') center 80% / cover no-repeat; will-change: transform; }
+.dh-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(40,30,100,.55) 0%, rgba(40,30,100,.1) 38%, rgba(0,0,0,0) 62%, rgba(0,0,0,.45) 100%); }
+.dash-hero .dh-text { position: relative; will-change: transform, opacity; text-shadow: 0 2px 14px rgba(0,0,0,.3); max-width: 640px; }
+.dash-hero .eyebrow, .dash-hero h1, .dash-hero .dash-date { color: #fff !important; }
+.dash-hero .ayat, .dash-hero .ayat * { color: #fff !important; background: transparent !important; border: 0 !important; }
+.dash-hero .ayat { padding: 0 !important; }
+.dash-hero .ayat-id { opacity: .92; }
+.dash-hero .dash-right { align-items: stretch; width: 100%; margin-top: auto !important; }
+.dash-hero .dash-right .dash-date { text-align: left; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
+.dash-hero .search-pill { background: rgba(255,255,255,.94) !important; color: #1B1B1B; box-shadow: 0 10px 26px rgba(0,0,0,.18); }
+.dash-hero .search-pill input { color: #1B1B1B; }
+@media (min-width: 768px) {
+  .dash .dash-hero { min-height: 440px; flex-direction: column !important; flex-wrap: nowrap !important; align-items: stretch !important; padding: 40px 44px 32px !important; }
+  .dh-photo { background: linear-gradient(90deg, #8E8AEE 0%, #8E8AEE 50%, rgba(142,138,238,0) 64%), linear-gradient(270deg, #8E8AEE 0%, #8E8AEE 3%, rgba(142,138,238,0) 10%), url('../img/beranda.webp?v=1') right 6% center / auto 100% no-repeat, #8E8AEE; }
+  .dh-shade { background: linear-gradient(90deg, rgba(40,30,110,.35) 0%, rgba(40,30,110,0) 55%); }
+  .dash-hero .dh-text { max-width: 52%; }
+  .dash-hero .dash-right { width: min(420px, 50%); flex: none !important; margin-top: auto !important; }
+  .dash .dash-hero > div:first-child { flex: none; }
+}
+[data-theme="dark"] .dash .dash-hero { background: #4b4796; }
+@media (prefers-reduced-motion: reduce) { .dh-photo, .dash-hero .dh-text { transform: none !important; opacity: 1 !important; } }
+.dash .dash-hero > .dash-right { flex: none !important; margin-top: auto !important; }
+.dash .dash-hero > .dh-text { flex: none !important; }
