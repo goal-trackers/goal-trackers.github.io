@@ -2105,3 +2105,15 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .dash-hero .search-pill:focus-within { background: rgba(255,255,255,.26) !important; border-color: #fff !important; }
 @media (min-width: 768px) { .dash .dash-hero > .dash-right { align-self: start; margin-top: 0 !important; } }
 @media (min-width: 768px) { .dash .dash-hero { min-height: 356px !important; } .dh-photo::after { top: auto !important; bottom: 0 !important; height: 440px !important; } }
+/* Beranda: foto keluarga tanpa latar asli (cutout) di atas latar ungu */
+.dash .dash-hero { background: radial-gradient(70% 90% at 78% 70%, #A9A6F5 0%, rgba(169,166,245,0) 70%), linear-gradient(160deg, #7C78E2 0%, #8E8AEE 55%, #9C99F2 100%) !important; }
+[data-theme="dark"] .dash .dash-hero { background: radial-gradient(70% 90% at 78% 70%, #5a56b8 0%, rgba(90,86,184,0) 70%), linear-gradient(160deg, #3f3b8a 0%, #4b4796 100%) !important; }
+.dh-photo { -webkit-mask-image: none !important; mask-image: none !important; background: url('../img/beranda-cut.webp?v=1') center bottom / contain no-repeat !important; filter: drop-shadow(0 16px 24px rgba(30,20,90,.3)); }
+.dh-photo::before, .dh-photo::after { content: none !important; }
+.dh-shade { background: linear-gradient(180deg, rgba(40,30,110,.25) 0%, rgba(40,30,110,0) 35%) !important; }
+@media (max-width: 767.98px) { .dh-photo { inset: 168px 8px 96px !important; } }
+@media (min-width: 768px) {
+  .dh-photo { inset: auto 5% 0 auto !important; top: auto !important; height: calc(100% - 88px); aspect-ratio: 973 / 1107; background-position: center bottom !important; }
+  .dh-shade { background: linear-gradient(90deg, rgba(40,30,110,.25) 0%, rgba(40,30,110,0) 50%) !important; }
+}
+@media (max-width: 767.98px) { .dh-photo { inset: 236px 8px 92px !important; -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%) !important; mask-image: linear-gradient(180deg, #000 88%, transparent 100%) !important; } .dash .dash-hero { min-height: 700px; } }
