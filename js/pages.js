@@ -153,12 +153,7 @@ function renderDashboard() {
       <div class="page-head dash-hero">
         <div class="dh-photo" aria-hidden="true"></div><div class="dh-shade" aria-hidden="true"></div>
         <svg class="dh-pattern" aria-hidden="true"><defs><pattern id="dhStar" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M22 2 L27 17 L42 22 L27 27 L22 42 L17 27 L2 22 L17 17 Z" fill="none" stroke="#fff" stroke-width="1.1"/><circle cx="22" cy="22" r="4" fill="none" stroke="#fff" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#dhStar)"/></svg>
-        <div class="dh-text"><p class="eyebrow dh-date">${fmtLong(today())}</p><p class="eyebrow">${greet}</p><h1>Halo, ${esc(me.nama)} <span class="h-ic" style="--c:#E8D3F5" aria-hidden="true"><i class="bi bi-house-heart"></i></span></h1>${motto('dash')}
-          <div class="dh-chips">
-            <button class="dh-chip" data-action="dashGo" data-status="live"><span>Total Goal</span><b>${live.length}</b></button>
-            <button class="dh-chip" data-action="dashGo" data-status="selesai"><span>Selesai</span><b>${done}</b></button>
-            <button class="dh-chip" data-action="dashGo" data-status="aktif"><span>Berjalan</span><b>${running}</b></button>
-          </div></div>
+        <div class="dh-text"><p class="eyebrow dh-date">${fmtLong(today())}</p><p class="eyebrow">${greet}</p><h1>Halo, ${esc(me.nama)} <span class="h-ic" style="--c:#E8D3F5" aria-hidden="true"><i class="bi bi-house-heart"></i></span></h1>${motto('dash')}</div>
         <div class="dash-right">
         <form class="search-pill" data-form="dashSearch" role="search"><i class="bi bi-search"></i><input id="dashSearch" name="q" type="search" placeholder="Cari goal lalu tekan Enter…" aria-label="Cari goal"></form></div>
       </div>

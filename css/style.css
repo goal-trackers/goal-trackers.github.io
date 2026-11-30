@@ -2153,3 +2153,4 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .dh-photo { top: 300px !important; }
   .dash .dash-hero { min-height: 650px !important; }
 }
+@media (max-width: 767.98px) { .dh-photo { top: 236px !important; } .dash .dash-hero { min-height: 590px !important; } }
