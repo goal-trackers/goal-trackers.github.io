@@ -365,8 +365,8 @@ function financeAgendaHtml() {
 function finExtraHtml() {
   const act = S.assets.filter(a => a.status === 'Aktif');
   const loans = S.loans.filter(l => l.status !== 'Lunas' && !loanInfo(l).done);
-  const rk = rekList().filter(g => ['RDPU', 'Dolar'].includes(rekJenis(g)));
-  const rdpu = rk.filter(g => rekJenis(g) === 'RDPU').reduce((s, g) => s + rekRp(g), 0);
+  const rk = rekList().filter(g => ['RDPU', 'RDPT', 'Dolar'].includes(rekJenis(g)));
+  const rdpu = rk.filter(g => ['RDPU', 'RDPT'].includes(rekJenis(g))).reduce((s, g) => s + rekRp(g), 0);
   const usd = rk.filter(isUsdRek).reduce((s, g) => s + rekUsd(g), 0), usdRp = rk.filter(isUsdRek).reduce((s, g) => s + rekRp(g), 0);
   const rkRow = rk.length ? `<div class="fin-row tiny"><span class="muted">Rekening</span><strong>± ${fmtVal(rdpu + usdRp, 'Rp')}</strong></div>` : '';
   const dd = (S.goals || []).filter(g => g.tipe_target === 'Finansial' && g.status !== 'Arsip' && !isRek(g) && (g.template === 'darurat' || g.kategori_id === 'cat-darurat' || /darurat/i.test(g.judul || '')));
@@ -541,6 +541,7 @@ function arahkanKupon(goalId, silent) {
 const REK_JENIS = {
   Bank: { ic: 'bi-bank', c: '#CFF2D6', ph: 'mis. BSI a.n. Ayah' },
   RDPU: { ic: 'bi-coin-rp', c: '#D5F0F7', ph: 'mis. RDPU Sucorinvest Money Market' },
+  RDPT: { ic: 'bi-graph-up-arrow', c: '#F8CFE0', ph: 'mis. RDPT Syariah Sucorinvest' },
   'E-Wallet': { ic: 'bi-phone', c: '#E8D3F5', ph: 'mis. GoPay / OVO / DANA' },
   Deposito: { ic: 'bi-safe2', c: '#FBEBB5', ph: 'mis. Deposito Mandiri 12 bln' },
   Dolar: { ic: 'bi-currency-dollar', c: '#E2F4E8', ph: 'mis. Tabungan Dolar BSI', usd: true },
@@ -571,7 +572,7 @@ const finSumHead = (main, extra, desc, btn = '') => `<div class="d-flex justify-
 function finRekHtml() {
   const list = rekList(), u = utamaGoal();
   const add = `<button class="btn btn-dark btn-sm" data-action="rekBaru"><i class="bi bi-plus-lg"></i> Tambah rekening</button>`;
-  const intro = `<p class="tiny muted mb-0" style="max-width:640px">Rekening bank, RDPU, e-wallet, deposito & tabungan dolar. Bukan target — saldo terus bertambah. Satu rekening bisa dipilih sebagai penerima kupon investasi otomatis.</p>`;
+  const intro = `<p class="tiny muted mb-0" style="max-width:640px">Rekening bank, RDPU, RDPT, e-wallet, deposito & tabungan dolar. Bukan target — saldo terus bertambah. Satu rekening bisa dipilih sebagai penerima kupon investasi otomatis.</p>`;
   if (!list.length) return `<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">${intro}${add}</div>
     <div class="card">${emptyHtml('bi-bank', 'Belum ada rekening. Tambahkan rekening bank, RDPU, e-wallet, deposito atau tabungan dolar.', add)}</div>`;
   const ym = today().slice(0, 7), ids = new Set(list.map(g => g.goal_id));
