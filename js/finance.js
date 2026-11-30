@@ -218,7 +218,7 @@ function tplMetaFromForm(f) {
   let m = {}; try { m = JSON.parse(raw || '{}') || {}; } catch (e) { m = {}; }
   const r = f.rek_tujuan && f.tipe_target && f.tipe_target.value === 'Finansial' ? f.rek_tujuan.value : '';
   if (r) m.rek = r; else delete m.rek;
-  if (ex) { const old = parseMeta(ex.meta); if (old.itin) m.itin = old.itin; }   // itinerary tidak hilang saat goal diedit
+  if (ex) { const old = parseMeta(ex.meta); ['itin', 'prep'].forEach(k => { if (old[k]) m[k] = old[k]; }); }   // itinerary & persiapan tidak hilang saat goal diedit
   return Object.keys(m).length ? JSON.stringify(m) : '';
 }
 /** Rekening tujuan setoran sebuah target tabungan (meta.rek), bila masih ada */
