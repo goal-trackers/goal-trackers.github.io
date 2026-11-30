@@ -548,6 +548,7 @@ const REK_JENIS = {
   Lainnya: { ic: 'bi-wallet2', c: '#FFE1C7', ph: 'mis. Celengan rumah' }
 };
 const REK_TARGET = 1e15;
+const rekLabel = j => j === 'Dolar' ? 'USD' : j;
 /** Rekening bersama boleh dihapus suami maupun istri (bukan hanya Admin) */
 const canDelRek = g => g.jenis === 'Bersama' ? true : g.pemilik_id === S.me.user_id;
 const isRek = g => { const m = parseMeta(g && g.meta); return !!(m.utama || m.rekening); };
@@ -590,7 +591,7 @@ function finRekHtml() {
       ${canDelRek(g) ? `<button class="btn btn-soft btn-sm rek-del" data-action="rekHapus" data-id="${g.goal_id}" aria-label="Hapus ${esc(g.judul)}"><i class="bi bi-trash3"></i> Hapus</button>` : ''}`;
   const cards = list.map(g => { const r = REK_JENIS[rekJenis(g)] || REK_JENIS.Lainnya, x = info(g);
     return `<div class="card tint fin-note rek-card has-more" style="--c:${r.c}">
-      <div class="tpl-row d-flex gap-2 align-items-center flex-wrap"><span class="chip tint tpl-tag" style="--c:${r.c}"><i class="bi ${r.ic}"></i> ${esc(rekJenis(g))}</span>${x.main ? '<span class="badge-s s-done"><i class="bi bi-star-fill"></i> Penerima kupon</span>' : ''}${cardMenuBtn(btns(g, true), g.judul)}</div>
+      <div class="tpl-row d-flex gap-2 align-items-center flex-wrap"><span class="chip tint tpl-tag" style="--c:${r.c}"><i class="bi ${r.ic}"></i> ${esc(rekLabel(rekJenis(g)))}</span>${x.main ? '<span class="badge-s s-done"><i class="bi bi-star-fill"></i> Penerima kupon</span>' : ''}${cardMenuBtn(btns(g, true), g.judul)}</div>
       <div class="d-flex align-items-center gap-3">
         ${rekIc(rekJenis(g), 52)}
         <div class="flex-grow-1" style="min-width:0">
@@ -604,7 +605,7 @@ function finRekHtml() {
     return `<div class="rek-row">
       ${rekIc(rekJenis(g))}
       <div class="flex-grow-1" style="min-width:0">
-        <div class="d-flex align-items-center gap-2 flex-wrap"><b>${esc(g.judul)}</b><span class="tiny muted">${esc(rekJenis(g))}</span>${x.main ? '<span class="badge-s s-done" style="padding:2px 8px;font-size:11px"><i class="bi bi-star-fill"></i> Penerima kupon utama</span>' : ''}</div>
+        <div class="d-flex align-items-center gap-2 flex-wrap"><b>${esc(g.judul)}</b><span class="tiny muted">${esc(rekLabel(rekJenis(g)))}</span>${x.main ? '<span class="badge-s s-done" style="padding:2px 8px;font-size:11px"><i class="bi bi-star-fill"></i> Penerima kupon utama</span>' : ''}</div>
         <div class="tiny muted">${x.linked.length ? `${x.linked.length} investasi mengirim kupon · ±${fmtShort(x.perBulan, 'Rp')}/bln` : 'Belum ada kupon yang diarahkan ke sini'}</div>
       </div>
       <div class="rek-saldo text-end">${isUsdRek(g) ? `${fmtUsd(rekUsd(g))}<small class="d-block muted fw-semibold">≈ ${fmtShort(rekRp(g), 'Rp')}${selisih(g)}</small>` : fmtShort(g.nilai_saat_ini, 'Rp')}</div>
@@ -639,7 +640,7 @@ function utamaCardHtml() {
     return `<div class="rek-row">
       ${rekIc(rekJenis(g))}
       <div class="flex-grow-1" style="min-width:0">
-        <div class="d-flex align-items-center gap-2 flex-wrap"><b>${esc(g.judul)}</b><span class="tiny muted">${esc(rekJenis(g))}</span>${main ? '<span class="badge-s s-done" style="padding:2px 8px;font-size:11px"><i class="bi bi-star-fill"></i> Penerima kupon utama</span>' : ''}</div>
+        <div class="d-flex align-items-center gap-2 flex-wrap"><b>${esc(g.judul)}</b><span class="tiny muted">${esc(rekLabel(rekJenis(g)))}</span>${main ? '<span class="badge-s s-done" style="padding:2px 8px;font-size:11px"><i class="bi bi-star-fill"></i> Penerima kupon utama</span>' : ''}</div>
         <div class="tiny muted">${linked.length ? `${linked.length} investasi mengirim kupon · ±${fmtShort(perBulan, 'Rp')}/bln` : 'Belum ada kupon yang diarahkan ke sini'}</div>
       </div>
       ${isUsdRek(g) ? (() => { const sel = rekRp(g) - Number(g.nilai_saat_ini || 0);
@@ -665,7 +666,7 @@ function openRekForm(id) {
   openSheet(g ? 'Edit Rekening' : 'Rekening Baru', `
   <form data-form="rekening" novalidate>
     <input type="hidden" name="goal_id" value="${g ? g.goal_id : ''}">
-    <div class="field"><span>Jenis</span><div class="chips chips-wrap">${Object.keys(REK_JENIS).map(k => `<label class="chip-btn cat-chip ${k === jenis ? 'on' : ''}"><input type="radio" name="jenis" value="${k}" class="visually-hidden" data-change="rekJenis" ${k === jenis ? 'checked' : ''}><span class="cat-ic" style="--c:${REK_JENIS[k].c}"><i class="bi ${REK_JENIS[k].ic}"></i></span>${k}</label>`).join('')}</div></div>
+    <div class="field"><span>Jenis</span><div class="chips chips-wrap">${Object.keys(REK_JENIS).map(k => `<label class="chip-btn cat-chip ${k === jenis ? 'on' : ''}"><input type="radio" name="jenis" value="${k}" class="visually-hidden" data-change="rekJenis" ${k === jenis ? 'checked' : ''}><span class="cat-ic" style="--c:${REK_JENIS[k].c}"><i class="bi ${REK_JENIS[k].ic}"></i></span>${rekLabel(k)}</label>`).join('')}</div></div>
     <label class="field"><span>Nama rekening</span><input name="nama" maxlength="60" required value="${esc(g ? g.judul : '')}" placeholder="${esc(REK_JENIS[jenis].ph)}"><em class="field-err"></em></label>
     ${g ? '' : `<label class="field"><span id="rekSaldoLbl">Saldo saat ini (${jenis === 'Dolar' ? 'USD' : 'Rp'}) <small>(opsional)</small></span><input name="saldo" inputmode="decimal" ${jenis === 'Dolar' ? '' : 'data-money'} placeholder="0"></label>`}
     <div id="rekKurs" class="mb-3" ${jenis === 'Dolar' ? '' : 'hidden'}>${kursInfoHtml()}<small class="d-block muted mt-1">Saldo disimpan dalam USD dan dinilai ke Rupiah dengan kurs hari ini.</small></div>
@@ -822,7 +823,7 @@ function openAssetForm(id) {
       <label class="field"><span>Kupon dibayar tiap tanggal</span><input name="tgl_kupon" type="number" min="1" max="31" data-input="assetCalc" value="${esc(a.tgl_kupon)}"></label>
     </div>
     <div id="kursBox" class="mb-3" ${isUsd(a) ? '' : 'hidden'}>${kursInfoHtml()}<small class="d-block muted mt-1">Bunga dolar dikonversi ke Rupiah dengan kurs ini saat dicatat ke tabungan.</small></div>
-    <label class="field"><span>Kupon bulanan masuk ke rekening / tabungan</span><select name="goal_tujuan_id"><option value="">— tidak diarahkan —</option>${goals.map(g => `<option value="${g.goal_id}" ${a.goal_tujuan_id === g.goal_id ? 'selected' : ''}>${isRek(g) ? esc(rekJenis(g)) + ' · ' : ''}${esc(g.judul)}${parseMeta(g.meta).utama ? ' ★' : ''}</option>`).join('')}</select>
+    <label class="field"><span>Kupon bulanan masuk ke rekening / tabungan</span><select name="goal_tujuan_id"><option value="">— tidak diarahkan —</option>${goals.map(g => `<option value="${g.goal_id}" ${a.goal_tujuan_id === g.goal_id ? 'selected' : ''}>${isRek(g) ? esc(rekLabel(rekJenis(g))) + ' · ' : ''}${esc(g.judul)}${parseMeta(g.meta).utama ? ' ★' : ''}</option>`).join('')}</select>
       <small>Setiap tanggal kupon, kupon bersih otomatis dicatat sebagai setoran ke tabungan ini.</small></label>
     <div class="grid-2">
       <label class="field"><span>Pemilik</span><select name="pemilik_id">${ownerOptions(a.pemilik_id)}</select></label>
