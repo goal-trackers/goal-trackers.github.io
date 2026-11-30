@@ -2131,3 +2131,25 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .rek-card .tpl-row .badge-s { margin-left: auto; white-space: nowrap; flex: none; }
 .rek-card .tpl-row .badge-s + .card-more { margin-left: 0; }
 @media (max-width: 420px) { .rek-card .tpl-row .badge-s { font-size: 11.5px; padding: 4px 9px; } }
+
+/* Beranda: pola bintang 8 tipis (memudar ke kanan) + ringkasan kaca */
+.dh-pattern { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .16; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.6) 35%, transparent 60%); mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.6) 35%, transparent 60%); }
+.dh-chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.dh-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 96px; padding: 10px 16px; border-radius: 16px; color: #fff; text-align: left;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); text-shadow: none; transition: background .15s; }
+.dh-chip:hover { background: rgba(255,255,255,.24); }
+.dh-chip span { font-size: 12px; opacity: .9; font-weight: 600; }
+.dh-chip b { font-size: 22px; font-weight: 800; line-height: 1.1; }
+@media (min-width: 768px) {
+  .dash .dash-hero > .dh-text { display: flex; flex-direction: column; align-self: stretch !important; }
+  .dh-chips { margin-top: auto; padding-top: 18px; }
+}
+@media (max-width: 767.98px) {
+  .dh-pattern { -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.5) 30%, transparent 50%); mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.5) 30%, transparent 50%); }
+  .dh-chips { gap: 8px; flex-wrap: nowrap; }
+  .dh-chip { min-width: 0; flex: 1 1 0; padding: 8px 12px; }
+  .dh-chip b { font-size: 18px; }
+  .dh-photo { top: 300px !important; }
+  .dash .dash-hero { min-height: 650px !important; }
+}
