@@ -2212,3 +2212,13 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .m-tools > .rail-stack { display: flex !important; flex-direction: row !important; gap: 10px; position: static !important; margin: 0 !important; flex: 0 0 auto; }
   .m-tools .view-rail { flex: 0 0 auto; margin: 0 !important; flex-direction: row !important; position: static !important; }
 }
+/* KPI: angka selalu muat di kotak; mobile jadi grid 2 kolom */
+.stats.kpi .stat { container-type: inline-size; min-width: 0; overflow: hidden; }
+.stats.kpi .stat b { font-size: clamp(20px, 15cqw, 34px) !important; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 767.98px) {
+  .stats.kpi { grid-auto-flow: row !important; grid-template-columns: 1fr 1fr !important; grid-auto-columns: auto !important; overflow: visible !important; gap: 10px !important; }
+  .stats.kpi .stat { padding: 14px 14px 16px !important; }
+  .stats.kpi .stat .k-ic { width: 32px; height: 32px; font-size: 15px; border-radius: 10px; margin-bottom: 12px; }
+  .stats.kpi .stat span { font-size: 13px !important; }
+  .stats.kpi .stat small { font-size: 11.5px; }
+}
