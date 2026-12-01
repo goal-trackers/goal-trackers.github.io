@@ -296,7 +296,7 @@ function renderDetail() {
 
   const kv = [
     ['Sisa', checklist ? `${fmtN(remain)} tugas` : fmtShort(remain, g.satuan)],
-    ['Sisa waktu', st === 'done' ? 'Selesai 🎉' : left >= 0 ? `${left} hari` : `Lewat ${-left} hari`],
+    ['Sisa waktu', st === 'done' ? 'Selesai' : left >= 0 ? `${left} hari` : `Lewat ${-left} hari`],
     ['Proyeksi tercapai', proj.done ? 'Sudah tercapai' : proj.eta ? fmtDate(proj.eta) + (proj.eta > g.tenggat ? ' <i class="bi bi-exclamation-triangle text-warn"></i>' : ' <i class="bi bi-check-circle text-ok"></i>') : 'Belum cukup data'],
     g.tipe_target === 'Finansial' && !proj.done ? ['Saran setoran', fmtShort(Math.ceil(monthlyNeed(g)), 'Rp') + '/bln'] : ['Rata-rata 30 hari', checklist ? `${fmtN(Math.round(proj.rate * 30))} tugas` : fmtShort(Math.round(proj.rate * 30 * 100) / 100, g.satuan)]
   ].map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join('');
@@ -317,7 +317,7 @@ function renderDetail() {
   const counts = REACTIONS.map(e => [e, reacts.filter(r => r.emoji === e).length]);
   const canReact = g.jenis === 'Bersama' || g.pemilik_id !== S.me.user_id;
   const lastReact = reacts.slice().sort((a, b) => String(b.dibuat_pada).localeCompare(String(a.dibuat_pada)))[0];
-  const reactCard = `<div class="card hc" style="--hc:#F8CFE0"><h3>Semangat <span aria-hidden="true">💌</span></h3>
+  const reactCard = `<div class="card hc" style="--hc:#F8CFE0"><h3>Semangat <i class="bi bi-envelope-heart hd-ic"></i></h3>
     <div class="react-bar">${counts.map(([e, n]) => canReact
       ? `<button class="react-btn" data-action="react" data-emoji="${e}" data-id="${g.goal_id}" aria-label="Kirim ${e}">${e}${n ? `<small>${n}</small>` : ''}</button>`
       : `<span class="react-btn">${e}${n ? `<small>${n}</small>` : '<small>0</small>'}</span>`).join('')}</div>

@@ -331,7 +331,7 @@ function extraDetailCards(g) {
         <p class="mb-2"><b style="font-size:20px">${fmtLong(g.tgl_pelaksanaan)}</b><br><span class="muted">${h > 0 ? 'H-' + h : h === 0 ? 'Hari ini!' : 'Sudah terlaksana ' + (-h) + ' hari lalu'}</span></p>
         ${canEdit(g) ? `<button class="btn btn-soft btn-sm" data-action="execDate" data-id="${g.goal_id}"><i class="bi bi-calendar-event"></i> Ubah tanggal</button>` : ''}</div>`;
     } else if (done) {
-      out += `<div class="card tint" style="--c:#CFF2D6"><h3>🎉 Dana terkumpul!</h3><p class="mb-3">Saatnya menetapkan tanggal pelaksanaan${tujuan}.</p>
+      out += `<div class="card tint" style="--c:#CFF2D6"><h3><i class="bi bi-stars hd-ic"></i>Dana terkumpul!</h3><p class="mb-3">Saatnya menetapkan tanggal pelaksanaan${tujuan}.</p>
         ${canEdit(g) ? `<button class="btn btn-dark btn-sm" data-action="execDate" data-id="${g.goal_id}"><i class="bi bi-calendar-plus"></i> Tetapkan tanggal</button>` : ''}</div>`;
     } else {
       out += `<div class="card"><h3><i class="bi bi-calendar-event hd-ic"></i>Tanggal Pelaksanaan</h3><p class="muted tiny mb-2">Ditetapkan setelah dana terkumpul. Sisa ${fmtShort(Math.max(0, g.nilai_target - g.nilai_saat_ini), 'Rp')} lagi.</p>
@@ -502,7 +502,7 @@ function finSavingsHtml(f) {
       ${rekTujuan(g) ? `<div class="tiny muted mt-2"><i class="bi bi-arrow-return-right"></i> Setoran masuk ke <b>${esc(rekTujuan(g).judul)}</b></div>` : ''}
       <div class="kv mt-3">
         <div><small>Sisa</small><b>${fmtShort(Math.max(0, g.nilai_target - g.nilai_saat_ini), 'Rp')}</b></div>
-        <div><small>${done ? (needsExecDate(g) ? 'Pelaksanaan' : 'Status') : 'Saran setoran'}</small><b>${done ? (needsExecDate(g) ? (g.tgl_pelaksanaan ? fmtDate(g.tgl_pelaksanaan) : 'Belum ditetapkan') : 'Tercapai 🎉') : fmtShort(Math.ceil(monthlyNeed(g)), 'Rp') + '/bln'}</b></div>
+        <div><small>${done ? (needsExecDate(g) ? 'Pelaksanaan' : 'Status') : 'Saran setoran'}</small><b>${done ? (needsExecDate(g) ? (g.tgl_pelaksanaan ? fmtDate(g.tgl_pelaksanaan) : 'Belum ditetapkan') : 'Tercapai') : fmtShort(Math.ceil(monthlyNeed(g)), 'Rp') + '/bln'}</b></div>
       </div>
       ${punyaPengeluaran(g) ? (() => { const a = anggaranInfo(g), lb = a.sisa < 0; return `<div class="kv mt-2"><div><small>Terpakai</small><b>${fmtShort(a.pakai, 'Rp')}</b></div><div><small>${lb ? 'Kelebihan' : 'Sisa anggaran'}</small><b style="color:${lb ? 'var(--red-ink)' : 'var(--green-ink,#1B7F3A)'}">${lb ? '−' : ''}${fmtShort(Math.abs(a.sisa), 'Rp')}</b></div></div>`; })() : ''}
     </div>`;
@@ -732,7 +732,7 @@ function finAssetsHtml() {
   const cards = list.map(a => {
     const i = assetInfo(a);
     const g = goalById(a.goal_tujuan_id);
-    const st = a.status !== 'Aktif' ? `<span class="badge-s s-done">${esc(a.status)} 🎉</span>` : `<span class="badge-s s-active">Aktif</span>`;
+    const st = a.status !== 'Aktif' ? `<span class="badge-s s-done"><i class="bi bi-check2-circle"></i> ${esc(a.status)}</span>` : `<span class="badge-s s-active">Aktif</span>`;
     const [afg, abg] = ASSET_BADGE[a.jenis] || ASSET_BADGE.Lainnya;
     return `<div class="card tint fin-note has-more" style="--c:${abg};--fg:${afg}">
       <div class="tpl-row d-flex gap-2 align-items-center"><span class="asset-logo" title="${esc(a.jenis)}">${assetBadgeSvg(a, 38)}</span>${st}${cardMenuBtn(`<button data-action="editAsset" data-id="${a.aset_id}"><i class="bi bi-pencil"></i> Edit</button><button class="danger" data-action="delAsset" data-id="${a.aset_id}"><i class="bi bi-trash3"></i> Hapus</button>`, a.nama)}</div>
@@ -758,7 +758,7 @@ function finAssetsHtml() {
     badge: a.status !== 'Aktif' ? `<span class="badge-s s-done" style="padding:2px 8px">${esc(a.status)}</span>` : '<span class="badge-s s-active" style="padding:2px 8px">Aktif</span>',
     sub: `${esc(a.jenis)} · ${isUsd(a) ? fmtUsd(a.nominal) + ' ≈ ' + fmtShort(nomRp(a), 'Rp') : fmtShort(a.nominal, 'Rp')} · ${isUsd(a) ? 'bunga' : 'kupon'} ${fmtShort(i.net, 'Rp')}/bln · ${i.k}/${i.n} bln`, pct: i.pct, right: Math.round(i.pct) + '%' }); }).join('')}</div>`;
   const u = utamaGoal();
-  const kuponInfo = `<div class="rek-hint mb-3"><i class="bi bi-arrow-return-right"></i> ${u ? `Kupon baru otomatis masuk ke <b>${esc(u.judul)}</b> ★` : 'Belum ada rekening penerima kupon.'}
+  const kuponInfo = `<div class="rek-hint mb-3"><i class="bi bi-arrow-return-right"></i> ${u ? `Kupon baru otomatis masuk ke <b>${esc(u.judul)}</b> <i class="bi bi-star-fill" style="color:#E0A800"></i>` : 'Belum ada rekening penerima kupon.'}
     <button class="link-btn" data-action="finTab" data-tab="rekening">${u ? 'Atur rekening' : 'Tambah rekening'}</button></div>`;
   const actA = S.assets.filter(a => a.status === 'Aktif');
   return `${finSumHead(`Total investasi aktif ${fmtVal(Math.round(actA.reduce((s, a) => s + nomRp(a), 0)), 'Rp')}`, `kupon bersih ${fmtVal(actA.reduce((s, a) => s + assetInfo(a).net, 0), 'Rp')}/bln`,
@@ -779,7 +779,7 @@ function finLoansHtml() {
           <div style="font-size:18px;font-weight:800">${esc(l.nama)}</div>
           <div class="tiny muted">${esc(ownerName(l.pemilik_id))} · ${esc(l.metode)}${Number(l.bunga_persen) ? ' ' + fmtN(l.bunga_persen) + '%/thn' : ''} · potong tgl ${esc(l.tgl_potong)}</div>
         </div>
-        <div class="loan-st">${i.done ? '<span class="badge-s s-done">Lunas 🎉</span>' : '<span class="badge-s s-active">Berjalan</span>'}</div>
+        <div class="loan-st">${i.done ? '<span class="badge-s s-done"><i class="bi bi-check2-circle"></i> Lunas</span>' : '<span class="badge-s s-active">Berjalan</span>'}</div>
         <div class="loan-pk"><b>${fmtVal(l.pokok, 'Rp')}</b> <span class="muted tiny">pokok</span></div>
       </div>
       <div class="kv mt-3">

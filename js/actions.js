@@ -25,7 +25,7 @@ function openGoalForm(g, preset = {}) {
   const catsOpt = activeCats().concat(S.categories.filter(c => c.aktif === 'Tidak' && c.kategori_id === d.kategori_id))
     .map(c => `<option value="${c.kategori_id}" ${c.kategori_id === d.kategori_id ? 'selected' : ''}>${esc(c.nama)}</option>`).join('');
   const lockJenis = g && g.jenis === 'Bersama' && g.pemilik_id !== S.me.user_id;
-  openSheet(isNew ? 'Goal Baru ✨' : 'Edit Goal', `
+  openSheet(isNew ? 'Goal Baru' : 'Edit Goal', `
   <form data-form="goal" novalidate>
     <input type="hidden" name="goal_id" value="${esc(d.goal_id)}">
     <input type="hidden" name="template" value="${esc(d.template || '')}">
@@ -140,7 +140,7 @@ function openProgressForm(goalId, tipe) {
   }
   g = g || list[0];
   S.ui.pendingPhoto = null;
-  openSheet(tipe === 'Finansial' ? 'Setor Tabungan 💰' : 'Catat Progres ✍️', `
+  openSheet(tipe === 'Finansial' ? 'Setor Tabungan' : 'Catat Progres', `
   <form data-form="progress" novalidate>
     ${goalId ? `<input type="hidden" name="goal_id" value="${g.goal_id}"><div class="row-item mb-3" style="box-shadow:none;background:var(--soft)"><span class="ic tint" style="--c:${esc(goalColor(g))}"><i class="bi ${esc(goalIcon(g))}"></i></span><span><b>${esc(g.judul)}</b><span class="sub">${isRek(g) ? 'Saldo ' + valueText(g) : valueText(g) + ' / ' + targetText(g)}</span></span>${isRek(g) ? '' : `<span class="pct">${pctInt(g)}%</span>`}</div>`
       : `<label class="field"><span>Goal</span><select name="goal_id" data-change="progGoal">${list.map(x => `<option value="${x.goal_id}">${esc(x.judul)} (${pctInt(x)}%)</option>`).join('')}</select></label>`}
@@ -264,7 +264,7 @@ const Actions = {
     const g = goalById(d.id); if (!g) return;
     if (!canEdit(g)) return toast('Hanya pemilik goal yang bisa menambah tugas.', 'error');
     const n = msOf(g.goal_id).length;
-    openSheet('Tambah Tugas ➕', `<form data-form="addTask" novalidate><input type="hidden" name="goal_id" value="${g.goal_id}">
+    openSheet('Tambah Tugas', `<form data-form="addTask" novalidate><input type="hidden" name="goal_id" value="${g.goal_id}">
       <div class="row-item mb-3" style="box-shadow:none;background:var(--soft)"><span class="ic tint" style="--c:${esc(goalColor(g))}"><i class="bi ${esc(catById(g.kategori_id).ikon || 'bi-check2-square')}"></i></span><div class="flex-grow-1" style="min-width:0"><b>${esc(g.judul)}</b><div class="tiny muted">${n} tugas saat ini</div></div></div>
       <label class="field"><span>Nama tugas</span><textarea name="judul" rows="2" maxlength="600" placeholder="Contoh: Lemari pakaian" required></textarea><em class="field-err"></em></label>
       <p class="tiny muted mt-1 mb-3">Bisa beberapa sekaligus — pisahkan dengan baris baru.</p>
@@ -280,7 +280,7 @@ const Actions = {
       ${ms.length ? `<div class="ck-sheet">${cardChecklist(g, 999).replace(/data-action="toggleMs"/g, 'data-action="checkToggle"')}</div>` : '<p class="muted">Belum ada tugas. Tambahkan lewat Edit goal.</p>'}
       <button type="button" class="btn btn-dark w-100 mt-3" data-action="closeSheet">Selesai</button>`;
     S.ui.ckGoal = g.goal_id;
-    openSheet('Catat Progres ✍️', body);
+    openSheet('Catat Progres', body);
   },
   checkToggle: (d) => { Actions.toggleMs(d); const m = S.milestones.find(x => x.milestone_id === d.id); if (m) Actions.checkProgress({ id: m.goal_id }); },
   quickAdd: () => openSheet('Tambah', `<div class="menu-list">
@@ -430,7 +430,7 @@ const Actions = {
     setBusy(el, true);
     try {
       const r = await api('backupData', S.token);
-      openSheet('Cadangan Dibuat ✅', `<p>${esc(r.name)}</p><div class="sheet-foot"><button class="btn btn-soft" data-action="closeSheet">Tutup</button><a class="btn btn-dark" href="${esc(r.url)}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Buka</a></div>`);
+      openSheet('Cadangan Dibuat', `<p>${esc(r.name)}</p><div class="sheet-foot"><button class="btn btn-soft" data-action="closeSheet">Tutup</button><a class="btn btn-dark" href="${esc(r.url)}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Buka</a></div>`);
     } catch (e) { e.auth ? handleAuthLost() : toast(e.message, 'error'); }
     setBusy(el, false);
   },
