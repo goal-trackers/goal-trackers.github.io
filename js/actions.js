@@ -609,7 +609,7 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { Outbox.flush(); pollNow(); } });
 window.addEventListener('online', () => { S.ui.offline = false; Outbox.flush(); });
-const onMq = () => { if (S.ui.page === 'goals') renderGoalList(); };
+const onMq = () => renderAll();
 if (mqWide.addEventListener) mqWide.addEventListener('change', onMq); else if (mqWide.addListener) mqWide.addListener(onMq);
 
 // ── Mulai ──

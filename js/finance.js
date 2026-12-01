@@ -1551,3 +1551,9 @@ Object.assign(Forms, {
     if (i >= 0) list[i] = p; else list.push(p);
     closeSheet(); prepSave_(g, list); toast(i >= 0 ? 'Persiapan diperbarui' : 'Persiapan ditambahkan 🎫'); }
 });
+
+/* Baris alat mobile ikut diterapkan saat halaman dirender langsung (bukan lewat renderPage) */
+(() => {
+  const _rf = renderFinance; renderFinance = function () { const r = _rf.apply(this, arguments); mobileTools('finance'); return r; };
+  const _rg = renderGoals; renderGoals = function () { const r = _rg.apply(this, arguments); mobileTools('goals'); return r; };
+})();

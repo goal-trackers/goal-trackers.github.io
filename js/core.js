@@ -378,10 +378,26 @@ function renderPage(page) {
   let pos = null;
   try { pos = id ? a.selectionStart : null; } catch (e) { }
   if (RENDER()[page]) RENDER()[page]();
+  mobileTools(page);
   if (id) {
     const el = document.getElementById(id);
     if (el) { el.focus(); try { if (pos !== null) el.setSelectionRange(pos, pos); } catch (e) { } }
   }
+}
+/** Mobile: tombol tambah (+ Goal Baru, + Tambah rekening, dst) satu baris horizontal dengan tombol tampilan/filter */
+function mobileTools(page) {
+  if (typeof mqWide !== 'undefined' && mqWide.matches) return;
+  const root = document.getElementById('page-' + page); if (!root) return;
+  root.querySelectorAll('.goals-layout').forEach(lay => {
+    const rail = lay.querySelector(':scope > .rail-stack, :scope > .view-rail'); if (!rail) return;
+    const btns = [...root.querySelectorAll('.btn.btn-dark')].filter(b => !b.closest('.card, .sheet, .goals-layout, .m-tools')
+      && (b.compareDocumentPosition(lay) & Node.DOCUMENT_POSITION_FOLLOWING));
+    const plus = btns.filter(b => b.querySelector('.bi-plus-lg, .bi-plus'));
+    const btn = plus[plus.length - 1]; if (!btn) return;
+    const row = document.createElement('div'); row.className = 'm-tools';
+    lay.parentNode.insertBefore(row, lay);
+    row.appendChild(btn); row.appendChild(rail);
+  });
 }
 function renderAll() {
   if (!S.me) return;
