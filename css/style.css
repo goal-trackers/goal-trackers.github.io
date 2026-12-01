@@ -2170,3 +2170,12 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 [data-theme="dark"] .hx-ic { background: color-mix(in srgb, var(--c) 90%, #000); }
 .hx-ic { vertical-align: middle !important; position: relative; top: -2px; width: 24px !important; height: 24px !important; margin: 0 5px 0 2px !important; }
 .hx-ic svg { display: block; }
+
+/* Pembuka HP: mulai dari ikon yang sama dengan layar pembuka Android, lalu menyusut & memudar */
+.op-icon { display: none; }
+.splash.opening .op-icon { display: grid !important; place-items: center; position: fixed; left: 50%; top: 50%; width: min(57vw, 300px); aspect-ratio: 1; margin: calc(min(57vw, 300px) / -2) 0 0 calc(min(57vw, 300px) / -2);
+  background: #fff; border-radius: 30%; z-index: 2; animation: opIconOut .6s cubic-bezier(.6,0,.4,1) .12s forwards; }
+.splash.opening .op-icon svg { width: 72%; height: 72%; }
+.splash.opening .op-stage { animation-delay: .2s; }
+@keyframes opIconOut { 0% { transform: scale(1); opacity: 1; } 60% { opacity: 1; } 100% { transform: scale(.14); opacity: 0; border-radius: 50%; } }
+@media (prefers-reduced-motion: reduce) { .splash.opening .op-icon { display: none; } }
