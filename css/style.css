@@ -2222,3 +2222,17 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .stats.kpi .stat span { font-size: 13px !important; }
   .stats.kpi .stat small { font-size: 11.5px; }
 }
+
+/* Ringkasan harta: total lalu item; desktop sebaris dengan pemisah titik, mobile satu per baris */
+.hx-sum { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; column-gap: 0; row-gap: 6px; }
+.hx-sum > span { display: inline-flex; align-items: center; white-space: nowrap; }
+.hx-sum > span + span::before { content: '·'; margin: 0 8px; opacity: .6; }
+.hx-it .hx-ic { margin-right: 6px; }
+@media (max-width: 767.98px) {
+  .fin-row:has(.hx-sum) { flex-wrap: wrap; row-gap: 8px; }
+  .hx-sum { display: contents; }
+  .hx-sum > span + span::before { content: none; }
+  .hx-sum .hx-tot { margin-left: auto; }
+  .hx-sum .hx-it { flex: 0 0 100%; }
+}
+.hx-sum .hx-ic { top: 0 !important; margin: 0 8px 0 0 !important; }
