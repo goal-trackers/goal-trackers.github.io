@@ -157,11 +157,11 @@ function renderDashboard() {
         <div class="dash-right">
         <form class="search-pill" data-form="dashSearch" role="search"><i class="bi bi-search"></i><input id="dashSearch" name="q" type="search" placeholder="Cari goal lalu tekan Enter…" aria-label="Cari goal"></form></div>
       </div>
-      <div class="stats">
-        <button class="stat tint" style="--c:#D5F0F7" data-action="dashGo" data-status="live" aria-label="Lihat semua goal"><b>${live.length}</b><span>Total Goal</span></button>
-        <button class="stat tint" style="--c:#CFF2D6" data-action="dashGo" data-status="selesai" aria-label="Lihat goal selesai"><b>${done}</b><span>Selesai</span>${done ? '<span class="pop" aria-hidden="true">🎉</span>' : ''}</button>
-        <button class="stat" data-action="dashGo" data-status="aktif" aria-label="Lihat goal berjalan"><b>${running}</b><span>Berjalan</span></button>
-        <div class="stat dashed"><b>${soon}</b><span>Tenggat ≤ 14 hari</span></div>
+      <div class="stats kpi">
+        <button class="stat tint" style="--c:#D5F0F7" data-action="dashGo" data-status="live" aria-label="Lihat semua goal"><i class="bi bi-bullseye k-ic"></i><b>${live.length}</b><span>Total Goal</span><small>Semua goal aktif</small><i class="bi bi-arrow-up-right k-go"></i></button>
+        <button class="stat tint" style="--c:#CFF2D6" data-action="dashGo" data-status="selesai" aria-label="Lihat goal selesai"><i class="bi bi-check2-circle k-ic"></i><b>${done}</b><span>Selesai</span><small>${live.length ? Math.round(done / live.length * 100) : 0}% dari total</small><i class="bi bi-arrow-up-right k-go"></i><i class="k-bar" style="--p:${live.length ? Math.round(done / live.length * 100) : 0}%"></i></button>
+        <button class="stat" data-action="dashGo" data-status="aktif" aria-label="Lihat goal berjalan"><i class="bi bi-graph-up-arrow k-ic"></i><b>${running}</b><span>Berjalan</span><small>Sedang dikejar</small><i class="bi bi-arrow-up-right k-go"></i></button>
+        <div class="stat dashed"><i class="bi bi-hourglass-split k-ic"></i><b>${soon}</b><span>Segera tenggat</span><small>Dalam 14 hari</small></div>
       </div>
       <div class="dash-two mt-3">
         <div class="insight"><h3><i class="bi bi-stars"></i> Insight Pintar</h3><ul>${insights().map(i => `<li style="--c:${i.c}">${esc(i.t)}</li>`).join('')}</ul></div>

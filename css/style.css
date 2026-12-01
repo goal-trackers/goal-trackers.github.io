@@ -2186,3 +2186,20 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .text-warn { color: #C77700; } .text-ok { color: var(--green); }
 .cele-card .cele-ic { width: 84px; height: 84px; margin: 0 auto 6px; border-radius: 50%; display: grid; place-items: center; background: #FBEBB5; color: #1B1B1B; font-size: 40px !important; line-height: 1; }
 .exp-ic .bi, .chip .bi { font-size: 1em; }
+
+/* KPI dashboard — kartu statistik bergaya profesional */
+.stats.kpi .stat { text-align: left !important; align-content: start !important; justify-items: start; gap: 0; padding: 16px 16px 18px !important; min-height: 0 !important; border-radius: 20px !important; }
+.stats.kpi .stat .k-ic { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-size: 17px; background: rgba(255,255,255,.75); color: #1B1B1B; margin-bottom: 14px; }
+.stats.kpi .stat:not(.tint) .k-ic { background: #F2F0EB; }
+.stats.kpi .stat.dashed .k-ic { background: var(--card); }
+.stats.kpi .stat b { justify-self: start !important; font-size: clamp(26px, 7vw, 34px) !important; }
+.stats.kpi .stat span { margin-top: 6px !important; font-size: 14px !important; font-weight: 700 !important; color: var(--text) !important; opacity: 1 !important; }
+.stats.kpi .stat small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); font-weight: 500; }
+.stats.kpi .stat.tint small { color: #1B1B1B; opacity: .55; }
+.stats.kpi .k-go { position: absolute; top: 16px; right: 16px; font-size: 15px; opacity: .4; transition: opacity .15s, transform .15s; }
+.stats.kpi button.stat:hover .k-go { opacity: .9; transform: translate(2px,-2px); }
+.stats.kpi button.stat::after { content: none !important; }
+.stats.kpi .k-bar { display: block; width: 100%; height: 5px; margin-top: 10px; border-radius: 99px; background: rgba(0,0,0,.08); position: relative; overflow: hidden; }
+.stats.kpi .k-bar::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--green); border-radius: inherit; }
+[data-theme="dark"] .stats.kpi .stat:not(.tint) .k-ic { background: #2A2A2C; color: var(--text); }
+[data-theme="dark"] .stats.kpi .stat.dashed .k-ic { background: #2A2A2C; }
