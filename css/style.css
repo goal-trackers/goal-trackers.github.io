@@ -2168,3 +2168,5 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 /* Ikon harta ringkas (garis, latar pastel bulat) di kartu Tabungan Target */
 .hx-ic { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: #1B1B1B; font-size: 12px; margin-right: 5px; vertical-align: -5px; }
 [data-theme="dark"] .hx-ic { background: color-mix(in srgb, var(--c) 90%, #000); }
+.hx-ic { vertical-align: middle !important; position: relative; top: -2px; width: 24px !important; height: 24px !important; margin: 0 5px 0 2px !important; }
+.hx-ic svg { display: block; }

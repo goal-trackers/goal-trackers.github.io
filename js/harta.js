@@ -57,12 +57,25 @@ function hartaSummary(list) {
 const qtyText = q => Object.keys(q).map(k => fmtQty(q[k], k)).join(' + ');
 
 // ── Ringkasan kecil untuk kartu finansial di beranda ──
+/** Ikon garis khusus harta (lebih sesuai daripada ikon umum) */
+const HX_SVG = (() => {
+  const w = d => `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const bar = '<path d="M6.5 8h11l3 9h-17z"/><path d="M9 11.5h6"/>';
+  return {
+    Emas: w(bar), Perak: w(bar),
+    Dinar: w('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5" stroke-dasharray="1.6 1.8"/><path d="M10.5 10v4h1.2a2 2 0 0 0 0-4z"/>'),
+    Tanah: w('<path d="M3 17l4.5-9 4 5 3-4L21 17z"/><path d="M3 20h18"/>'),
+    Rumah: w('<path d="M4 11l8-6.5 8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>'),
+    Kendaraan: w('<path d="M5 16V12l2-5h10l2 5v4"/><path d="M4 16h16"/><circle cx="7.5" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/>')
+  };
+})();
+
 function hartaExtraHtml() {
   const sum = hartaSummary(hartaOwned());
   const keys = Object.keys(HARTA).filter(k => sum[k]);
   if (!keys.length) return '';
   const total = keys.reduce((s, k) => s + (sum[k].nilai || 0), 0);
-  return `<div class="fin-row tiny"><span class="muted">Harta</span><strong>${total ? `± ${fmtShort(total, 'Rp')} · ` : ''}${keys.slice(0, 3).map(k => `<span class="hx-ic" style="--c:${HARTA[k].c}"><i class="bi ${HARTA[k].icon}"></i></span>` + qtyText(sum[k].qty)).join(' · ')}</strong></div>`;
+  return `<div class="fin-row tiny"><span class="muted">Harta</span><strong>${total ? `± ${fmtShort(total, 'Rp')} · ` : ''}${keys.slice(0, 3).map(k => `<span class="hx-ic" style="--c:${HARTA[k].c}">${HX_SVG[k] || `<i class="bi ${HARTA[k].icon}"></i>`}</span>` + qtyText(sum[k].qty)).join(' · ')}</strong></div>`;
 }
 
 // ── Ilustrasi batangan emas/perak (bukan foto/logo merek), ukuran mengikuti berat ──
