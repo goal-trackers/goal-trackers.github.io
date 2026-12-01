@@ -38,11 +38,11 @@ function renderReports() {
         <button class="btn btn-soft btn-sm" data-action="exportXlsx"><i class="bi bi-file-earmark-excel"></i> Excel</button>
         <button class="btn btn-dark btn-sm" data-action="exportPdf"><i class="bi bi-file-earmark-pdf"></i> PDF</button>
       </div></div>
-    <div class="stats mb-3">
-      <div class="stat tint" style="--c:#D5F0F7"><b>${logs.length}</b><span>Catatan progres</span></div>
-      <div class="stat tint" style="--c:#FFE1C7"><b>${fmtShort(saved, 'Rp')}</b><span>Tabungan periode ini</span></div>
-      <div class="stat tint" style="--c:#CFF2D6"><b>${ach}</b><span>Pencapaian</span></div>
-      <div class="stat dashed"><b>${Math.round(avg(S.goals.filter(g => g.status !== 'Arsip').map(goalPct)))}%</b><span>Rata-rata progres</span></div>
+    <div class="stats kpi mb-3">
+      <div class="stat tint" style="--c:#D5F0F7"><i class="bi bi-journal-check k-ic"></i><b>${logs.length}</b><span>Catatan progres</span><small>Pada periode ini</small></div>
+      <div class="stat tint" style="--c:#FFE1C7"><i class="bi bi-piggy-bank k-ic"></i><b>${fmtShort(saved, 'Rp')}</b><span>Tabungan</span><small>Masuk periode ini</small></div>
+      <div class="stat tint" style="--c:#CFF2D6"><i class="bi bi-trophy k-ic"></i><b>${ach}</b><span>Pencapaian</span><small>Milestone & target</small></div>
+      ${(() => { const rp = Math.round(avg(S.goals.filter(g => g.status !== 'Arsip').map(goalPct))) || 0; return `<div class="stat dashed"><i class="bi bi-speedometer2 k-ic"></i><b>${rp}%</b><span>Rata-rata progres</span><small>Semua goal aktif</small><i class="k-bar" style="--p:${Math.min(100, rp)}%"></i></div>`; })()}
     </div>
     <div class="report-grid">
       <div class="card"><h3>Progres per Kategori</h3><div class="chart-box"><canvas id="chCat" role="img" aria-label="Grafik progres per kategori"></canvas></div></div>
