@@ -4,27 +4,27 @@
 /* Kategori pengeluaran menyesuaikan jenis rencana */
 const PKAT_SET = {
   liburan: {
-    'Transportasi': { e: '✈️', c: '#D5F0F7' }, 'Penginapan': { e: '🏨', c: '#E8D3F5' }, 'Makan & minum': { e: '🍜', c: '#FFE1C7' },
-    'Tiket & wisata': { e: '🎟️', c: '#CFF2D6' }, 'Oleh-oleh': { e: '🎁', c: '#F8D3E3' }, 'Belanja': { e: '🛍️', c: '#FBEBB5' }, 'Lainnya': { e: '📌', c: '#E6E8EE' }
+    'Transportasi': { e: '<i class="bi bi-airplane"></i>', c: '#D5F0F7' }, 'Penginapan': { e: '<i class="bi bi-building"></i>', c: '#E8D3F5' }, 'Makan & minum': { e: '<i class="bi bi-cup-hot"></i>', c: '#FFE1C7' },
+    'Tiket & wisata': { e: '<i class="bi bi-ticket-perforated"></i>', c: '#CFF2D6' }, 'Oleh-oleh': { e: '<i class="bi bi-gift"></i>', c: '#F8D3E3' }, 'Belanja': { e: '<i class="bi bi-bag"></i>', c: '#FBEBB5' }, 'Lainnya': { e: '<i class="bi bi-pin-angle"></i>', c: '#E6E8EE' }
   },
   pendidikan: {
-    'Uang semester / SPP': { e: '🏫', c: '#D5F0F7' }, 'Uang pangkal': { e: '🎓', c: '#E8D3F5' }, 'Les / bimbel': { e: '📚', c: '#CFF2D6' },
-    'Ngaji / TPQ': { e: '🕌', c: '#FBEBB5' }, 'Buku & seragam': { e: '🎒', c: '#FFE1C7' }, 'Kegiatan & ujian': { e: '📝', c: '#F8D3E3' }, 'Lainnya': { e: '📌', c: '#E6E8EE' }
+    'Uang semester / SPP': { e: '<i class="bi bi-buildings"></i>', c: '#D5F0F7' }, 'Uang pangkal': { e: '<i class="bi bi-mortarboard"></i>', c: '#E8D3F5' }, 'Les / bimbel': { e: '<i class="bi bi-book"></i>', c: '#CFF2D6' },
+    'Ngaji / TPQ': { e: '<i class="bi bi-moon-stars"></i>', c: '#FBEBB5' }, 'Buku & seragam': { e: '<i class="bi bi-backpack"></i>', c: '#FFE1C7' }, 'Kegiatan & ujian': { e: '<i class="bi bi-pencil-square"></i>', c: '#F8D3E3' }, 'Lainnya': { e: '<i class="bi bi-pin-angle"></i>', c: '#E6E8EE' }
   },
   darurat: {
-    'Kesehatan': { e: '🏥', c: '#F8D3E3' }, 'Perbaikan rumah': { e: '🔧', c: '#FFE1C7' }, 'Kendaraan': { e: '🚗', c: '#D5F0F7' },
-    'Kebutuhan mendesak': { e: '⚡', c: '#FBEBB5' }, 'Keluarga': { e: '👨‍👩‍👧', c: '#E8D3F5' }, 'Lainnya': { e: '📌', c: '#E6E8EE' }
+    'Kesehatan': { e: '<i class="bi bi-hospital"></i>', c: '#F8D3E3' }, 'Perbaikan rumah': { e: '<i class="bi bi-tools"></i>', c: '#FFE1C7' }, 'Kendaraan': { e: '<i class="bi bi-car-front"></i>', c: '#D5F0F7' },
+    'Kebutuhan mendesak': { e: '<i class="bi bi-lightning-charge"></i>', c: '#FBEBB5' }, 'Keluarga': { e: '<i class="bi bi-people"></i>', c: '#E8D3F5' }, 'Lainnya': { e: '<i class="bi bi-pin-angle"></i>', c: '#E6E8EE' }
   },
   umum: {
-    'Pembayaran': { e: '💳', c: '#D5F0F7' }, 'Pembelian': { e: '🛒', c: '#CFF2D6' }, 'Biaya layanan': { e: '🧾', c: '#E8D3F5' },
-    'Transportasi': { e: '🚌', c: '#FFE1C7' }, 'Lainnya': { e: '📌', c: '#E6E8EE' }
+    'Pembayaran': { e: '<i class="bi bi-credit-card"></i>', c: '#D5F0F7' }, 'Pembelian': { e: '<i class="bi bi-cart"></i>', c: '#CFF2D6' }, 'Biaya layanan': { e: '<i class="bi bi-receipt"></i>', c: '#E8D3F5' },
+    'Transportasi': { e: '<i class="bi bi-bus-front"></i>', c: '#FFE1C7' }, 'Lainnya': { e: '<i class="bi bi-pin-angle"></i>', c: '#E6E8EE' }
   }
 };
 const PKAT_INFO = {
-  liburan:    { title: 'Catat Pengeluaran 🧾', btn: 'Catat pengeluaran', def: 'Makan & minum', ph: 'mis. Tiket pesawat PP, Hotel 3 malam, Bakso Malang', card: 'Catatan Pengeluaran', who: 'Dibayar oleh' },
-  pendidikan: { title: 'Catat Pembayaran 🎓', btn: 'Catat pembayaran', def: 'Uang semester / SPP', ph: 'mis. SPP semester ganjil, Les matematika Nov, Infaq ngaji', card: 'Catatan Pembayaran Pendidikan', who: 'Dibayar oleh' },
-  darurat:    { title: 'Catat Pemakaian Dana 🛟', btn: 'Catat pemakaian', def: 'Kesehatan', ph: 'mis. Rawat inap, Ganti ban, Perbaikan atap', card: 'Catatan Pemakaian Dana', who: 'Dibayar oleh' },
-  umum:       { title: 'Catat Pengeluaran 🧾', btn: 'Catat pengeluaran', def: 'Pembayaran', ph: 'mis. Pelunasan, DP, biaya admin', card: 'Catatan Pengeluaran', who: 'Dibayar oleh' }
+  liburan:    { title: 'Catat Pengeluaran', btn: 'Catat pengeluaran', def: 'Makan & minum', ph: 'mis. Tiket pesawat PP, Hotel 3 malam, Bakso Malang', card: 'Catatan Pengeluaran', who: 'Dibayar oleh' },
+  pendidikan: { title: 'Catat Pembayaran', btn: 'Catat pembayaran', def: 'Uang semester / SPP', ph: 'mis. SPP semester ganjil, Les matematika Nov, Infaq ngaji', card: 'Catatan Pembayaran Pendidikan', who: 'Dibayar oleh' },
+  darurat:    { title: 'Catat Pemakaian Dana', btn: 'Catat pemakaian', def: 'Kesehatan', ph: 'mis. Rawat inap, Ganti ban, Perbaikan atap', card: 'Catatan Pemakaian Dana', who: 'Dibayar oleh' },
+  umum:       { title: 'Catat Pengeluaran', btn: 'Catat pengeluaran', def: 'Pembayaran', ph: 'mis. Pelunasan, DP, biaya admin', card: 'Catatan Pengeluaran', who: 'Dibayar oleh' }
 };
 /** Jenis rencana: dari template, kategori, atau judul goal. */
 function pkProfile(g) {
@@ -78,7 +78,7 @@ function pengeluaranCardHtml(g) {
   }).join('');
   return `<div class="card hc" style="--hc:#FBEBB5">
     <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-2">
-      <h3 class="mb-0">${pkProfile(g) === 'pendidikan' ? '🎓' : pkProfile(g) === 'darurat' ? '🛟' : '🧾'} ${PKAT_INFO[pkProfile(g)].card}</h3>
+      <h3 class="mb-0"><i class="bi ${pkProfile(g) === 'pendidikan' ? 'bi-mortarboard' : pkProfile(g) === 'darurat' ? 'bi-life-preserver' : 'bi-receipt'} hd-ic"></i>${PKAT_INFO[pkProfile(g)].card}</h3>
 
     </div>
     <div class="mt-3"></div>

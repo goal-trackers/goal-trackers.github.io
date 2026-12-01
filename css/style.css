@@ -2179,3 +2179,10 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .splash.opening .op-stage { animation-delay: .2s; }
 @keyframes opIconOut { 0% { transform: scale(1); opacity: 1; } 60% { opacity: 1; } 100% { transform: scale(.14); opacity: 0; border-radius: 50%; } }
 @media (prefers-reduced-motion: reduce) { .splash.opening .op-icon { display: none; } }
+
+/* Ikon garis pengganti emoji */
+.hd-ic { margin-right: 8px; font-size: .95em; vertical-align: -1px; opacity: .85; }
+.ev-head .bi { margin-right: 4px; }
+.text-warn { color: #C77700; } .text-ok { color: var(--green); }
+.cele-card .cele-ic { width: 84px; height: 84px; margin: 0 auto 6px; border-radius: 50%; display: grid; place-items: center; background: #FBEBB5; color: #1B1B1B; font-size: 40px !important; line-height: 1; }
+.exp-ic .bi, .chip .bi { font-size: 1em; }

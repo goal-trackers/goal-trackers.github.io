@@ -353,7 +353,7 @@ function openHartaForm(id, jenis) {
   const h = (S.harta || []).find(x => x.harta_id === id) || { harta_id: uid(), jenis: HARTA[jenis] ? jenis : 'Emas', nama: '', jumlah: '', satuan: '', harga_beli: '', tgl_beli: today(), pemilik_id: '', lokasi: '', status: 'Dimiliki', tgl_jual: '', harga_jual: '', catatan: '' };
   if (!h.satuan) h.satuan = HARTA[h.jenis].satuan;
   const t = HARTA[h.jenis];
-  openSheet(id ? 'Edit Harta' : 'Harta Baru ' + t.emoji, `
+  openSheet(id ? 'Edit Harta' : 'Harta Baru', `
   <form data-form="harta" novalidate>
     <input type="hidden" name="harta_id" value="${esc(h.harta_id)}">
     <div class="field"><span>Jenis harta</span><div class="chips chips-wrap">
@@ -433,7 +433,7 @@ function submitHarta(f) {
 function openHargaForm(jenis) {
   const t = HARTA[jenis]; if (!t) return;
   if (t.susut) {
-    openSheet(`Penyusutan ${jenis} ${t.emoji}`, `
+    openSheet(`Penyusutan ${jenis}`, `
     <form data-form="hargaHarta"><input type="hidden" name="jenis" value="${jenis}">
       <p class="muted tiny">Taksiran harga jual = harga beli × (1 − penyusutan)<sup>usia</sup>. Di Indonesia, mobil Jepang populer (Avanza, Xenia, BR-V, dll) umumnya turun ±5–6% per tahun dalam harga jual ke dealer; mobil mewah/Eropa dan motor biasanya lebih cepat (10–15%). Cocokkan dengan harga bekas di OLX/Carmudi untuk tahun & tipe yang sama.</p>
       <label class="field"><span>Penyusutan per tahun (%)</span><input name="harga" inputmode="decimal" data-input="susutCalc" value="${fmtN(susutRate(jenis))}"></label>
@@ -444,7 +444,7 @@ function openHargaForm(jenis) {
     return;
   }
   const hp = hargaPasar(jenis);
-  openSheet(`Harga ${jenis} ${t.emoji}`, `
+  openSheet(`Harga ${jenis}`, `
   <form data-form="hargaHarta"><input type="hidden" name="jenis" value="${jenis}">
     <p class="muted tiny">Dipakai untuk menaksir nilai ${jenis.toLowerCase()} yang Anda miliki. Perbarui sesekali${jenis === 'Emas' ? ', mis. dari harga buyback Antam/Pegadaian hari ini' : ''}. Kosongkan untuk memakai harga beli.</p>
     <label class="field"><span>Harga per ${t.satuan} (Rp)</span><input name="harga" inputmode="numeric" data-money value="${hp ? fmtN(hp) : ''}" placeholder="${jenis === 'Emas' ? '1.500.000' : jenis === 'Tanah' ? '2.000.000' : '15.000'}"></label>

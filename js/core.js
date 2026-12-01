@@ -75,7 +75,7 @@ const avKey = a => AV_IC[a] ? a : (AV_LEGACY[a] || '');
 function avInner(u) { const k = avKey(u && u.avatar); return k ? `<i class="bi ${AV_IC[k][0]}" aria-hidden="true"></i>` : esc((u && u.avatar) || ((u && u.nama) || '?').charAt(0).toUpperCase()); }
 const REACTIONS = ['❤️', '🔥', '👏', '💪', '🎉', '🥰'];
 const STATE_LABEL = {
-  done: ['Selesai 👏', 's-done', 'Selesai'], active: ['Berjalan', 's-active', 'Berjalan'],
+  done: ['Selesai', 's-done', 'Selesai'], active: ['Berjalan', 's-active', 'Berjalan'],
   upcoming: ['Akan Datang ⏱', 's-upcoming', 'Akan Datang'], overdue: ['Terlambat', 's-overdue', 'Terlambat'],
   archived: ['Diarsipkan', 's-archived', 'Diarsipkan']
 };
@@ -561,7 +561,7 @@ function goalCard(g, o = {}) {
     ? `<button class="icon-btn sm" data-action="${g.tipe_target === 'Checklist' ? 'addTask' : 'logProgress'}" data-id="${g.goal_id}" aria-label="${g.tipe_target === 'Checklist' ? 'Tambah tugas ke' : 'Catat progres'} ${esc(g.judul)}" title="${g.tipe_target === 'Checklist' ? 'Tambah tugas' : 'Catat progres'}"><i class="bi bi-plus-lg"></i></button>` : '';
   return `<article class="gcard tint${o.featured ? ' featured' : ''}" style="--c:${esc(color)}" data-id="${g.goal_id}" aria-label="${esc(g.judul)}">
     ${corner}
-    ${o.featured ? '<span class="fx-note" aria-hidden="true">✨</span>' : ''}
+    ${o.featured ? '<span class="fx-note" aria-hidden="true"><i class="bi bi-stars"></i></span>' : ''}
     <span class="gc-cat"><i class="bi ${esc(cat.ikon)}"></i>${esc(cat.nama)} · ${owner}</span>
     <h3>${esc(g.judul)}</h3>
     ${g.deskripsi ? `<p class="clamp2">${esc(g.deskripsi)}</p>` : ''}

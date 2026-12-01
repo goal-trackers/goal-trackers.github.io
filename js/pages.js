@@ -174,7 +174,7 @@ function renderDashboard() {
           <button class="btn btn-mint btn-sm" data-action="logProgress" data-tipe="Finansial"><i class="bi bi-wallet2"></i> Setor tabungan</button>
         </div>` : `<div class="card">${emptyHtml('bi-wallet2', 'Belum ada target finansial.', '<button class="btn btn-dark btn-sm" data-action="newGoal" data-tipe="Finansial">Buat target tabungan</button>')}</div>`}
       </div>
-      <h2 class="sec-title">Goal Bersama <span aria-hidden="true">💞</span> <button class="link-btn ms-auto" data-action="nav" data-page="goals" data-tab="bersama">Lihat semua</button></h2>
+      <h2 class="sec-title">Goal Bersama <span class="h-ic" style="--c:#F8CFE0" aria-hidden="true"><i class="bi bi-people"></i></span> <button class="link-btn ms-auto" data-action="nav" data-page="goals" data-tab="bersama">Lihat semua</button></h2>
       ${shared.length ? `<div class="slider"><button type="button" class="slide-btn prev" data-slide="-1" aria-label="Geser ke kiri"><i class="bi bi-chevron-left"></i></button><div class="hscroll">${shared.map((g, i) => goalCard(g, { featured: i === 0 })).join('')}</div><button type="button" class="slide-btn next" data-slide="1" aria-label="Geser ke kanan"><i class="bi bi-chevron-right"></i></button></div>`
         : `<div class="card">${emptyHtml('bi-people', 'Belum ada goal bersama yang berjalan.', '<button class="btn btn-dark btn-sm" data-action="newGoal" data-jenis="Bersama">Buat goal bersama</button>')}</div>`}
       <div class="dash-two mt-2">
@@ -297,7 +297,7 @@ function renderDetail() {
   const kv = [
     ['Sisa', checklist ? `${fmtN(remain)} tugas` : fmtShort(remain, g.satuan)],
     ['Sisa waktu', st === 'done' ? 'Selesai 🎉' : left >= 0 ? `${left} hari` : `Lewat ${-left} hari`],
-    ['Proyeksi tercapai', proj.done ? 'Sudah tercapai' : proj.eta ? fmtDate(proj.eta) + (proj.eta > g.tenggat ? ' ⚠️' : ' ✅') : 'Belum cukup data'],
+    ['Proyeksi tercapai', proj.done ? 'Sudah tercapai' : proj.eta ? fmtDate(proj.eta) + (proj.eta > g.tenggat ? ' <i class="bi bi-exclamation-triangle text-warn"></i>' : ' <i class="bi bi-check-circle text-ok"></i>') : 'Belum cukup data'],
     g.tipe_target === 'Finansial' && !proj.done ? ['Saran setoran', fmtShort(Math.ceil(monthlyNeed(g)), 'Rp') + '/bln'] : ['Rata-rata 30 hari', checklist ? `${fmtN(Math.round(proj.rate * 30))} tugas` : fmtShort(Math.round(proj.rate * 30 * 100) / 100, g.satuan)]
   ].map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join('');
 
