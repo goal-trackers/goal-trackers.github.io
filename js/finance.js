@@ -1443,7 +1443,7 @@ Object.assign(Actions, {
       <label class="field"><span>Lokasi <small>(opsional)</small></span><input name="l" maxlength="80" value="${esc(a.l || '')}" placeholder="Contoh: Kota Batu"></label>
       <label class="field"><span>Catatan <small>(opsional)</small></span><input name="c" maxlength="100" value="${esc(a.c || '')}" placeholder="Contoh: tiket Rp 150 rb/orang"></label>
       <div class="d-flex gap-2 mt-2">${x >= 0 ? `<button type="button" class="btn btn-soft" data-action="itinDelAct" data-id="${g.goal_id}" data-i="${i}" data-x="${x}"><i class="bi bi-trash3"></i> Hapus</button>` : ''}<button class="btn btn-dark flex-grow-1" type="submit">Simpan</button></div></form>`);
-    setTimeout(() => { const n = $('#sheet [name=n]'); if (n && !n.value) n.focus(); }, 80); },
+    if (mqWide.matches) setTimeout(() => { const n = $('#sheet [name=n]'); if (n && !n.value) n.focus(); }, 80); },
   itinDelAct: d => { const g = goalById(d.id); if (!g) return; const days = itinOf(g), i = Number(d.i), x = Number(d.x);
     if (days[i] && days[i].a) days[i].a.splice(x, 1); closeSheet(); itinSave_(g, days); toast('Kegiatan dihapus'); }
 });

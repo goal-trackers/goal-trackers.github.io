@@ -272,7 +272,7 @@ const Actions = {
       <label class="field"><span>Nama tugas</span><textarea name="judul" rows="2" maxlength="600" placeholder="Contoh: Lemari pakaian" required></textarea><em class="field-err"></em></label>
       <p class="tiny muted mt-1 mb-3">Bisa beberapa sekaligus — pisahkan dengan baris baru.</p>
       <button class="btn btn-dark w-100" type="submit"><i class="bi bi-plus-lg"></i> Tambahkan</button></form>`);
-    setTimeout(() => { const i = $('#sheet [name=judul]'); if (i) i.focus(); }, 80);
+    if (mqWide.matches) setTimeout(() => { const i = $('#sheet [name=judul]'); if (i) i.focus(); }, 80); // mobile: jangan buka keyboard otomatis saat lembar masih beranimasi
   },
   /* Catat progres goal checklist: centang tugas langsung dari lembar ini */
   checkProgress: d => {
