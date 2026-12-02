@@ -2565,3 +2565,4 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .m-tools, .m-tools > .rail-stack { background: transparent !important; box-shadow: none !important; filter: none !important; }
   .m-tools .view-rail, .m-tools > .hx-back, .m-tools > .btn { box-shadow: none !important; filter: none !important; }
 }
+.hx-tiles .nk-tag { display: none !important; }
