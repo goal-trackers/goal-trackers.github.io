@@ -770,7 +770,7 @@ function finAssetsHtml() {
     ${S.assets.some(isUsd) ? `<div class="mb-3">${kursInfoHtml()}</div>` : ''}${kuponInfo}
     ${!list.length ? `<div class="card">${emptyHtml('bi-bank', 'Belum ada investasi tercatat.', '<button class="btn btn-dark btn-sm" data-action="newAsset">Tambah investasi pertama</button>')}</div>` : invTilesOrList(list, cards, rowsA)}`;
 }
-const INV_PH = { SR: 'img/ph/inv-sr.webp', ST: 'img/ph/inv-st.webp' };
+const INV_PH = { SR: 'img/ph/inv-sr.webp?v=2', ST: 'img/ph/inv-st.webp' };
 const INV_NAMA = { SR: 'Sukuk Ritel', ST: 'Sukuk Tabungan', ORI: 'Obligasi Ritel', SBR: 'Savings Bond Ritel', SBN: 'Surat Berharga Negara', Deposito: 'Deposito', Obligasi: 'Obligasi', USD: 'Tabungan USD', Lainnya: 'Investasi lain' };
 /** Investasi: kotak per jenis (seperti Harta); ketuk kotak untuk melihat seri-serinya */
 function invTilesOrList(list, cards, rowsA) {

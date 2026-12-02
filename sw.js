@@ -1,9 +1,9 @@
 /* Goal Trackers — service worker: membuat aplikasi bisa di-install & tampilan dasar tetap terbuka saat offline.
    Data (API Google Apps Script) TIDAK di-cache di sini; aplikasi sudah menyimpan snapshot data sendiri. */
-const CACHE = 'gt-shell-v1.10.307';
+const CACHE = 'gt-shell-v1.10.308';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
-const IMG_CACHE = 'gt-img-v3';   // gambar jarang berubah: disimpan permanen, dibuka dari cache (instan)
-const IMGS = ["img/ph/bonus.webp", "img/ph/darurat.webp", "img/ph/dinar.webp", "img/ph/emas2.webp", "img/ph/furniture.webp", "img/ph/insta360.webp", "img/ph/kendaraan.webp", "img/ph/inv-sr.webp", "img/ph/inv-st.webp", "img/ph/kopi.webp", "img/ph/liburan-des.webp", "img/ph/luar-negeri.webp", "img/ph/qurban.webp", "img/ph/sekolah2.webp", "img/ph/tanah.webp", "img/ph/umroh.webp"];
+const IMG_CACHE = 'gt-img-v4';   // gambar jarang berubah: disimpan permanen, dibuka dari cache (instan)
+const IMGS = ["img/ph/bonus.webp", "img/ph/darurat.webp", "img/ph/dinar.webp", "img/ph/emas2.webp", "img/ph/furniture.webp", "img/ph/insta360.webp", "img/ph/kendaraan.webp", "img/ph/inv-sr.webp?v=2", "img/ph/inv-st.webp", "img/ph/kopi.webp", "img/ph/liburan-des.webp", "img/ph/luar-negeri.webp", "img/ph/qurban.webp", "img/ph/sekolah2.webp", "img/ph/tanah.webp", "img/ph/umroh.webp"];
 self.addEventListener('install', e => { e.waitUntil(Promise.all([caches.open(CACHE).then(c => c.addAll(SHELL)), caches.open(IMG_CACHE).then(c => c.addAll(IMGS).catch(() => {}))]).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== IMG_CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
