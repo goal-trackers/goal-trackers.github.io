@@ -309,17 +309,27 @@ function renderGoalList() {
     box.innerHTML = `<div class="card">${emptyHtml('bi-search', S.ui.goalQuery ? 'Tidak ada goal yang cocok dengan pencarian.' : 'Belum ada goal di sini.', '<button class="btn btn-dark btn-sm" data-action="newGoal">Buat goal baru</button>')}</div>`;
     return;
   }
-  if (!mqWide.matches) { box.innerHTML = `<div class="nk-grid">${list.map(nookCard).join('')}</div>`; return; }
+  // Goal tabungan memakai kartu Tabungan & Rencana; goal lain memakai kartu biasa
+  const fin = list.filter(g => g.tipe_target === 'Finansial'), other = list.filter(g => g.tipe_target !== 'Finansial');
+  const finHtml = fin.length ? `<div class="gl-sec"><h3>Tabungan & Rencana <span class="n">${fin.length}</span></h3><span class="tiny muted">Terkumpul ${fmtShort(fin.reduce((s, g) => s + Number(g.nilai_saat_ini || 0), 0), 'Rp')} dari ${fmtShort(fin.reduce((s, g) => s + Number(g.nilai_target || 0), 0), 'Rp')}</span></div>
+    <div class="sv-grid">${fin.map(savingsCard).join('')}</div>` : '';
+  const head2 = fin.length && other.length ? `<div class="gl-sec mt-4"><h3>Goal lainnya <span class="n">${other.length}</span></h3></div>` : '';
+  const chart = fin.length && S.ui.goalTab !== 'selesai' ? `<div class="card mt-4"><h3>Tren Tabungan 12 Bulan <span class="muted tiny">batang = setoran per bulan · garis = total terkumpul</span></h3><div class="chart-box"><canvas id="chFin" aria-label="Grafik tren tabungan per bulan" role="img"></canvas></div></div>` : '';
+  const after = () => { if (chart && typeof withChart === 'function') withChart(() => drawTrend('chFin', savingsSeries(monthsBack(today().slice(0, 7), 12)))); };
+  if (!other.length) { box.innerHTML = finHtml + chart; after(); return; }
+  if (!mqWide.matches) { box.innerHTML = `${finHtml}${head2}<div class="nk-grid">${other.map(nookCard).join('')}</div>${chart}`; after(); return; }
+  const _list = list; list.length = 0; other.forEach(g => list.push(g));
+  const _wrap = html => { box.innerHTML = finHtml + head2 + html + chart; after(); };
   const v = S.ui.goalView;
-  if (v === 'list') { box.innerHTML = `<div class="glist">${list.map(rowItem).join('')}</div>`; return; }
-  if (v === 'grid') { box.innerHTML = `<div class="ggrid">${list.map(g => `<div class="m-item">${goalCard(g)}</div>`).join('')}</div>`; return; }
+  if (v === 'list') { _wrap(`<div class="glist">${list.map(rowItem).join('')}</div>`); return; }
+  if (v === 'grid') { _wrap(`<div class="ggrid">${list.map(g => `<div class="m-item">${goalCard(g)}</div>`).join('')}</div>`); return; }
   const featured = list.find(g => g.jenis === 'Bersama' && goalState(g) !== 'done');
   const item = g => `<div class="j-item">${goalCard(g, { featured: g === featured })}</div>`;
   if (mqWide.matches) {
     const left = list.filter((_, i) => i % 2 === 0), right = list.filter((_, i) => i % 2 === 1);
-    box.innerHTML = `<div class="journey"><div class="j-col">${left.map(item).join('')}</div><div class="j-col">${right.map(item).join('')}</div></div>`;
+    _wrap(`<div class="journey"><div class="j-col">${left.map(item).join('')}</div><div class="j-col">${right.map(item).join('')}</div></div>`);
   } else {
-    box.innerHTML = `<div class="journey">${list.map(item).join('')}</div>`;
+    _wrap(`<div class="journey">${list.map(item).join('')}</div>`);
   }
 }
 

@@ -383,7 +383,8 @@ function finExtraHtml() {
 // ============================================================
 function renderFinance() {
   const _hs = document.querySelector('#page-finance .harta-scroll'), _hp = _hs ? [_hs.scrollTop, _hs.scrollLeft, S.ui.hartaJenis] : null;
-  const tab = S.ui.finTab || 'tabungan';
+  if (!S.ui.finTab || S.ui.finTab === 'tabungan') S.ui.finTab = 'rekening';  // Tabungan & Rencana kini di halaman Goals
+  const tab = S.ui.finTab;
   const f = finSummary();
   const act = S.assets.filter(a => a.status === 'Aktif');
   const invest = act.reduce((s, a) => s + nomRp(a), 0);
@@ -391,7 +392,7 @@ function renderFinance() {
   const runLoans = S.loans.filter(l => l.status !== 'Lunas' && !loanInfo(l).done);
   const sisaPinjam = runLoans.reduce((s, l) => s + loanInfo(l).sisaBayar, 0);
   const cicilan = runLoans.reduce((s, l) => s + loanInfo(l).c, 0);
-  const tabs = [['rekening', 'Rekening', rekList().length, 'bi-bank', '#E2F4E8'], ['tabungan', 'Tabungan & Rencana', f.count, 'bi-wallet2', '#CFF2D6'], ['investasi', 'Investasi', S.assets.length, 'bi-graph-up-arrow', '#D5F0F7'],
+  const tabs = [['rekening', 'Rekening', rekList().length, 'bi-bank', '#E2F4E8'], ['investasi', 'Investasi', S.assets.length, 'bi-graph-up-arrow', '#D5F0F7'],
     ['pinjaman', 'Pinjaman', S.loans.length, 'bi-credit-card', '#E8D3F5'], ['harta', 'Harta', hartaOwned().length, 'bi-gem', '#FBEBB5']]
     .map(([k, l, n, ic, c]) => `<button role="tab" aria-selected="${tab === k}" class="${tab === k ? 'on' : ''}" style="--tc:${c}" data-action="finTab" data-tab="${k}"><span class="tab-ic"><i class="bi ${ic}"></i></span>${l}<span class="n">${n}</span></button>`).join('');
   let body = '';
@@ -413,7 +414,7 @@ function renderFinance() {
   if (_hn && _hp && _hp[2] === S.ui.hartaJenis) { _hn.scrollTop = _hp[0]; _hn.scrollLeft = _hp[1]; }
 }
 /** Tampilan per tab (disimpan terpisah): Harta bawaan Daftar (tabel), lainnya Kartu */
-const finView = () => { const t = S.ui.finTab || 'tabungan'; S.ui.finViews = S.ui.finViews || {};
+const finView = () => { const t = S.ui.finTab || 'rekening'; S.ui.finViews = S.ui.finViews || {};
   return S.ui.finViews[t] || lsGet('gt_finview_' + t, t === 'harta' ? 'list' : 'grid'); };
 /** Pilihan tampilan (peta perjalanan / daftar / kartu) — dipakai semua tab Finansial */
 function viewRailHtml(extra = '') {
@@ -475,9 +476,8 @@ const finRow = o => `<button class="row-item${o.tint ? ' row-tint' : ''}" ${o.ac
       <span class="pbar sm mt-2"><span style="width:${Math.min(100, o.pct)}%"></span></span></span>
     <span class="pct">${o.right}</span>
   </button>`;
-function finSavingsHtml(f) {
-  const list = sortGoals(f.goals, 'tenggat');
-  const cards = list.map(g => {
+/** Kartu goal tabungan (gaya Tabungan & Rencana) — dipakai di halaman Goals */
+function savingsCard(g) {
     const done = goalState(g) === 'done';
     const m = parseMeta(g.meta);
     const gc = g.kategori_id && S.categories.find(c => c.kategori_id === g.kategori_id);
@@ -506,7 +506,10 @@ function finSavingsHtml(f) {
       </div>
       ${punyaPengeluaran(g) ? (() => { const a = anggaranInfo(g), lb = a.sisa < 0; return `<div class="kv mt-2"><div><small>Terpakai</small><b>${fmtShort(a.pakai, 'Rp')}</b></div><div><small>${lb ? 'Kelebihan' : 'Sisa anggaran'}</small><b style="color:${lb ? 'var(--red-ink)' : 'var(--green-ink,#1B7F3A)'}">${lb ? '−' : ''}${fmtShort(Math.abs(a.sisa), 'Rp')}</b></div></div>`; })() : ''}
     </div>`;
-  });
+}
+function finSavingsHtml(f) {
+  const list = sortGoals(f.goals, 'tenggat');
+  const cards = list.map(savingsCard);
   const cardArr = cards;
   return `${finSumHead(`Total tabungan terkumpul ${fmtVal(f.saved, 'Rp')}`, `setoran bulan ini ${fmtVal(f.month, 'Rp')}`, 'Target tabungan & rencana keluarga — liburan, sekolah anak, dana darurat, dll. Masing-masing punya target dan tenggat.', '<button class="btn btn-dark btn-sm" data-action="newGoal" data-tipe="Finansial"><i class="bi bi-plus-lg"></i> Target tabungan lain</button>')}
     ${list.length ? finLayout(cardArr, `<div class="glist">${list.map(rowItem).join('')}</div>`) : `<div class="card">${emptyHtml('bi-wallet2', 'Belum ada rencana tabungan. Klik “Target tabungan lain” di kanan atas untuk mulai.')}</div>`}
@@ -968,10 +971,10 @@ function loanRowsExport() {
 
 // ── Daftarkan aksi, form & input modul keuangan ──
 Object.assign(Actions, {
-  finTab: d => { S.ui.finTab = d.tab; renderFinance(); },
+  finTab: d => { if (d.tab === 'tabungan') { navigateTo('goals'); return; } S.ui.finTab = d.tab; renderFinance(); },
   finStat: d => { S.ui.finTab = d.tab; renderFinance();
     const t = document.querySelector('#page-finance .fin-tabbar'); if (t && t.getBoundingClientRect().top > innerHeight * .6) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
-  finView: d => { const t = S.ui.finTab || 'tabungan'; S.ui.finViews = S.ui.finViews || {}; S.ui.finViews[t] = d.view; lsSet('gt_finview_' + t, d.view); renderFinance(); },
+  finView: d => { const t = S.ui.finTab || 'rekening'; S.ui.finViews = S.ui.finViews || {}; S.ui.finViews[t] = d.view; lsSet('gt_finview_' + t, d.view); renderFinance(); },
   tplPick: d => tplPick(d.tpl || ''),
   newAsset: () => openAssetForm(),
   utamaBuat: () => {
@@ -1052,7 +1055,7 @@ Object.assign(Actions, {
   execClear: d => setExecDate(d.id, '')
 });
 const _navOrig = Actions.nav;
-Actions.nav = (d, el, e) => { if (d.fintab) S.ui.finTab = d.fintab; _navOrig(d, el, e); };
+Actions.nav = (d, el, e) => { if (d.fintab === 'tabungan') { S.ui.goalTab = 'semua'; navigateTo('goals'); return; } if (d.fintab) S.ui.finTab = d.fintab; _navOrig(d, el, e); };
 Object.assign(Changes, {
   assetJenis: el => {
     const f = el.form, usd = el.value === 'USD';
@@ -1324,14 +1327,14 @@ Actions.openGoal = d => { const g = goalById(d.id); if (g && isRek(g)) { S.ui.fi
 /* ── Menu dropdown Finansial di navbar: Rekening · Tabungan & Rencana · Investasi · Pinjaman · Harta ── */
 function finMenuItems() {
   const f = finSummary();
-  return [['rekening', 'Rekening', rekList().length, 'bi-bank', '#E2F4E8'], ['tabungan', 'Tabungan & Rencana', f.count, 'bi-wallet2', '#CFF2D6'],
+  return [['rekening', 'Rekening', rekList().length, 'bi-bank', '#E2F4E8'],
     ['investasi', 'Investasi', S.assets.length, 'bi-graph-up-arrow', '#D5F0F7'], ['pinjaman', 'Pinjaman', S.loans.length, 'bi-credit-card', '#E8D3F5'],
     ['harta', 'Harta', hartaOwned().length, 'bi-gem', '#FBEBB5']];
 }
 function closeFinMenu() { const m = document.getElementById('finMenu'); if (m) m.remove(); document.querySelectorAll('[data-action=finMenu]').forEach(b => b.setAttribute('aria-expanded', 'false')); }
 function openFinMenu(btn) {
   if (document.getElementById('finMenu')) { closeFinMenu(); return; }
-  const cur = S.ui.page === 'finance' ? (S.ui.finTab || 'tabungan') : '';
+  const cur = S.ui.page === 'finance' ? (S.ui.finTab || 'rekening') : '';
   const m = document.createElement('div');
   m.id = 'finMenu'; m.className = 'fin-menu'; m.setAttribute('role', 'menu');
   m.innerHTML = finMenuItems().map(([k, l, n, ic, c]) => `<button role="menuitem" class="${cur === k ? 'on' : ''}" data-action="finGo" data-tab="${k}"><span class="tab-ic" style="--tc:${c}"><i class="bi ${ic}"></i></span><span class="flex-grow-1 text-start">${l}</span><span class="n">${n}</span></button>`).join('');
@@ -1344,7 +1347,7 @@ function openFinMenu(btn) {
 }
 Object.assign(Actions, {
   finMenu: (d, el) => openFinMenu(el),
-  finGo: d => { closeFinMenu(); S.ui.finTab = d.tab; if (S.ui.page === 'finance') renderFinance(); else navigateTo('finance');
+  finGo: d => { closeFinMenu(); if (d.tab === 'tabungan') { S.ui.goalTab = 'semua'; navigateTo('goals'); return; } S.ui.finTab = d.tab; if (S.ui.page === 'finance') renderFinance(); else navigateTo('finance');
     const on = document.querySelector('#page-finance .fin-secs .on'), row = on && on.parentElement; if (row) { const r = on.getBoundingClientRect(), rr = row.getBoundingClientRect(); if (r.left < rr.left || r.right > rr.right) row.scrollLeft += r.left - rr.left - 16; } }
 });
 document.addEventListener('click', e => { if (!e.target.closest('#finMenu, [data-action=finMenu]')) closeFinMenu(); }, true);
