@@ -2622,3 +2622,7 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .inv-tile .nk-thumb { background: transparent !important; }
 .inv-big svg, .inv-big img, .inv-big .asset-img { width: 92px !important; height: 92px !important; }
 .hx-tiles .nk-card.inv-tile[style*="--c"] .nk-thumb { background: transparent !important; }
+.hx-tiles .nk-card.inv-tile .nk-thumb.inv-logo { background: transparent !important; padding: 0; }
+.inv-logo img { width: 100%; height: 100%; object-fit: contain; }
+.hx-tiles .nk-card.inv-tile .nk-thumb.inv-logo { position: relative; overflow: hidden; }
+.inv-logo img { position: absolute; inset: 8px 6px; width: calc(100% - 12px); height: calc(100% - 16px); }
