@@ -2452,10 +2452,3 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .hx-back { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 999px; background: var(--card); font-weight: 700; font-size: 14px; margin-top: 14px; }
   #page-finance .hx-back ~ .goals-layout .board-tabs-wrap { display: none !important; }
 }
-/* Kartu mobile bergambar 3D (gaya katalog) */
-@media (max-width: 767.98px) {
-  .nk-card .nk-thumb { height: 128px; overflow: visible; }
-  .nk-thumb .fx-img { width: 104px; height: 104px; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(40,30,10,.22)); transform: translateY(2px); transition: transform .25s ease; }
-  .nk-card:active .fx-img { transform: translateY(-2px) scale(1.04); }
-  .nk-ring > span .fx-img { width: 62px; height: 62px; filter: drop-shadow(0 6px 8px rgba(40,30,10,.2)); }
-}

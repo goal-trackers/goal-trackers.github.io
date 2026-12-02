@@ -155,7 +155,7 @@ function nookCard(g) {
     const sub = `${valueText(g)}${targetText(g) ? ' dari ' + targetText(g) : ''}`;
     const plus = canLog(g) && st !== 'done' ? `<button class="nk-plus" data-action="${g.tipe_target === 'Checklist' ? 'addTask' : 'logProgress'}" data-id="${g.goal_id}" aria-label="Catat progres ${esc(g.judul)}"><i class="bi bi-plus-lg"></i></button>` : '';
     return `<article class="nk-card" data-action="openGoal" data-id="${g.goal_id}" aria-label="${esc(g.judul)}">
-      <div class="nk-thumb" style="--c:${esc(goalColor(g))}">${fxImg(goalIcon(g)) || `<i class="bi ${esc(goalIcon(g))}"></i>`}${g.jenis === 'Bersama' ? '<span class="nk-tag"><i class="bi bi-people"></i></span>' : ''}</div>
+      <div class="nk-thumb" style="--c:${esc(goalColor(g))}"><i class="bi ${esc(goalIcon(g))}"></i>${g.jenis === 'Bersama' ? '<span class="nk-tag"><i class="bi bi-people"></i></span>' : ''}</div>
       <h4>${esc(g.judul)}</h4><p>${sub}</p><p class="${st === 'overdue' ? 'nk-late' : ''}">${st === 'done' ? 'Selesai' : left >= 0 ? `Sisa ${left} hari` : `Lewat ${-left} hari`}</p>
       <div class="nk-foot"><b>${pctInt(g)}%</b><i class="nk-bar" style="--p:${Math.min(100, goalPct(g))}%"></i>${plus}</div></article>`;
   }
@@ -176,7 +176,7 @@ function nookHtml(live) {
     ${fav ? `<div class="nk-hero" data-action="openGoal" data-id="${fav.goal_id}">
       <div class="nk-hero-tx"><span class="nk-eyebrow">Goal unggulan</span><h3>${esc(fav.judul)}</h3><p>Sudah ${pctInt(fav)}% · ${dayDiff(today(), fav.tenggat) >= 0 ? `sisa ${dayDiff(today(), fav.tenggat)} hari` : 'lewat tenggat'}</p>
       ${canLog(fav) ? `<button class="nk-cta" data-action="${fav.tipe_target === 'Checklist' ? 'addTask' : 'logProgress'}" data-id="${fav.goal_id}">${fav.tipe_target === 'Finansial' ? 'Setor sekarang' : 'Catat progres'} <span><i class="bi bi-arrow-up-right"></i></span></button>` : ''}</div>
-      <div class="nk-ring" style="--p:${fp}%"><span style="--c:${esc(goalColor(fav))}">${fxImg(goalIcon(fav)) || `<i class="bi ${esc(goalIcon(fav))}"></i>`}</span></div></div>` : ''}
+      <div class="nk-ring" style="--p:${fp}%"><span style="--c:${esc(goalColor(fav))}"><i class="bi ${esc(goalIcon(fav))}"></i></span></div></div>` : ''}
   </section>`;
 }
 function renderDashboard() {
