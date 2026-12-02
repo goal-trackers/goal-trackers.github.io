@@ -792,8 +792,8 @@ function invTilesOrList(list, cards, rowsA) {
   }
   const j = S.ui.invOpen, idx = list.map((a, i) => jenisOf(a) === j ? i : -1).filter(i => i >= 0);
   const sub = list.filter(a => jenisOf(a) === j), act = sub.filter(a => a.status === 'Aktif');
-  const head = `<button class="hx-back" data-action="invTutup" aria-label="Semua investasi"><i class="bi bi-arrow-left"></i> Semua investasi</button>
-    <div class="inv-head"><b>${esc(INV_NAMA[j] || j)}</b> <span class="muted tiny">${sub.length} seri · ${fmtShort(act.reduce((s, a) => s + nomRp(a), 0), 'Rp')} · kupon ${fmtShort(act.reduce((s, a) => s + assetInfo(a).net, 0), 'Rp')}/bln</span></div>`;
+  const head = `<div class="inv-head"><button class="inv-back" data-action="invTutup" aria-label="Semua investasi"><i class="bi bi-arrow-left"></i></button>
+    <div class="inv-ht"><b>${esc(INV_NAMA[j] || j)}</b><span>${sub.length} seri · ${fmtShort(act.reduce((s, a) => s + nomRp(a), 0), 'Rp')} · kupon ${fmtShort(act.reduce((s, a) => s + assetInfo(a).net, 0), 'Rp')}/bln</span></div></div>`;
   return head + finLayout(idx.map(i => cards[i]), invRows(sub));
 }
 function invRows(list) {
