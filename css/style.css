@@ -2526,3 +2526,8 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 }
 .nk-thumb.has-ph { position: relative; }
 @media (max-width: 767.98px) { #page-finance .bt-board > .bt-sum { padding-top: 4px !important; } #page-finance .bt-board > .ggrid { padding-top: 10px !important; } }
+@media (max-width: 767.98px) {
+  .m-tools > .hx-back { flex: 0 0 auto; width: 48px; height: 48px; padding: 0; margin: 0 !important; justify-content: center; border-radius: 50%; font-size: 19px; background: #1B1B1B; color: #fff; }
+  [data-theme="dark"] .m-tools > .hx-back { background: #F2F2F0; color: #111; }
+}
+@media (max-width: 767.98px) { #page-finance:has(.m-tools > .hx-back) .board-tabs-wrap { display: none !important; } }

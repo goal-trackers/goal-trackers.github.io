@@ -413,7 +413,10 @@ function mobileTools(page) {
     const btn = plus[plus.length - 1]; if (!btn) return;
     const row = document.createElement('div'); row.className = 'm-tools';
     lay.parentNode.insertBefore(row, lay);
-    row.appendChild(btn); row.appendChild(rail);
+    const back = root.querySelector('.hx-back');
+    if (back) { back.innerHTML = '<i class="bi bi-arrow-left"></i>'; back.setAttribute('aria-label', 'Semua harta'); row.appendChild(back); btn.remove(); }
+    else row.appendChild(btn);
+    row.appendChild(rail);
   });
 }
 function renderAll() {
