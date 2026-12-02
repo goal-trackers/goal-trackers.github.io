@@ -2291,3 +2291,16 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   [data-theme="dark"] .bottom-nav button.active i, [data-theme="dark"] .bottom-nav button.active .nav-logo { color: #111; }
 }
 @media (max-width: 767.98px) { :root:not([data-theme="dark"]) { --bg: #EFEBE5; } }
+
+/* Beranda mobile tanpa foto: header salam ringkas */
+@media (max-width: 767.98px) {
+  #page-dashboard .dash-hero { display: none !important; }
+  .nook { margin-top: 6px; }
+  .nk-greet { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .nk-greet .avatar { width: 50px !important; height: 50px !important; flex: 0 0 auto; font-size: 20px; }
+  .nk-gt { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+  .nk-gt span { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nk-gt b { font-size: 19px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nk-add.lg { width: 50px; height: 50px; font-size: 21px; }
+  .nk-filter { width: 40px; height: 40px; border-radius: 50%; background: var(--bg); color: var(--text); display: grid; place-items: center; font-size: 17px; flex: 0 0 auto; }
+}
