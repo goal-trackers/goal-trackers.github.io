@@ -2532,3 +2532,6 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 }
 @media (max-width: 767.98px) { #page-finance:has(.m-tools > .hx-back) .board-tabs-wrap { display: none !important; } }
 @media (max-width: 767.98px) { #page-finance .fin-tabbar > .btn[data-action="newHarta"] { display: none !important; } }
+@media (max-width: 767.98px) {
+  .m-tools > .hx-back { background: var(--card) !important; color: var(--text) !important; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+}
