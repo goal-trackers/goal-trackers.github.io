@@ -158,7 +158,7 @@ function nookGridHtml(live) {
   }).join('');
 }
 function nookHtml(live) {
-  const act = live.filter(g => !['done', 'archived'].includes(goalState(g)));
+  const act = nookGoals(live);
   const fav = act.find(g => parseMeta(g.meta).unggulan) || sortGoals(act.filter(g => g.jenis === 'Bersama'), 'prioritas')[0] || act.slice().sort((a, b) => goalPct(b) - goalPct(a))[0];
   const c = S.ui.dashChip || 'semua';
   const chip = (k, ic, t) => `<button class="nk-chip${c === k ? ' on' : ''}" data-action="dashChip" data-k="${k}">${ic ? `<i class="bi ${ic}"></i>` : ''}${t}</button>`;
@@ -166,7 +166,7 @@ function nookHtml(live) {
   const me = S.me;
   return `<section class="nook" aria-label="Ringkasan goal">
     <div class="nk-ph"><div class="nk-ph-img" aria-hidden="true"></div>
-      <div class="nk-ph-top"><span>${fmtLong(today())}</span><button class="nk-ph-btn" data-action="nkFocusSearch" aria-label="Cari"><i class="bi bi-search"></i></button><button class="nk-ph-btn" data-action="nav" data-page="notifications" aria-label="Notifikasi"><i class="bi bi-bell"></i></button></div>
+      <div class="nk-ph-top"><span>${fmtLong(today())}</span><button class="nk-ph-btn" data-action="nav" data-page="notifications" aria-label="Notifikasi"><i class="bi bi-bell"></i></button></div>
       <div class="nk-ph-tx"><span>Assalamu'alaikum,</span><b>Keluarga ${esc(S.users.map(u => u.nama).join(' & '))}</b></div></div>
     <form class="nk-search" data-form="dashSearch" role="search"><i class="bi bi-search"></i><input name="q" type="search" placeholder="Cari goal, tabungan, harta…" aria-label="Cari goal"><button type="button" class="nk-add" data-action="quickAdd" aria-label="Tambah"><i class="bi bi-plus-lg"></i></button></form>
     <div class="nk-chips">${chip('semua', '', 'Semua')}${chip('bersama', 'bi-people', 'Bersama')}${chip('saya', 'bi-person', 'Saya')}${chip('pasangan', 'bi-heart', esc((partner() || {}).nama || 'Pasangan'))}</div>
@@ -174,8 +174,6 @@ function nookHtml(live) {
       <div class="nk-hero-tx"><span class="nk-eyebrow">Goal unggulan</span><h3>${esc(fav.judul)}</h3><p>Sudah ${pctInt(fav)}% · ${dayDiff(today(), fav.tenggat) >= 0 ? `sisa ${dayDiff(today(), fav.tenggat)} hari` : 'lewat tenggat'}</p>
       ${canLog(fav) ? `<button class="nk-cta" data-action="${fav.tipe_target === 'Checklist' ? 'addTask' : 'logProgress'}" data-id="${fav.goal_id}">${fav.tipe_target === 'Finansial' ? 'Setor sekarang' : 'Catat progres'} <span><i class="bi bi-arrow-up-right"></i></span></button>` : ''}</div>
       <div class="nk-ring" style="--p:${fp}%"><span style="--c:${esc(goalColor(fav))}"><i class="bi ${esc(goalIcon(fav))}"></i></span></div></div>` : ''}
-    <div class="nk-head"><h3>Goal berjalan</h3><button class="link-btn" data-action="nav" data-page="goals">Lihat semua</button></div>
-    <div class="nk-grid" id="nkGrid">${nookGridHtml(live)}</div>
   </section>`;
 }
 function renderDashboard() {
