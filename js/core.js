@@ -405,7 +405,19 @@ function renderPage(page) {
   }
 }
 /** Mobile: tombol tambah (+ Goal Baru, + Tambah rekening, dst) satu baris horizontal dengan tombol tampilan/filter */
+/** Kolom kartu (masonry) = jumlah yang benar-benar terisi, agar tidak ada kolom kosong di kanan */
+function fitCols(root) {
+  (root || document).querySelectorAll('.ggrid').forEach(g => {
+    const n = g.children.length, w = g.clientWidth; if (!n || !w) return;
+    const max = Math.max(1, Math.floor((w + 18) / (290 + 18)));
+    const cols = Math.ceil(n / Math.ceil(n / max));          // sebar rata: 6 kartu → 3+3, bukan 2+2+2+0
+    g.style.columnWidth = 'auto'; g.style.columnCount = cols;
+    g.style.maxWidth = n < max ? (cols * 460) + 'px' : '';    // 1–2 kartu jangan melar selebar layar
+  });
+}
+window.addEventListener('resize', () => fitCols());
 function mobileTools(page) {
+  fitCols(document.getElementById('page-' + page));
   if (typeof mqWide !== 'undefined' && mqWide.matches) return;
   const root = document.getElementById('page-' + page); if (!root) return;
   root.querySelectorAll('.goals-layout').forEach(lay => {
