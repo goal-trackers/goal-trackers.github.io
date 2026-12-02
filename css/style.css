@@ -2560,3 +2560,8 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .hd-t { display: inline-flex; align-items: center; }
 @media (max-width: 767.98px) { .nk-ph-img { inset: -40px 0 -60px !important; background-position: center bottom 90px !important; } }
 @media (max-width: 767.98px) { .nk-ph-img { -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 88%); mask-image: linear-gradient(180deg, #000 55%, transparent 88%); } }
+/* Mobile: hilangkan bayangan kotak di baris alat (terpotong jadi bayangan persegi) */
+@media (max-width: 767.98px) {
+  .m-tools, .m-tools > .rail-stack { background: transparent !important; box-shadow: none !important; filter: none !important; }
+  .m-tools .view-rail, .m-tools > .hx-back, .m-tools > .btn { box-shadow: none !important; filter: none !important; }
+}
