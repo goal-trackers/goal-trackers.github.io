@@ -2546,3 +2546,7 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   #page-finance .m-tools > .btn.m-plus, #page-finance .btn[data-action="rekBaru"], #page-finance .btn[data-action="newAsset"], #page-finance .btn[data-action="newLoan"],
   #page-finance .rail-add, #page-finance .hx-add { display: none !important; }
 }
+/* Pilihan tampilan dipindah ke Pengaturan → Tampilan */
+.view-rail:not(.rail-filter):not(.rail-add) { display: none !important; }
+.rail-stack:not(:has(> .view-rail:not([style*="none"]):is(.rail-filter, .rail-add))) { gap: 0; }
+@media (max-width: 767.98px) { #page-finance .m-tools:not(:has(.hx-back, .rail-filter)) { display: none !important; } }

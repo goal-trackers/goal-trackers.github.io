@@ -492,7 +492,8 @@ const Changes = {
   tblJenis: el => { S.ui.tblJenis = el.value; S.ui.tblPage = 1; renderReportTable(); },
   tblCat: el => { S.ui.tblCat = el.value; S.ui.tblPage = 1; renderReportTable(); },
   themeSel: el => applyTheme(el.value),
-  viewSel: el => { S.ui.goalView = el.value; lsSet(KEY.view, el.value); toast('Tampilan bawaan disimpan'); }
+  viewSel: el => { S.ui.goalView = el.value; lsSet(KEY.view, el.value); toast('Tampilan disimpan'); },
+  finViewSel: el => { const t = el.dataset.tab; S.ui.finViews = S.ui.finViews || {}; S.ui.finViews[t] = el.value; lsSet('gt_finview_' + t, el.value); toast('Tampilan disimpan'); }
 };
 
 const Inputs = {

@@ -289,7 +289,9 @@ function renderSettings() {
         <div class="seg">
           ${[['list', 'Daftar'], ['grid', 'Kartu']].map(([k, l]) => `<label><input type="radio" name="dview" value="${k}" data-change="viewSel" ${S.ui.goalView === k ? 'checked' : ''}><span>${l}</span></label>`).join('')}
         </div>
-        <p class="tiny muted mt-2 mb-0">Tampilan bawaan halaman Goals.</p></div>`,
+        <p class="tiny muted mt-2 mb-3">Tampilan halaman Goals.</p>
+        ${[['rekening', 'Rekening'], ['investasi', 'Investasi'], ['pinjaman', 'Pinjaman'], ['harta', 'Harta']].map(([t, l]) => { const cur = (v => v === 'journey' ? 'grid' : v)(lsGet('gt_finview_' + t, t === 'harta' ? 'list' : 'grid')); return `<div class="d-flex align-items-center justify-content-between gap-2 mb-2"><span class="tiny" style="font-weight:700">${l}</span><div class="seg">${[['list', 'Daftar'], ['grid', 'Kartu']].map(([k, n]) => `<label><input type="radio" name="fv_${t}" value="${k}" data-change="finViewSel" data-tab="${t}" ${cur === k ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div></div>`; }).join('')}
+        <p class="tiny muted mt-1 mb-0">Tampilan tiap bagian Finansial.</p></div>`,
     kategori: `<div class="card"><div class="d-flex justify-content-end mb-2"><button class="btn btn-dark btn-sm" data-action="catEdit" data-id=""><i class="bi bi-plus-lg"></i> Kategori baru</button></div>${cats}</div>`,
     template: typeof tplSettingsCard === 'function' ? tplSettingsCard() : '',
     satuan: `<div class="card">
