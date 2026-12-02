@@ -2550,3 +2550,7 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .view-rail:not(.rail-filter):not(.rail-add) { display: none !important; }
 .rail-stack:not(:has(> .view-rail:not([style*="none"]):is(.rail-filter, .rail-add))) { gap: 0; }
 @media (max-width: 767.98px) { #page-finance .m-tools:not(:has(.hx-back, .rail-filter)) { display: none !important; } }
+@media (max-width: 767.98px) {
+  .nk-ph-btn { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; color: #fff; font-size: 22px; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+  .nk-search { padding-right: 18px; }
+}
