@@ -252,6 +252,7 @@ function openCategoryForm(id) {
 // ============================================================
 const Actions = {
   setSec: d => { S.ui.setSec = d.sec || ''; renderSettings(); window.scrollTo({ top: 0 }); },
+  nkdLog: () => { const el = document.querySelector('#page-detail .dg-log'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
   dashChip: d => { S.ui.dashChip = d.k; document.querySelectorAll('.nk-chip').forEach(b => b.classList.toggle('on', b.dataset.k === d.k)); const el = document.getElementById('nkGrid'); if (el) el.innerHTML = nookGridHtml(S.goals.filter(g => g.status !== 'Arsip')); },
   dashGo: d => { S.ui.goalStatus = d.status; S.ui.goalTab = 'semua'; S.ui.goalCat = ''; S.ui.goalQuery = ''; navigateTo('goals'); },
   nav: d => { if (d.page === 'goals' && d.tab) { S.ui.goalTab = d.tab; S.ui.goalStatus = 'aktif'; } if (d.page === 'settings') S.ui.setSec = ''; if (d.page === 'finance') S.ui.finTab = 'rekening'; navigateTo(d.page); },
@@ -259,7 +260,7 @@ const Actions = {
   openGoal: d => { if (d.id) navigateTo('detail', { detailId: d.id }); },
   newGoal: d => openGoalForm(null, { jenis: d.jenis, tipe: d.tipe, tpl: d.tpl }),
   editGoal: d => { const g = goalById(d.id); if (g) openGoalForm(g); },
-  logProgress: d => openProgressForm(d.id, d.tipe),
+  logProgress: d => { openProgressForm(d.id, d.tipe); if (d.arah === '-1') { const r = document.querySelector('#sheet input[name=arah][value="-1"]'); if (r) r.checked = true; } },
   /* Tambah tugas baru ke goal checklist langsung dari kartu */
   addTask: d => {
     const g = goalById(d.id); if (!g) return;

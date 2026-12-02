@@ -375,7 +375,29 @@ function renderDetail() {
     </div>`;
   }).join('') : `<p class="muted tiny mb-0">${checklist ? 'Goal checklist dicatat lewat centang tugas di atas.' : 'Belum ada catatan progres.'}</p>`;
 
-  page.innerHTML = `
+  const fin = g.tipe_target === 'Finansial';
+  const third = fin && !proj.done ? ['Per bulan', fmtShort(Math.ceil(monthlyNeed(g)), 'Rp')] : ['Proyeksi', proj.done ? 'Tercapai' : proj.eta ? fmtDay(proj.eta) : 'Belum ada'];
+  const live = canLog(g) && st !== 'done';
+  const mainAct = checklist ? 'addTask' : 'logProgress';
+  const nkd = `<section class="nkd" aria-label="Ringkasan goal">
+    <div class="nkd-top"><button class="nkd-ib" data-action="back" aria-label="Kembali"><i class="bi bi-arrow-left"></i></button>
+      <div class="nkd-tt"><b>Detail goal</b><span>${g.jenis === 'Bersama' ? 'Goal bersama' : 'Goal ' + esc(userById(g.pemilik_id).nama)} · ${esc(cat.nama)}</span></div>
+      ${edit || canLog(g) ? `<button class="nkd-ib" data-action="goalMore" data-id="${g.goal_id}" aria-label="Opsi lainnya"><i class="bi bi-three-dots-vertical"></i></button>` : '<span class="nkd-ib ghost"></span>'}</div>
+    <div class="nkd-ringwrap"><div class="nkd-ring" style="--p:${Math.min(100, pct)}%"><div><b>${pctInt(g)}%</b><small>${checklist ? 'tercapai' : 'terkumpul'}</small></div></div>
+      <div class="nkd-side">${g.jenis === 'Bersama' ? ownerAvatars(g) : avatarHtml(userById(g.pemilik_id), 'sm')}</div></div>
+    <div class="nkd-card">
+      <div class="nkd-chips"><span class="nkd-chip"><i class="bi ${esc(goalIcon(g))}"></i>${esc(cat.nama)}</span><span class="nkd-chip"><i class="bi bi-flag"></i>${esc(g.prioritas)}</span>${priv ? '<span class="nkd-chip"><i class="bi bi-lock"></i>Privat</span>' : ''}<span class="badge-s ${cls}">${lbl}</span></div>
+      <h1>${esc(g.judul)}</h1>${g.deskripsi ? `<p class="nkd-desc">${esc(g.deskripsi)}</p>` : ''}
+      <div class="nkd-kv"><div><small>Tenggat</small><b>${fmtDay(g.tenggat)}</b></div><div><small>Sisa</small><b>${st === 'done' ? 'Selesai' : left >= 0 ? left + ' hari' : 'Lewat ' + (-left) + ' hr'}</b></div><div><small>${third[0]}</small><b>${third[1]}</b></div></div>
+      ${typeof anggaranBarHtml === 'function' ? `<div class="nkd-ang">${anggaranBarHtml(g)}</div>` : ''}
+      <div class="nkd-val"><div><small>${checklist ? 'Tugas selesai' : 'Terkumpul'}</small><b>${valueText(g)}${targetText(g) ? ` <span>/ ${targetText(g)}</span>` : ''}</b></div>
+        ${live && !checklist ? `<div class="nkd-step"><button data-action="logProgress" data-id="${g.goal_id}" data-arah="-1" aria-label="${fin ? 'Tarik' : 'Kurangi'}"><i class="bi bi-dash-lg"></i></button><span>${fin ? 'Tarik' : 'Ubah'}</span><button class="d" data-action="logProgress" data-id="${g.goal_id}" aria-label="${fin ? 'Setor' : 'Tambah'}"><i class="bi bi-plus-lg"></i></button></div>` : ''}</div>
+      <div class="nkd-acts"><button class="nkd-ib soft" data-action="nkdLog" aria-label="Lihat riwayat progres"><i class="bi bi-receipt"></i></button>
+        ${live ? `<button class="nkd-main" data-action="${mainAct}" data-id="${g.goal_id}">${checklist ? 'Tambah tugas' : fin ? 'Setor tabungan' : 'Catat progres'} <i class="bi bi-arrow-up-right"></i></button>` : `<button class="nkd-main" data-action="nkdLog">Lihat riwayat <i class="bi bi-arrow-down"></i></button>`}</div>
+    </div>
+  </section>`;
+
+  page.innerHTML = `${nkd}
     <button class="back" data-action="back"><i class="bi bi-arrow-left"></i> Kembali</button>
     <div class="hero tint" style="--c:${esc(color)}">
       <div class="hero-top">
@@ -399,7 +421,7 @@ function renderDetail() {
       </div>
     </div>
     ${(() => {
-      const ringkas = `<div class="card hc" style="--hc:#D5F0F7"><h3>Ringkasan</h3><div class="kv">${kv}</div></div>`;
+      const ringkas = `<div class="card hc dg-ringkas" style="--hc:#D5F0F7"><h3>Ringkasan</h3><div class="kv">${kv}</div></div>`;
       const msCard = `<div class="card hc" style="--hc:#E8D3F5"><h3>${checklist ? 'Daftar Tugas' : 'Milestone'} <span class="muted tiny">${ms.filter(m => m.status === 'Selesai').length}/${ms.length}</span></h3>${msHtml}</div>`;
       const riwayat = `<div class="card hc span3 span2 dg-log" style="--hc:#E6E6E1"><h3>Riwayat Progres <span class="muted tiny">${logs.length} catatan</span></h3>${logHtml}</div>`;
       if (typeof isLiburan_ === 'function' && isLiburan_(g)) {
