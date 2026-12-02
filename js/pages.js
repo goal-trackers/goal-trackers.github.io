@@ -135,6 +135,45 @@ function recentAchHtml() {
       <div class="ev-body">${esc(a.pesan)}</div></div>`;
   }).join('') + `<button class="link-btn" data-action="nav" data-page="celebrate">Lihat galeri perayaan →</button>`;
 }
+/** Beranda mobile gaya "nook": cari, chip, goal unggulan, grid goal berjalan (disembunyikan di desktop) */
+function nookGoals(live) {
+  const me = S.me.user_id, c = S.ui.dashChip || 'semua';
+  let l = live.filter(g => !['done', 'archived'].includes(goalState(g)));
+  if (c === 'bersama') l = l.filter(g => g.jenis === 'Bersama');
+  else if (c === 'saya') l = l.filter(g => g.jenis === 'Pribadi' && g.pemilik_id === me);
+  else if (c === 'pasangan') l = l.filter(g => g.jenis === 'Pribadi' && g.pemilik_id !== me);
+  return sortGoals(l, 'tenggat');
+}
+function nookGridHtml(live) {
+  const l = nookGoals(live);
+  if (!l.length) return `<div class="nk-empty">Belum ada goal berjalan di sini.</div>`;
+  return l.slice(0, 8).map(g => {
+    const st = goalState(g), left = dayDiff(today(), g.tenggat);
+    const sub = `${valueText(g)}${targetText(g) ? ' dari ' + targetText(g) : ''}`;
+    const plus = canLog(g) ? `<button class="nk-plus" data-action="${g.tipe_target === 'Checklist' ? 'addTask' : 'logProgress'}" data-id="${g.goal_id}" aria-label="Catat progres ${esc(g.judul)}"><i class="bi bi-plus-lg"></i></button>` : '';
+    return `<article class="nk-card" data-action="openGoal" data-id="${g.goal_id}" aria-label="${esc(g.judul)}">
+      <div class="nk-thumb" style="--c:${esc(goalColor(g))}"><i class="bi ${esc(goalIcon(g))}"></i>${g.jenis === 'Bersama' ? '<span class="nk-tag"><i class="bi bi-people"></i></span>' : ''}</div>
+      <h4>${esc(g.judul)}</h4><p>${sub}</p><p class="${st === 'overdue' ? 'nk-late' : ''}">${left >= 0 ? `Sisa ${left} hari` : `Lewat ${-left} hari`}</p>
+      <div class="nk-foot"><b>${pctInt(g)}%</b>${plus}</div></article>`;
+  }).join('');
+}
+function nookHtml(live) {
+  const act = live.filter(g => !['done', 'archived'].includes(goalState(g)));
+  const fav = act.find(g => parseMeta(g.meta).unggulan) || sortGoals(act.filter(g => g.jenis === 'Bersama'), 'prioritas')[0] || act.slice().sort((a, b) => goalPct(b) - goalPct(a))[0];
+  const c = S.ui.dashChip || 'semua';
+  const chip = (k, ic, t) => `<button class="nk-chip${c === k ? ' on' : ''}" data-action="dashChip" data-k="${k}">${ic ? `<i class="bi ${ic}"></i>` : ''}${t}</button>`;
+  const fp = fav ? Math.min(100, goalPct(fav)) : 0;
+  return `<section class="nook" aria-label="Ringkasan goal">
+    <form class="nk-search" data-form="dashSearch" role="search"><i class="bi bi-search"></i><input name="q" type="search" placeholder="Cari goal, tabungan…" aria-label="Cari goal"><button type="button" class="nk-add" data-action="quickAdd" aria-label="Tambah"><i class="bi bi-plus-lg"></i></button></form>
+    <div class="nk-chips">${chip('semua', '', 'Semua')}${chip('bersama', 'bi-people', 'Bersama')}${chip('saya', 'bi-person', 'Saya')}${chip('pasangan', 'bi-heart', esc((partner() || {}).nama || 'Pasangan'))}</div>
+    ${fav ? `<div class="nk-hero" data-action="openGoal" data-id="${fav.goal_id}">
+      <div class="nk-hero-tx"><span class="nk-eyebrow">Goal unggulan</span><h3>${esc(fav.judul)}</h3><p>Sudah ${pctInt(fav)}% · ${dayDiff(today(), fav.tenggat) >= 0 ? `sisa ${dayDiff(today(), fav.tenggat)} hari` : 'lewat tenggat'}</p>
+      ${canLog(fav) ? `<button class="nk-cta" data-action="${fav.tipe_target === 'Checklist' ? 'addTask' : 'logProgress'}" data-id="${fav.goal_id}">${fav.tipe_target === 'Finansial' ? 'Setor sekarang' : 'Catat progres'} <span><i class="bi bi-arrow-up-right"></i></span></button>` : ''}</div>
+      <div class="nk-ring" style="--p:${fp}%"><span style="--c:${esc(goalColor(fav))}"><i class="bi ${esc(goalIcon(fav))}"></i></span></div></div>` : ''}
+    <div class="nk-head"><h3>Goal berjalan</h3><button class="link-btn" data-action="nav" data-page="goals">Lihat semua</button></div>
+    <div class="nk-grid" id="nkGrid">${nookGridHtml(live)}</div>
+  </section>`;
+}
 function renderDashboard() {
   const me = S.me, p = partner();
   const live = S.goals.filter(g => g.status !== 'Arsip');
@@ -157,6 +196,7 @@ function renderDashboard() {
         <div class="dash-right">
         <form class="search-pill" data-form="dashSearch" role="search"><i class="bi bi-search"></i><input id="dashSearch" name="q" type="search" placeholder="Cari goal lalu tekan Enter…" aria-label="Cari goal"></form></div>
       </div>
+      ${nookHtml(live)}
       <div class="stats kpi">
         <button class="stat tint" style="--c:#D5F0F7" data-action="dashGo" data-status="live" aria-label="Lihat semua goal"><i class="bi bi-bullseye k-ic"></i><b>${live.length}</b><span>Total Goal</span><small>Semua goal aktif</small><i class="bi bi-arrow-up-right k-go"></i></button>
         <button class="stat tint" style="--c:#CFF2D6" data-action="dashGo" data-status="selesai" aria-label="Lihat goal selesai"><i class="bi bi-check2-circle k-ic"></i><b>${done}</b><span>Selesai</span><small>${live.length ? Math.round(done / live.length * 100) : 0}% dari total</small><i class="bi bi-arrow-up-right k-go"></i><i class="k-bar" style="--p:${live.length ? Math.round(done / live.length * 100) : 0}%"></i></button>

@@ -252,6 +252,7 @@ function openCategoryForm(id) {
 // ============================================================
 const Actions = {
   setSec: d => { S.ui.setSec = d.sec || ''; renderSettings(); window.scrollTo({ top: 0 }); },
+  dashChip: d => { S.ui.dashChip = d.k; document.querySelectorAll('.nk-chip').forEach(b => b.classList.toggle('on', b.dataset.k === d.k)); const el = document.getElementById('nkGrid'); if (el) el.innerHTML = nookGridHtml(S.goals.filter(g => g.status !== 'Arsip')); },
   dashGo: d => { S.ui.goalStatus = d.status; S.ui.goalTab = 'semua'; S.ui.goalCat = ''; S.ui.goalQuery = ''; navigateTo('goals'); },
   nav: d => { if (d.page === 'goals' && d.tab) { S.ui.goalTab = d.tab; S.ui.goalStatus = 'aktif'; } if (d.page === 'settings') S.ui.setSec = ''; if (d.page === 'finance') S.ui.finTab = 'rekening'; navigateTo(d.page); },
   back: () => goBack(),
