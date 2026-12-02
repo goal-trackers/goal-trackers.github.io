@@ -637,44 +637,66 @@ function fmtMonthLabel() { const m = String(S.ui.reportMonth || today().slice(0,
 // penjaga sehingga geser pertama memunculkan konfirmasi keluar.
 // ============================================================
 const Hist = {
-  skip: 0,
+  skip: 0, pending: null,
   touched: () => !navigator.userActivation || navigator.userActivation.isActive,
   st: () => history.state || {},
-  entry: (page, g) => ({ gt: 'page', page, detailId: S.ui.detailId || null, n: S.ui.history.length, g: g ? 1 : 0 }),
+  d: () => Number((history.state || {}).d) || 0,
+  entry: (page, g, d) => ({ gt: 'page', page, detailId: S.ui.detailId || null, n: S.ui.history.length, g: g ? 1 : 0, d: d || 0 }),
+  /** Turun ke kedalaman target lalu ganti entri di sana (riwayat browser dirapatkan) */
+  collapse(target, entry) {
+    const cur = this.d();
+    if (cur > target) { this.skip++; this.pending = entry; history.go(target - cur); }
+    else history.replaceState(entry, '');
+  },
   onNav(page, replace) {
     try {
-      const e = this.entry(page), cur = this.st();
-      if (replace || cur.gt === 'sheet' || !this.touched() || !cur.gt) history.replaceState(e, '');
-      else history.pushState(e, '');
+      const cur = this.st(), d = this.d();
+      if (!cur.gt) { history.replaceState(this.entry(page, 0, 0), ''); return; }
+      if (cur.gt === 'sheet') { history.replaceState(this.entry(page, 0, d), ''); return; }
+      if (page === 'dashboard') { this.collapse(0, this.entry('dashboard', 0, 0)); return; }
+      if (page !== 'detail') {            // halaman inti: tepat satu tingkat di atas Beranda
+        if (d === 0) { if (this.touched()) history.pushState(this.entry(page, 0, 1), ''); else history.replaceState(this.entry(page, 0, 0), ''); }
+        else this.collapse(1, this.entry(page, 0, 1));
+        return;
+      }
+      if (replace || !this.touched()) history.replaceState(this.entry(page, 0, d), '');
+      else history.pushState(this.entry(page, 0, d + 1), '');
     } catch (x) { }
   },
-  onSheet() { try { if (this.touched()) history.pushState({ gt: 'sheet' }, ''); } catch (x) { } },
+  onSheet() { try { if (this.touched()) history.pushState({ gt: 'sheet', d: this.d() + 1 }, ''); } catch (x) { } },
   onSheetClosed() { if (this.st().gt === 'sheet' && !this.popping) { this.skip++; history.back(); } },
-  canBack() { const c = this.st(); return c.gt === 'page' && (c.n > 0 || c.g); },
+  canBack() { return this.st().gt === 'page' && this.d() > 0 && !(S.ui.page === 'dashboard'); },
   guard() {
     const c = this.st();
     if (!S.token || $('#app').hidden || !this.touched()) return;
-    if (S.ui.page === 'dashboard' && c.gt === 'page' && !c.g && !c.n && !document.body.classList.contains('sheet-open')) {
-      try { history.pushState(this.entry('dashboard', true), ''); } catch (x) { }
+    if (S.ui.page === 'dashboard' && c.gt === 'page' && !c.g && this.d() === 0 && !document.body.classList.contains('sheet-open')) {
+      try { history.pushState(this.entry('dashboard', true, 1), ''); } catch (x) { }
     }
   },
   onPop(ev) {
-    if (Hist.skip > 0) { Hist.skip--; return; }
+    if (Hist.skip > 0) { Hist.skip--; if (Hist.pending) { try { history.replaceState(Hist.pending, ''); } catch (x) { } Hist.pending = null; } return; }
     if (!S.token || $('#app').hidden) return;
     closeCardMenu(); closeHfPop();
     if (!$('#celebration').hidden) Actions.closeCelebration();
     const st = ev.state || {};
     const hadSheet = document.body.classList.contains('sheet-open');
-    if (hadSheet) { Hist.popping = true; closeSheet(); Hist.popping = false; }
+    if (hadSheet) { Hist.popping = true; closeSheet(); Hist.popping = false; return; }
     if (st.gt !== 'page') return;
-    const same = st.page === S.ui.page && (st.page !== 'detail' || st.detailId === S.ui.detailId);
-    if (!same) {
-      S.ui.history.length = Math.min(S.ui.history.length, st.n || 0);
-      if (st.detailId) S.ui.detailId = st.detailId;
-      navigateTo(st.page, { fromPop: true, noHistory: true });
-    } else if (!hadSheet && st.page === 'dashboard' && !st.g && !st.n) {
-      toast('Geser kembali sekali lagi untuk keluar');
+    // Tujuan kembali: detail → halaman sebelumnya; halaman inti → Beranda
+    const cur = S.ui.page;
+    if (cur === 'dashboard') { if (!st.g && !(Number(st.d) > 0)) toast('Geser kembali sekali lagi untuk keluar'); return; }
+    let tgt = 'dashboard', did = null;
+    if (cur === 'detail') { const prev = S.ui.history.pop(); if (prev) { tgt = prev.page; did = prev.detailId; } }
+    if (tgt === 'dashboard') {
+      S.ui.history = [];
+      navigateTo('dashboard', { fromPop: true, noHistory: true });
+      const d = Number(st.d) || 0;
+      if (d > 0) { Hist.skip++; Hist.pending = Hist.entry('dashboard', 0, 0); history.go(-d); } else history.replaceState(Hist.entry('dashboard', 0, 0), '');
+      return;
     }
+    if (did) S.ui.detailId = did;
+    navigateTo(tgt, { fromPop: true, noHistory: true });
+    try { history.replaceState(Hist.entry(tgt, 0, Number(st.d) || 0), ''); } catch (x) { }
   }
 };
 window.addEventListener('popstate', Hist.onPop);

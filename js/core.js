@@ -367,7 +367,10 @@ const NAV_GROUP = { detail: 'goals', celebrate: 'more', reports: 'more', setting
 
 function navigateTo(page, opts = {}) {
   if (!RENDER()[page]) page = 'dashboard';
-  if (!opts.noHistory && S.ui.page && (S.ui.page !== page || page === 'detail')) {
+  if (page !== 'detail' && !opts.fromPop) {
+    // Halaman inti (navbar): riwayat dirapatkan — kembali selalu ke Beranda, bukan semua halaman yang pernah dibuka
+    S.ui.history = page === 'dashboard' ? [] : [{ page: 'dashboard', detailId: null }];
+  } else if (!opts.noHistory && S.ui.page && (S.ui.page !== page || page === 'detail')) {
     S.ui.history.push({ page: S.ui.page, detailId: S.ui.detailId });
     if (S.ui.history.length > 30) S.ui.history.shift();
   }
