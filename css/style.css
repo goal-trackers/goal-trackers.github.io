@@ -2419,3 +2419,4 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .ggrid .card-more, .ggrid .tpl-row > .card-more { top: 14px !important; right: 14px !important; width: 40px; height: 40px; background: rgba(255,255,255,.7) !important; border: 0 !important; box-shadow: none !important; }
   .ggrid > .m-item > .card, .ggrid > .m-item > .tpl-card, .ggrid > .m-item > * { position: relative; }
 }
+@media (max-width: 767.98px) { .ggrid > .m-item + .m-item { margin-top: 14px !important; } }
