@@ -258,7 +258,7 @@ function showLogin(msg) {
   $('#view-login').hidden = false;
   $('#loginError').textContent = msg || '';
   hideSplash();
-  if (mqWide.matches) setTimeout(() => { const i = $('#view-login input[name=email]'); if (i && !i.value) i.focus(); }, 80);
+  if (typeof mqWide !== 'undefined' && mqWide.matches) setTimeout(() => { const i = $('#view-login input[name=email]'); if (i && !i.value) i.focus(); }, 80);
 }
 function showApp() {
   $('#view-login').hidden = true;
