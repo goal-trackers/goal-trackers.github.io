@@ -2442,3 +2442,13 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .bt-board.bt-paper, #page-finance .bt-board { background: none !important; background-image: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
   .bt-board .ggrid { padding-top: 14px !important; }
 }
+/* Harta mobile: kotak per jenis */
+@media (max-width: 767.98px) {
+  .hx-tiles .nk-thumb .hx-big svg { width: 54px; height: 54px; }
+  .hx-tiles .nk-thumb .hx-big { display: grid; place-items: center; }
+  .hx-tiles .nk-tag { font-size: 12px; font-weight: 800; width: auto; min-width: 26px; padding: 0 7px; border-radius: 99px; }
+  .hx-tiles .nk-plus { background: #1B1B1B; }
+  .hx-add .nk-thumb { border: 2px dashed #D8D2C8; background: transparent !important; color: #77736C; }
+  .hx-back { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 999px; background: var(--card); font-weight: 700; font-size: 14px; margin-top: 14px; }
+  #page-finance .hx-back ~ .goals-layout .board-tabs-wrap { display: none !important; }
+}

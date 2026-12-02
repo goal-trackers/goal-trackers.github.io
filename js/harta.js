@@ -293,6 +293,17 @@ function finHartaHtml() {
   const sum = hartaSummary(owned);
   const total = Object.keys(sum).reduce((s, k) => s + sum[k].nilai, 0);
   if (!HARTA[S.ui.hartaJenis]) S.ui.hartaJenis = Object.keys(HARTA).find(k => sum[k]) || 'Emas';
+  // Mobile: tampilkan kotak per jenis harta yang dimiliki; ketuk kotak untuk membuka isinya
+  const mob = typeof mqWide !== 'undefined' && !mqWide.matches;
+  if (mob && !S.ui.hartaOpen) {
+    const owns = Object.keys(HARTA).filter(j => sum[j]);
+    const tiles = owns.map(j => `<article class="nk-card hx-tile" data-action="hartaPilih" data-jenis="${j}" aria-label="Buka ${esc(j)}">
+        <div class="nk-thumb" style="--c:${HARTA[j].c}">${HX_SVG[j] ? `<span class="hx-big">${HX_SVG[j]}</span>` : `<i class="bi ${HARTA[j].icon}"></i>`}<span class="nk-tag">${sum[j].n}</span></div>
+        <h4>${esc(j)}</h4><p>${qtyText(sum[j].qty)}</p>
+        <div class="nk-foot"><b>${fmtShort(sum[j].nilai, 'Rp')}</b><span class="nk-plus"><i class="bi bi-arrow-up-right"></i></span></div></article>`).join('');
+    const add = `<article class="nk-card hx-tile hx-add" data-action="newHarta" data-jenis="${owns[0] || 'Emas'}" aria-label="Tambah harta"><div class="nk-thumb" style="--c:var(--bg)"><i class="bi bi-plus-lg"></i></div><h4>Tambah harta</h4><p>Emas, tanah, kendaraan…</p></article>`;
+    return `<div class="nk-grid hx-tiles mt-3">${tiles}${add}</div>`;
+  }
   const k = S.ui.hartaJenis, t = HARTA[k], s = sum[k];
   const tabs = Object.keys(HARTA).map(j => `<button class="chip-btn cat-chip ${j === k ? 'on' : ''}" data-action="hartaPilih" data-jenis="${j}" aria-pressed="${j === k}">${hIc(j)}${j}${sum[j] ? ` <span class="n">${sum[j].n}</span>` : ''}</button>`).join('');
   const items = owned.filter(h => h.jenis === k).sort((a, b) => String(b.tgl_beli).localeCompare(String(a.tgl_beli)));
@@ -345,7 +356,8 @@ function finHartaHtml() {
     <div class="table-wrap mt-2"><table class="tbl harta-tbl"><thead><tr><th></th><th>Nama</th><th class="num">Jumlah</th><th>Tgl jual</th><th class="num">Harga jual</th><th class="num">Modal</th><th></th></tr></thead><tbody>
     ${soldK.map(h => `<tr><td>${hartaThumb(h, 30)}</td><td><b>${esc(h.nama)}</b></td><td class="num">${fmtGram(h.jumlah)} ${esc(h.satuan)}</td><td>${h.tgl_jual ? fmtDate(h.tgl_jual) : '-'}</td><td class="num">${Number(h.harga_jual) ? fmtVal(h.harga_jual, 'Rp') : '-'}</td><td class="num">${Number(h.harga_beli) ? fmtVal(h.harga_beli, 'Rp') : '-'}</td>
       <td><button class="icon-btn sm" data-action="editHarta" data-id="${h.harta_id}" aria-label="Edit"><i class="bi bi-pencil"></i></button></td></tr>`).join('')}</tbody></table></div></details>` : '';
-  return `    ${table}${soldHtml}`;
+  const back = mob ? `<button class="hx-back" data-action="hartaTutup"><i class="bi bi-arrow-left"></i> Semua harta</button>` : '';
+  return `    ${back}${table}${soldHtml}`;
 }
 
 // ── Form tambah / edit harta ──
@@ -490,9 +502,12 @@ Object.assign(Actions, {
   newHarta: d => openHartaForm(null, d.jenis),
   editHarta: d => openHartaForm(d.id),
   hartaHarga: d => openHargaForm(d.jenis),
+  hartaTutup: () => { S.ui.hartaOpen = false; renderFinance(); window.scrollTo(0, 0); },
   hartaPilih: d => {
     const row = document.querySelector('#page-finance .bt-row'), x = row ? row.scrollLeft : 0;
-    S.ui.hartaJenis = d.jenis; S.ui.hartaGram = 'all'; S.ui.hartaSeri = 'all'; keepScroll(renderFinance);
+    S.ui.hartaJenis = d.jenis; S.ui.hartaGram = 'all'; S.ui.hartaSeri = 'all';
+    if (typeof mqWide !== 'undefined' && !mqWide.matches && !S.ui.hartaOpen) { S.ui.hartaOpen = true; renderFinance(); window.scrollTo(0, 0); return; }
+    keepScroll(renderFinance);
     const r2 = document.querySelector('#page-finance .bt-row'); if (!r2) return;
     r2.scrollLeft = x;
     const on = r2.querySelector('button.on'); if (on) { const a = on.getBoundingClientRect(), b = r2.getBoundingClientRect(); r2.scrollBy({ left: (a.left + a.width / 2) - (b.left + b.width / 2), behavior: 'smooth' }); }
