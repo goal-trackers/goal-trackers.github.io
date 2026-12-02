@@ -2557,3 +2557,5 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 @media (max-width: 767.98px) {
   .nk-ph::before { display: none !important; }
 }
+.hd-t { display: inline-flex; align-items: center; }
+@media (max-width: 767.98px) { .nk-ph-img { inset: -40px 0 -60px !important; background-position: center bottom 90px !important; } }

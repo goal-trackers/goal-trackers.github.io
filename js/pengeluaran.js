@@ -78,7 +78,7 @@ function pengeluaranCardHtml(g) {
   }).join('');
   return `<div class="card hc" style="--hc:#FBEBB5">
     <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-2">
-      <h3 class="mb-0"><i class="bi ${pkProfile(g) === 'pendidikan' ? 'bi-mortarboard' : pkProfile(g) === 'darurat' ? 'bi-life-preserver' : 'bi-receipt'} hd-ic"></i>${PKAT_INFO[pkProfile(g)].card}</h3>
+      <h3 class="mb-0"><span class="hd-t"><i class="bi ${pkProfile(g) === 'pendidikan' ? 'bi-mortarboard' : pkProfile(g) === 'darurat' ? 'bi-life-preserver' : 'bi-receipt'} hd-ic"></i>${PKAT_INFO[pkProfile(g)].card}</span></h3>
 
     </div>
     <div class="mt-3"></div>

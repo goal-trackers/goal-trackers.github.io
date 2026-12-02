@@ -313,12 +313,12 @@ function extraDetailCards(g) {
   const m = parseMeta(g.meta);
   if (g.template === 'darurat' && m.pengeluaran) {
     const cover = Number(g.nilai_saat_ini) / m.pengeluaran;
-    out += `<div class="card tint" style="--c:#CFF2D6"><h3><i class="bi bi-life-preserver hd-ic"></i>Dana Darurat</h3>
+    out += `<div class="card tint" style="--c:#CFF2D6"><h3><span class="hd-t"><i class="bi bi-life-preserver hd-ic"></i>Dana Darurat</span></h3>
       <p class="mb-2">Target ${m.bulan} × pengeluaran ${fmtShort(m.pengeluaran, 'Rp')}/bln.</p>
       <div class="kv"><div><small>Saat ini cukup untuk</small><b>${fmtN(Math.floor(cover * 10) / 10)} bulan</b></div><div><small>Target</small><b>${m.bulan} bulan</b></div></div></div>`;
   }
   if (g.template === 'sekolah' && m.biaya) {
-    out += `<div class="card tint" style="--c:#D5F0F7"><h3><i class="bi bi-mortarboard hd-ic"></i>Sekolah ${esc(m.anak || 'Anak')}</h3>
+    out += `<div class="card tint" style="--c:#D5F0F7"><h3><span class="hd-t"><i class="bi bi-mortarboard hd-ic"></i>Sekolah ${esc(m.anak || 'Anak')}</span></h3>
       <p class="mb-2">Masuk ${esc(m.jenjang || '')} tahun ${esc(m.tahun)}. Biaya saat ini ${fmtShort(m.biaya, 'Rp')}, asumsi naik ${esc(m.inflasi)}%/thn.</p>
       <div class="kv"><div><small>Perlu disisihkan</small><b>${fmtShort(Math.ceil(monthlyNeed(g)), 'Rp')}/bln</b></div><div><small>Sisa waktu</small><b>${Math.max(0, dayDiff(today(), g.tenggat))} hari</b></div></div></div>`;
   }
@@ -327,14 +327,14 @@ function extraDetailCards(g) {
     const tujuan = m.tujuan ? ' ke ' + esc(m.tujuan) : '';
     if (g.tgl_pelaksanaan) {
       const h = dayDiff(today(), g.tgl_pelaksanaan);
-      out += `<div class="card tint" style="--c:#FBEBB5"><h3><i class="bi bi-calendar-event hd-ic"></i>Pelaksanaan${tujuan}</h3>
+      out += `<div class="card tint" style="--c:#FBEBB5"><h3><span class="hd-t"><i class="bi bi-calendar-event hd-ic"></i>Pelaksanaan${tujuan}</span></h3>
         <p class="mb-2"><b style="font-size:20px">${fmtLong(g.tgl_pelaksanaan)}</b><br><span class="muted">${h > 0 ? 'H-' + h : h === 0 ? 'Hari ini!' : 'Sudah terlaksana ' + (-h) + ' hari lalu'}</span></p>
         ${canEdit(g) ? `<button class="btn btn-soft btn-sm" data-action="execDate" data-id="${g.goal_id}"><i class="bi bi-calendar-event"></i> Ubah tanggal</button>` : ''}</div>`;
     } else if (done) {
-      out += `<div class="card tint" style="--c:#CFF2D6"><h3><i class="bi bi-stars hd-ic"></i>Dana terkumpul!</h3><p class="mb-3">Saatnya menetapkan tanggal pelaksanaan${tujuan}.</p>
+      out += `<div class="card tint" style="--c:#CFF2D6"><h3><span class="hd-t"><i class="bi bi-stars hd-ic"></i>Dana terkumpul!</span></h3><p class="mb-3">Saatnya menetapkan tanggal pelaksanaan${tujuan}.</p>
         ${canEdit(g) ? `<button class="btn btn-dark btn-sm" data-action="execDate" data-id="${g.goal_id}"><i class="bi bi-calendar-plus"></i> Tetapkan tanggal</button>` : ''}</div>`;
     } else {
-      out += `<div class="card"><h3><i class="bi bi-calendar-event hd-ic"></i>Tanggal Pelaksanaan</h3><p class="muted tiny mb-2">Ditetapkan setelah dana terkumpul. Sisa ${fmtShort(Math.max(0, g.nilai_target - g.nilai_saat_ini), 'Rp')} lagi.</p>
+      out += `<div class="card"><h3><span class="hd-t"><i class="bi bi-calendar-event hd-ic"></i>Tanggal Pelaksanaan</span></h3><p class="muted tiny mb-2">Ditetapkan setelah dana terkumpul. Sisa ${fmtShort(Math.max(0, g.nilai_target - g.nilai_saat_ini), 'Rp')} lagi.</p>
         ${canEdit(g) ? `<button class="link-btn p-0" style="min-height:0" data-action="execDate" data-id="${g.goal_id}">Tetapkan sekarang saja</button>` : ''}</div>`;
     }
   }
@@ -1424,7 +1424,7 @@ function itinCardHtml(g) {
           <span class="itin-n"><b>${esc(a.n)}</b>${a.l ? `<small> · ${esc(a.l)}</small>` : ''}${a.c ? `<small class="d-block">${esc(a.c)}</small>` : ''}</span></li>`; }).join('') || '<li class="itin-empty">Belum ada kegiatan.</li>'}</ul>
       ${ed ? `<button class="itin-add" data-action="itinAct" data-id="${g.goal_id}" data-i="${sel}"><i class="bi bi-plus-lg"></i> Kegiatan</button>` : ''}</div>`;
   })() : '';
-  return `<div class="card hc itin-card itin-tall" style="--hc:#FFE1C7"><h3 class="mb-1"><i class="bi bi-suitcase2 hd-ic"></i>Itinerary</h3>
+  return `<div class="card hc itin-card itin-tall" style="--hc:#FFE1C7"><h3 class="mb-1"><span class="hd-t"><i class="bi bi-suitcase2 hd-ic"></i>Itinerary</span></h3>
     <p class="tiny muted mb-2">${days.length ? `${days.length} hari${g.tgl_pelaksanaan ? ` · mulai ${fmtLong(g.tgl_pelaksanaan)}` : ''}` : 'Susun rencana harian: wisata, makan, perjalanan, penginapan.'}</p>
     ${days.length ? `<div class="itin-tabwrap"><button class="itin-nav prev" data-action="itinScroll" data-dir="-1" aria-label="Hari sebelumnya"><i class="bi bi-chevron-left"></i></button><div class="itin-tabs hscroll">${tabs}</div><button class="itin-nav next" data-action="itinScroll" data-dir="1" aria-label="Hari berikutnya"><i class="bi bi-chevron-right"></i></button></div>${panel}` : (ed ? `<button class="itin-start" data-action="itinAddDay" data-id="${g.goal_id}"><i class="bi bi-map"></i><b>Mulai susun itinerary</b><span class="tiny muted">Tambah Hari 1</span></button>` : '')}
   </div>`;
@@ -1511,7 +1511,7 @@ function prepCardHtml(g) {
   const rows = list.map((p, i) => ({ p, i })).sort((a, b) => String(a.p.d1 || '9').localeCompare(String(b.p.d1 || '9')) || String(a.p.j || '').localeCompare(String(b.p.j || '')));
   const done = list.filter(p => p.ok).length;
   return `<div class="card hc prep-card" style="--hc:#CFF2D6">
-    <div class="d-flex justify-content-between align-items-center gap-2 mb-1"><h3 class="mb-0"><i class="bi bi-ticket-perforated hd-ic"></i>Persiapan</h3><span class="muted tiny fw-bold">${done}/${list.length}</span></div>
+    <div class="d-flex justify-content-between align-items-center gap-2 mb-1"><h3 class="mb-0"><span class="hd-t"><i class="bi bi-ticket-perforated hd-ic"></i>Persiapan</span></h3><span class="muted tiny fw-bold">${done}/${list.length}</span></div>
     <p class="tiny muted mb-2">Tiket, hotel, dan rental yang perlu dibeli atau dibooking.</p>
     ${list.length ? `<div class="exp-bar mb-2" role="img" aria-label="${done} dari ${list.length} beres"><span style="width:${Math.round(done / list.length * 100)}%;background:var(--green)"></span></div>` : ''}
     <ul class="prep-list">${rows.map(({ p, i }) => { const k = prepKind(p.k);
