@@ -2469,3 +2469,9 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .nk-card[style*="--c"] .nk-plus { background: rgba(255,255,255,.9) !important; border-color: transparent !important; }
   .nk-foot { min-height: 34px; }
 }
+/* Foto sampul di kartu */
+.nk-thumb.has-ph { padding: 0; overflow: hidden !important; background: #eee !important; }
+.nk-ph-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.nk-thumb.has-ph .nk-tag { z-index: 1; }
+.nk-ring > span { position: relative; overflow: hidden; }
+.nk-ring > span .nk-ph-cover { border-radius: 50%; }

@@ -63,6 +63,11 @@ const PASTELS = ['#CFF2D6', '#E8D3F5', '#D5F0F7', '#FBEBB5', '#F8CFE0', '#FFE1C7
 const CAT_ICONS = ['bi-wallet2', 'bi-bank', 'bi-coin-rp', 'bi-safe2', 'bi-cash-coin', 'bi-graph-up-arrow', 'bi-heart-pulse', 'bi-bicycle', 'bi-briefcase', 'bi-mortarboard', 'bi-book', 'bi-moon-stars',
   'bi-airplane', 'bi-house-heart', 'bi-car-front', 'bi-cup-hot', 'bi-flower1', 'bi-gift', 'bi-music-note-beamed', 'bi-camera',
   'bi-lightning-charge', 'bi-tree', 'bi-people', 'bi-balloon-heart', 'bi-palette', 'bi-laptop', 'bi-basket', 'bi-trophy'];
+
+/** Foto sampul kartu: dicocokkan dari judul goal (kata kunci) */
+const GOAL_PH = [[/kopi/i, 'kopi'], [/darurat/i, 'darurat'], [/luar negeri|luar negri|singapura|singapore|abroad/i, 'luar-negeri'], [/umro|umrah|haji|makkah|mekkah/i, 'umroh'], [/bonus|thr/i, 'bonus'], [/qurban|kurban/i, 'qurban'], [/\bemas\b|gold/i, 'emas']];
+const goalPhoto = g => { const t = String((g && g.judul) || ''); const m = GOAL_PH.find(([r]) => r.test(t)); return m ? `img/ph/${m[1]}.webp` : ''; };
+const HARTA_PH = { Emas: 'img/ph/emas.webp' };
 const ICON_LABEL = { 'bi-bank': 'Bank', 'bi-coin-rp': 'RDPU (koin Rupiah)', 'bi-cash-coin': 'Uang tunai', 'bi-graph-up-arrow': 'Reksadana / investasi', 'bi-safe2': 'Brankas / dana darurat', 'bi-wallet2': 'Dompet / keuangan' };
 /** Avatar bergaya garis (Pinterest): kode pendek ≤8 huruf → ikon. Emoji lama otomatis dipetakan. */
 const AV_IC = { 'i:ayah': ['bi-person', 'Ayah'], 'i:ibu': ['bi-ibu', 'Ibu'], 'i:anak': ['bi-person-arms-up', 'Anak'], 'i:smile': ['bi-emoji-smile', 'Senyum'],
