@@ -2540,3 +2540,9 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .m-tools > .btn.m-plus { width: 48px; height: 48px; padding: 0 !important; justify-content: center; border-radius: 50% !important; font-size: 0 !important; gap: 0; background: var(--card) !important; color: var(--text) !important; border: 0 !important; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
   .m-tools > .btn.m-plus .bi { font-size: 20px; margin: 0 !important; }
 }
+.menu-list .menu-sep { padding: 12px 6px 2px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+/* Mobile: tombol tambah di Finansial dipindah ke tombol + navbar */
+@media (max-width: 767.98px) {
+  #page-finance .m-tools > .btn.m-plus, #page-finance .btn[data-action="rekBaru"], #page-finance .btn[data-action="newAsset"], #page-finance .btn[data-action="newLoan"],
+  #page-finance .rail-add, #page-finance .hx-add { display: none !important; }
+}
