@@ -396,8 +396,7 @@ function renderDetail() {
       ${typeof anggaranBarHtml === 'function' ? `<div class="nkd-ang">${anggaranBarHtml(g)}</div>` : ''}
       <div class="nkd-val"><div><small>${checklist ? 'Tugas selesai' : 'Terkumpul'}</small><b>${valueText(g)}${targetText(g) ? ` <span>/ ${targetText(g)}</span>` : ''}</b></div>
         ${live && !checklist ? `<div class="nkd-step"><button data-action="logProgress" data-id="${g.goal_id}" data-arah="-1" aria-label="${fin ? 'Tarik' : 'Kurangi'}"><i class="bi bi-dash-lg"></i></button><span>${fin ? 'Tarik' : 'Ubah'}</span><button class="d" data-action="logProgress" data-id="${g.goal_id}" aria-label="${fin ? 'Setor' : 'Tambah'}"><i class="bi bi-plus-lg"></i></button></div>` : ''}</div>
-      <div class="nkd-acts"><button class="nkd-ib soft" data-action="nkdLog" aria-label="Lihat riwayat progres"><i class="bi bi-receipt"></i></button>
-        ${live ? `<button class="nkd-main" data-action="${mainAct}" data-id="${g.goal_id}">${checklist ? 'Tambah tugas' : fin ? 'Setor tabungan' : 'Catat progres'} <i class="bi bi-arrow-up-right"></i></button>` : `<button class="nkd-main" data-action="nkdLog">Lihat riwayat <i class="bi bi-arrow-down"></i></button>`}</div>
+      ${live && checklist ? `<div class="nkd-acts"><button class="nkd-main" data-action="addTask" data-id="${g.goal_id}">Tambah tugas <i class="bi bi-arrow-up-right"></i></button></div>` : ''}
     </div>
   </section>`;
 
