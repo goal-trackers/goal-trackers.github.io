@@ -2457,3 +2457,15 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .nk-plus, .hx-tiles .nk-plus { background: #fff !important; color: #1B1B1B !important; border: 1.5px solid #1B1B1B; box-shadow: none; }
   [data-theme="dark"] .nk-plus, [data-theme="dark"] .hx-tiles .nk-plus { background: transparent !important; color: #F2F2F0 !important; border-color: #F2F2F0; }
 }
+/* Kartu mobile: warna kategori jadi warna kotak utama, kotak ikon putih */
+@media (max-width: 767.98px) {
+  .nk-card[style*="--c"] { background: var(--c); }
+  .nk-card[style*="--c"] .nk-thumb { background: rgba(255,255,255,.92) !important; }
+  .nk-card[style*="--c"] h4 { color: #1B1B1B; }
+  .nk-card[style*="--c"] p { color: #5F5B55; }
+  .nk-card[style*="--c"] .nk-foot b { color: #1B1B1B; }
+  .nk-card[style*="--c"] .nk-bar { background: rgba(255,255,255,.7); }
+  .nk-card[style*="--c"] .nk-tag { background: color-mix(in srgb, var(--c) 55%, #fff); }
+  .nk-card[style*="--c"] .nk-plus { background: rgba(255,255,255,.9) !important; border-color: transparent !important; }
+  .nk-foot { min-height: 34px; }
+}

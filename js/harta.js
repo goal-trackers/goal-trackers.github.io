@@ -297,7 +297,7 @@ function finHartaHtml() {
   const mob = typeof mqWide !== 'undefined' && !mqWide.matches;
   if (mob && !S.ui.hartaOpen) {
     const owns = Object.keys(HARTA).filter(j => sum[j]);
-    const tiles = owns.map(j => `<article class="nk-card hx-tile" data-action="hartaPilih" data-jenis="${j}" aria-label="Buka ${esc(j)}">
+    const tiles = owns.map(j => `<article class="nk-card hx-tile" data-action="hartaPilih" data-jenis="${j}" style="--c:${HARTA[j].c}" aria-label="Buka ${esc(j)}">
         <div class="nk-thumb" style="--c:${HARTA[j].c}">${HX_SVG[j] ? `<span class="hx-big">${HX_SVG[j]}</span>` : `<i class="bi ${HARTA[j].icon}"></i>`}<span class="nk-tag">${sum[j].n}</span></div>
         <h4>${esc(j)}</h4><p>${qtyText(sum[j].qty)}</p>
         <div class="nk-foot"><b>${fmtShort(sum[j].nilai, 'Rp')}</b><span class="nk-plus"><i class="bi bi-arrow-up-right"></i></span></div></article>`).join('');
