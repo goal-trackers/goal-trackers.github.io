@@ -2437,3 +2437,8 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .rek-row > .rek-saldo small { display: inline !important; margin-left: 6px; white-space: nowrap; }
   .rek-row > :last-child { justify-self: start; }
 }
+/* Mobile: papan kertas (bt-paper) di Harta dibuat polos agar kotak tampil seperti Investasi */
+@media (max-width: 767.98px) {
+  .bt-board.bt-paper, #page-finance .bt-board { background: none !important; background-image: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+  .bt-board .ggrid { padding-top: 14px !important; }
+}
