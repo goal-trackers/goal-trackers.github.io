@@ -153,7 +153,7 @@ function nookCard(g) {
   {
     const st = goalState(g), left = dayDiff(today(), g.tenggat);
     const sub = `${valueText(g)}${targetText(g) ? ' dari ' + targetText(g) : ''}`;
-    const plus = canLog(g) ? `<button class="nk-plus" data-action="${g.tipe_target === 'Checklist' ? 'addTask' : 'logProgress'}" data-id="${g.goal_id}" aria-label="Catat progres ${esc(g.judul)}"><i class="bi bi-plus-lg"></i></button>` : '';
+    const plus = canLog(g) && st !== 'done' ? `<button class="nk-plus" data-action="${g.tipe_target === 'Checklist' ? 'addTask' : 'logProgress'}" data-id="${g.goal_id}" aria-label="Catat progres ${esc(g.judul)}"><i class="bi bi-plus-lg"></i></button>` : '';
     return `<article class="nk-card" data-action="openGoal" data-id="${g.goal_id}" aria-label="${esc(g.judul)}">
       <div class="nk-thumb" style="--c:${esc(goalColor(g))}"><i class="bi ${esc(goalIcon(g))}"></i>${g.jenis === 'Bersama' ? '<span class="nk-tag"><i class="bi bi-people"></i></span>' : ''}</div>
       <h4>${esc(g.judul)}</h4><p>${sub}</p><p class="${st === 'overdue' ? 'nk-late' : ''}">${st === 'done' ? 'Selesai' : left >= 0 ? `Sisa ${left} hari` : `Lewat ${-left} hari`}</p>
@@ -242,7 +242,8 @@ function filteredGoals() {
   else if (u.goalTab === 'pasangan') list = list.filter(g => g.jenis === 'Pribadi' && g.pemilik_id !== me);
   else if (u.goalTab === 'bersama') list = list.filter(g => g.jenis === 'Bersama');
   if (u.goalCat) list = list.filter(g => g.kategori_id === u.goalCat);
-  if (u.goalStatus === 'aktif') list = list.filter(g => ['active', 'upcoming', 'overdue'].includes(goalState(g)));
+  if (u.goalTab === 'selesai') list = list.filter(g => goalState(g) === 'done');
+  else if (u.goalStatus === 'aktif') list = list.filter(g => ['active', 'upcoming', 'overdue'].includes(goalState(g)));
   else if (u.goalStatus === 'selesai') list = list.filter(g => goalState(g) === 'done');
   else if (u.goalStatus === 'arsip') list = list.filter(g => goalState(g) === 'archived');
   else if (u.goalStatus === 'live') list = list.filter(g => goalState(g) !== 'archived');
@@ -255,7 +256,7 @@ function renderGoals() {
   const notArch = S.goals.filter(g => g.status !== 'Arsip');
   const count = {
     semua: notArch.length, saya: notArch.filter(g => g.jenis === 'Pribadi' && g.pemilik_id === me).length,
-    pasangan: notArch.filter(g => g.jenis === 'Pribadi' && g.pemilik_id !== me).length, bersama: notArch.filter(g => g.jenis === 'Bersama').length
+    pasangan: notArch.filter(g => g.jenis === 'Pribadi' && g.pemilik_id !== me).length, bersama: notArch.filter(g => g.jenis === 'Bersama').length, selesai: notArch.filter(g => goalState(g) === 'done').length
   };
   const p = partner();
   const tabs = [['semua', 'Semua'], ['saya', 'Milik Saya'], ['pasangan', p ? 'Milik ' + p.nama : 'Pasangan'], ['bersama', 'Bersama']]
@@ -278,7 +279,7 @@ function renderGoals() {
     gsort: [['tenggat', 'Tenggat terdekat'], ['progres', 'Progres tertinggi'], ['prioritas', 'Prioritas'], ['terbaru', 'Terbaru dibuat']].map(([v, l]) => [v, l, null, u.goalSort === v])
   };
   const gBtn = (kind, ic, label, on) => `<button class="${on ? 'on-filter' : ''}" data-action="hfOpen" data-kind="${kind}" aria-label="${label}" title="${label}" aria-haspopup="menu"><i class="bi ${ic}"></i>${on ? '<span class="f-dot"></span>' : ''}</button>`;
-  const ownTabs = [['semua', 'Semua'], ['saya', 'Milik Saya'], ['pasangan', p ? 'Milik ' + p.nama : 'Pasangan'], ['bersama', 'Bersama']]
+  const ownTabs = [['semua', 'Semua'], ['saya', 'Milik Saya'], ['pasangan', p ? 'Milik ' + p.nama : 'Pasangan'], ['bersama', 'Bersama'], ['selesai', 'Selesai']]
     .map(([k, l]) => `<button role="tab" aria-selected="${u.goalTab === k}" class="${u.goalTab === k ? 'on' : ''}" style="--c:#D5F0F7" data-action="goalTab" data-tab="${k}">${esc(l)}<span class="bt-n">${count[k]}</span></button>`).join('');
   $('#page-goals').innerHTML = `
     <div class="page-head">
