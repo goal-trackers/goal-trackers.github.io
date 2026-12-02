@@ -2637,3 +2637,5 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 #page-finance .bt-sum .hx-sub-old { display: none !important; }
 #page-finance .bt-board > .bt-sum:has(.inv-head) { padding: 4px 0 8px !important; }
 #page-finance .bt-sum:has(.inv-head) .bt-sum-act { padding-left: 0 !important; margin-left: 0 !important; }
+/* Harta: filter seri/berat & jenis kendaraan dihapus */
+#page-finance .rail-filter, #page-finance .m-tools:has(.rail-filter):not(:has(.hx-back)) { display: none !important; }
