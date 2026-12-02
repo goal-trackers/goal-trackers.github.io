@@ -2639,3 +2639,7 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 #page-finance .bt-sum:has(.inv-head) .bt-sum-act { padding-left: 0 !important; margin-left: 0 !important; }
 /* Harta: filter seri/berat & jenis kendaraan dihapus */
 #page-finance .rail-filter, #page-finance .m-tools:has(.rail-filter):not(:has(.hx-back)) { display: none !important; }
+/* Menu tombol + navbar: ikon berwarna */
+.qa-list button { display: flex; align-items: center; gap: 12px; }
+.qa-ic { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 12px; background: var(--c); color: #1B1B1B; display: grid; place-items: center; font-size: 18px; }
+.qa-ic .bi { margin: 0 !important; color: #1B1B1B !important; }

@@ -286,16 +286,16 @@ const Actions = {
     openSheet('Catat Progres', body);
   },
   checkToggle: (d) => { Actions.toggleMs(d); const m = S.milestones.find(x => x.milestone_id === d.id); if (m) Actions.checkProgress({ id: m.goal_id }); },
-  quickAdd: () => openSheet('Tambah', `<div class="menu-list">
-      <button data-action="logProgress"><i class="bi bi-plus-circle"></i> Catat progres</button>
-      <button data-action="logProgress" data-tipe="Finansial"><i class="bi bi-wallet2"></i> Setor tabungan</button>
-      <button data-action="newGoal" data-jenis="Pribadi"><i class="bi bi-person"></i> Goal pribadi baru</button>
-      <button data-action="newGoal" data-jenis="Bersama"><i class="bi bi-people"></i> Goal bersama baru</button>
+  quickAdd: () => openSheet('Tambah', `<div class="menu-list qa-list">
+      <button data-action="logProgress"><span class="qa-ic" style="--c:#CFF2D6"><i class="bi bi-plus-circle"></i></span> Catat progres</button>
+      <button data-action="logProgress" data-tipe="Finansial"><span class="qa-ic" style="--c:#FBEBB5"><i class="bi bi-wallet2"></i></span> Setor tabungan</button>
+      <button data-action="newGoal" data-jenis="Pribadi"><span class="qa-ic" style="--c:#D5F0F7"><i class="bi bi-person"></i></span> Goal pribadi baru</button>
+      <button data-action="newGoal" data-jenis="Bersama"><span class="qa-ic" style="--c:#F8CFE0"><i class="bi bi-people"></i></span> Goal bersama baru</button>
       <div class="menu-sep tiny muted">Finansial</div>
-      <button data-action="rekBaru"><i class="bi bi-bank"></i> Tambah rekening</button>
-      <button data-action="newAsset"><i class="bi bi-graph-up-arrow"></i> Tambah investasi</button>
-      <button data-action="newLoan"><i class="bi bi-credit-card"></i> Tambah pinjaman</button>
-      <button data-action="newHarta"><i class="bi bi-gem"></i> Tambah harta</button></div>`),
+      <button data-action="rekBaru"><span class="qa-ic" style="--c:#E2F4E8"><i class="bi bi-bank"></i></span> Tambah rekening</button>
+      <button data-action="newAsset"><span class="qa-ic" style="--c:#DCE8F6"><i class="bi bi-graph-up-arrow"></i></span> Tambah investasi</button>
+      <button data-action="newLoan"><span class="qa-ic" style="--c:#E8D3F5"><i class="bi bi-credit-card"></i></span> Tambah pinjaman</button>
+      <button data-action="newHarta"><span class="qa-ic" style="--c:#FFE1C7"><i class="bi bi-gem"></i></span> Tambah harta</button></div>`),
   moreMenu: () => {
     const unread = S.notifications.filter(n => n.dibaca !== 'Ya').length;
     openSheet('Lainnya', `<div class="menu-list">
