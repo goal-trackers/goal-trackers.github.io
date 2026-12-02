@@ -2525,3 +2525,4 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   #page-goals .view-rail:not(.rail-filter) { display: none !important; }
 }
 .nk-thumb.has-ph { position: relative; }
+@media (max-width: 767.98px) { #page-finance .bt-board > .bt-sum { padding-top: 4px !important; } #page-finance .bt-board > .ggrid { padding-top: 10px !important; } }

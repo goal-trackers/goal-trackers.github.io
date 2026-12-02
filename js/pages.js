@@ -269,7 +269,7 @@ function renderGoals() {
   const cats = `<button class="chip-btn ${!u.goalCat ? 'on' : ''}" data-action="goalCat" data-id="">Semua kategori<span class="n">${inTab.length}</span></button>` +
     activeCats().filter(c => catN[c.kategori_id] || u.goalCat === c.kategori_id).map(c => { const n = catN[c.kategori_id] || 0; return `<button class="chip-btn cat-chip ${u.goalCat === c.kategori_id ? 'on' : ''} ${n ? '' : 'zero'}" data-action="goalCat" data-id="${c.kategori_id}"><span class="cat-ic" style="--c:${esc(c.warna || '#D5F0F7')}"><i class="bi ${esc(c.ikon)}"></i></span>${esc(c.nama)}<span class="n">${n}</span></button>`; }).join('');
   const opt = (v, l, cur) => `<option value="${v}" ${cur === v ? 'selected' : ''}>${l}</option>`;
-  const views = [['journey', 'bi-bezier2', 'Peta perjalanan'], ['list', 'bi-list-ul', 'Daftar'], ['grid', 'bi-grid', 'Kartu']]
+  const views = [['list', 'bi-list-ul', 'Daftar'], ['grid', 'bi-grid', 'Kartu']]
     .map(([k, i, l]) => `<button class="${u.goalView === k ? 'on' : ''}" data-action="goalView" data-view="${k}" aria-label="${l}" title="${l}" aria-pressed="${u.goalView === k}"><i class="bi ${i}"></i></button>`).join('');
   // Pilihan filter di rail (ikon → menu di samping)
   const catList = activeCats().filter(c => catN[c.kategori_id] || u.goalCat === c.kategori_id);
@@ -314,7 +314,7 @@ function renderGoalList() {
   const finHtml = fin.length ? `<div class="gl-sec"><h3>Tabungan & Rencana <span class="n">${fin.length}</span></h3><span class="tiny muted">Terkumpul ${fmtShort(fin.reduce((s, g) => s + Number(g.nilai_saat_ini || 0), 0), 'Rp')} dari ${fmtShort(fin.reduce((s, g) => s + Number(g.nilai_target || 0), 0), 'Rp')}</span></div>
     <div class="sv-grid">${fin.map(savingsCard).join('')}</div>` : '';
   const head2 = fin.length && other.length ? `<div class="gl-sec mt-4"><h3>Goal lainnya <span class="n">${other.length}</span></h3></div>` : '';
-  const chart = fin.length && S.ui.goalTab !== 'selesai' ? `<div class="card mt-4"><h3>Tren Tabungan 12 Bulan <span class="muted tiny">batang = setoran per bulan · garis = total terkumpul</span></h3><div class="chart-box"><canvas id="chFin" aria-label="Grafik tren tabungan per bulan" role="img"></canvas></div></div>` : '';
+  const chart = '';
   const after = () => { if (chart && typeof withChart === 'function') withChart(() => drawTrend('chFin', savingsSeries(monthsBack(today().slice(0, 7), 12)))); };
   if (!other.length) { box.innerHTML = finHtml + chart; after(); return; }
   // Mobile & desktop: goal lainnya memakai kartu kotak (warna kategori, kotak ikon/foto putih)

@@ -287,7 +287,7 @@ function renderSettings() {
           <label><input type="radio" name="theme" value="dark" data-change="themeSel" ${theme === 'dark' ? 'checked' : ''}><span><i class="bi bi-moon-stars"></i> Gelap</span></label>
         </div>
         <div class="seg">
-          ${[['journey', 'Peta'], ['list', 'Daftar'], ['grid', 'Kartu']].map(([k, l]) => `<label><input type="radio" name="dview" value="${k}" data-change="viewSel" ${S.ui.goalView === k ? 'checked' : ''}><span>${l}</span></label>`).join('')}
+          ${[['list', 'Daftar'], ['grid', 'Kartu']].map(([k, l]) => `<label><input type="radio" name="dview" value="${k}" data-change="viewSel" ${S.ui.goalView === k ? 'checked' : ''}><span>${l}</span></label>`).join('')}
         </div>
         <p class="tiny muted mt-2 mb-0">Tampilan bawaan halaman Goals.</p></div>`,
     kategori: `<div class="card"><div class="d-flex justify-content-end mb-2"><button class="btn btn-dark btn-sm" data-action="catEdit" data-id=""><i class="bi bi-plus-lg"></i> Kategori baru</button></div>${cats}</div>`,
