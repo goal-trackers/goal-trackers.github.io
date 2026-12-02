@@ -410,8 +410,9 @@ function fitCols(root) {
   (root || document).querySelectorAll('.ggrid').forEach(g => {
     const n = g.children.length, w = g.clientWidth; if (!n || !w) return;
     const max = Math.max(1, Math.floor((w + 18) / (290 + 18)));
-    const cols = Math.ceil(n / Math.ceil(n / max));          // sebar rata: 6 kartu → 3+3, bukan 2+2+2+0
-    g.style.columnWidth = 'auto'; g.style.columnCount = cols;
+    const cols = Math.min(n, max);                          // kolom penuh (mis. 4); kartu diisi kiri→kanan, baris demi baris
+    g.style.display = 'grid'; g.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`; g.style.columnGap = '18px'; g.style.rowGap = '18px'; g.style.alignItems = 'start';
+    g.style.columnCount = ''; g.style.columnWidth = '';
     g.style.maxWidth = n < max ? (cols * 460) + 'px' : '';    // 1–2 kartu jangan melar selebar layar
   });
 }
