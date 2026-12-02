@@ -612,7 +612,7 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { Outbox.flush(); pollNow(); } });
 window.addEventListener('online', () => { S.ui.offline = false; Outbox.flush(); });
-const onMq = () => renderAll();
+const onMq = () => { renderAll(); syncThemeColor(); };
 if (mqWide.addEventListener) mqWide.addEventListener('change', onMq); else if (mqWide.addListener) mqWide.addListener(onMq);
 
 // ── Mulai ──

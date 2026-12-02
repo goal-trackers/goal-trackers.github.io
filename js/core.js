@@ -296,7 +296,7 @@ function doLogout() {
     Outbox.clear();
     DATA_KEYS.forEach(k => { S[k] = Array.isArray(S[k]) ? [] : (k === 'settings' ? {} : null); });
     closeSheet();
-    showLogin();
+    showLogin(); syncThemeColor();
   };
   if (Outbox.q.length) confirmBox({ title: 'Keluar sekarang?', text: `Masih ada ${Outbox.q.length} perubahan yang belum tersimpan ke server dan akan hilang.`, ok: 'Tetap keluar', danger: true }, go);
   else go();
@@ -333,9 +333,15 @@ function applyTheme(t, silent) {
   lsSet(KEY.theme, t);
   const i = $('#themeIcon');
   if (i) i.className = 'bi ' + (t === 'dark' ? 'bi-sun' : 'bi-moon-stars');
-  const meta = document.querySelector('meta[name=theme-color]');
-  if (meta) meta.content = t === 'dark' ? '#000000' : '#111111';
+  syncThemeColor();
   if (!silent && S.me) renderPage(S.ui.page);
+}
+/** Warna status bar HP mengikuti latar aplikasi (layar login tetap gelap) */
+function syncThemeColor() {
+  const meta = document.querySelector('meta[name=theme-color]'); if (!meta) return;
+  const app = document.getElementById('app'), inApp = !!(app && !app.hidden);
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || getComputedStyle(document.body).backgroundColor;
+  meta.content = inApp ? bg : '#0b0b0c';
 }
 
 // ============================================================
@@ -361,6 +367,7 @@ function navigateTo(page, opts = {}) {
   $$('.page').forEach(p => p.classList.toggle('active', p.dataset.page === page));
   renderHeader();
   renderPage(page);
+  syncThemeColor();
   window.scrollTo(0, 0);
   closeSheet();
 }
