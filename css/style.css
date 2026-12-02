@@ -2566,3 +2566,11 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .m-tools .view-rail, .m-tools > .hx-back, .m-tools > .btn { box-shadow: none !important; filter: none !important; }
 }
 .hx-tiles .nk-tag { display: none !important; }
+/* Beranda mobile: salam di dalam foto, kolom cari naik; tanggal & notif lebih ke atas */
+@media (max-width: 767.98px) {
+  .nk-ph { height: calc(350px + env(safe-area-inset-top)) !important; margin-bottom: 12px !important; }
+  .nk-ph-top { top: calc(8px + env(safe-area-inset-top)) !important; }
+  .nk-ph-img { inset: -40px 0 -60px !important; background-position: center bottom 25px !important; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%) !important; mask-image: linear-gradient(180deg, #000 70%, transparent 100%) !important; }
+  .nk-ph::after { height: 42% !important; }
+  .nk-ph-tx { bottom: 12px !important; }
+}
