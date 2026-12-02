@@ -160,6 +160,19 @@ function keepScroll(fn) {
   const w = document.querySelector('#page-finance .harta-scroll'); if (w) { w.scrollLeft = tl; w.scrollTop = tt; }
 }
 
+/** Mobile: daftar baris modern (gambar · nama & keterangan · nilai) menggantikan tabel lebar */
+function hartaMobileList(jenis, items) {
+  const rows = items.map(h => {
+    const n = hartaNilai(h), beli = Number(h.harga_beli) || 0, v = (n.pasar || n.susut) ? n.v : 0, d = v && beli ? v - beli : null;
+    const sub = [Number(h.jumlah) && h.satuan ? `${fmtGram(h.jumlah)} ${esc(h.satuan)}` : '', h.tgl_beli ? fmtDate(h.tgl_beli) : '', esc(ownerName(h.pemilik_id))].filter(Boolean).join(' · ');
+    return `<button class="hx-row" data-action="editHarta" data-id="${h.harta_id}">
+      <span class="hx-row-th">${hartaThumb(h, 44)}</span>
+      <span class="hx-row-tx"><b>${esc(h.nama)}</b><small>${sub}</small>${h.lokasi ? `<small>${esc(h.lokasi)}</small>` : ''}</span>
+      <span class="hx-row-v"><b>${v ? fmtShort(v, 'Rp') : beli ? fmtShort(beli, 'Rp') : '-'}</b>${d !== null ? `<small class="${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '+' : '−'}${fmtShort(Math.abs(d), 'Rp')} · ${d >= 0 ? '+' : '−'}${fmtN(Math.round(Math.abs(d / beli * 100) * 10) / 10)}%</small>` : `<small>harga beli</small>`}</span>
+    </button>`;
+  }).join('');
+  return `<div class="hx-list">${rows}</div>`;
+}
 // ── Kolom tabel per jenis harta ──
 function hartaCols(jenis) {
   const rp = v => v ? fmtVal(Math.round(v), 'Rp') : '<span class="muted">-</span>';
@@ -196,6 +209,7 @@ function hartaCols(jenis) {
   return [{ h: '', td: h => hartaThumb(h, 30) }, nama, qty('Jumlah'), tgl, hb, owner, lok('Lokasi'), aksi];
 }
 function hartaTableHtml(jenis, items) {
+  if (typeof mqWide !== 'undefined' && !mqWide.matches) return hartaMobileList(jenis, items);
   const cols = hartaCols(jenis);
   const head = cols.map(c => `<th${c.num ? ' class="num"' : ''}>${c.h}</th>`).join('');
   const body = items.map(h => `<tr>${cols.map(c => `<td${c.num ? ' class="num"' : ''}>${c.td(h)}</td>`).join('')}</tr>`).join('');
