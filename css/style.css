@@ -2619,3 +2619,6 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .inv-big svg, .inv-big img { width: 64px !important; height: 64px !important; }
 .inv-head { margin: 4px 2px 12px; font-size: 16px; }
 .inv-head b { font-size: 18px; margin-right: 6px; }
+.inv-tile .nk-thumb { background: transparent !important; }
+.inv-big svg, .inv-big img, .inv-big .asset-img { width: 92px !important; height: 92px !important; }
+.hx-tiles .nk-card.inv-tile[style*="--c"] .nk-thumb { background: transparent !important; }
