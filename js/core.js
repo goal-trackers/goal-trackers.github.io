@@ -69,7 +69,7 @@ const GOAL_PH = [[/insta ?360|kamera|camera/i, 'insta360'], [/liburan.*des(ember
 const goalPhoto = g => { const t = String((g && g.judul) || ''); const m = GOAL_PH.find(([r]) => r.test(t)); return m ? `img/ph/${m[1]}.webp` : ''; };
 /* Muat foto sampul lebih awal supaya kartu langsung tampil saat halaman dibuka */
 setTimeout(() => { try { [...new Set(GOAL_PH.map(x => `img/ph/${x[1]}.webp`))].forEach(u => { const i = new Image(); i.decoding = 'async'; i.src = u; }); } catch (e) { } }, 400);
-const HARTA_PH = { Emas: 'img/ph/emas2.webp', Dinar: 'img/ph/dinar.webp', Tanah: 'img/ph/tanah.webp' };
+const HARTA_PH = { Emas: 'img/ph/emas2.webp', Dinar: 'img/ph/dinar.webp', Tanah: 'img/ph/tanah.webp', Kendaraan: 'img/ph/kendaraan.webp' };
 const ICON_LABEL = { 'bi-bank': 'Bank', 'bi-coin-rp': 'RDPU (koin Rupiah)', 'bi-cash-coin': 'Uang tunai', 'bi-graph-up-arrow': 'Reksadana / investasi', 'bi-safe2': 'Brankas / dana darurat', 'bi-wallet2': 'Dompet / keuangan' };
 /** Avatar bergaya garis (Pinterest): kode pendek ≤8 huruf → ikon. Emoji lama otomatis dipetakan. */
 const AV_IC = { 'i:ayah': ['bi-person', 'Ayah'], 'i:ibu': ['bi-ibu', 'Ibu'], 'i:anak': ['bi-person-arms-up', 'Anak'], 'i:smile': ['bi-emoji-smile', 'Senyum'],
