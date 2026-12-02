@@ -2381,3 +2381,11 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   main.panel { border-radius: 0 !important; margin-top: 0 !important; padding-top: calc(22px + env(safe-area-inset-top)) !important; }
   .nk-ph { margin-top: calc(-22px - env(safe-area-inset-top)) !important; }
 }
+/* Goals mobile: kartu grid gaya nook menggantikan tampilan lama; pilihan tampilan disembunyikan */
+@media (max-width: 767.98px) {
+  #page-goals .view-rail:not(.rail-filter) { display: none !important; }
+  #goalList.bt-board { background: none !important; padding: 0 !important; margin: 0 !important; border: 0 !important; box-shadow: none !important; }
+  #page-goals .board-tabs-wrap { margin-bottom: 0 !important; }
+  #goalList .nk-grid { margin-top: 14px; }
+}
+@media (max-width: 767.98px) { #page-goals .search-pill { background: var(--card) !important; border-radius: 999px !important; height: 50px; } }

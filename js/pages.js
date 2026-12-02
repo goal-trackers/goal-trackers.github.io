@@ -147,15 +147,18 @@ function nookGoals(live) {
 function nookGridHtml(live) {
   const l = nookGoals(live);
   if (!l.length) return `<div class="nk-empty">Belum ada goal berjalan di sini.</div>`;
-  return l.slice(0, 8).map(g => {
+  return l.slice(0, 8).map(nookCard).join('');
+}
+function nookCard(g) {
+  {
     const st = goalState(g), left = dayDiff(today(), g.tenggat);
     const sub = `${valueText(g)}${targetText(g) ? ' dari ' + targetText(g) : ''}`;
     const plus = canLog(g) ? `<button class="nk-plus" data-action="${g.tipe_target === 'Checklist' ? 'addTask' : 'logProgress'}" data-id="${g.goal_id}" aria-label="Catat progres ${esc(g.judul)}"><i class="bi bi-plus-lg"></i></button>` : '';
     return `<article class="nk-card" data-action="openGoal" data-id="${g.goal_id}" aria-label="${esc(g.judul)}">
       <div class="nk-thumb" style="--c:${esc(goalColor(g))}"><i class="bi ${esc(goalIcon(g))}"></i>${g.jenis === 'Bersama' ? '<span class="nk-tag"><i class="bi bi-people"></i></span>' : ''}</div>
-      <h4>${esc(g.judul)}</h4><p>${sub}</p><p class="${st === 'overdue' ? 'nk-late' : ''}">${left >= 0 ? `Sisa ${left} hari` : `Lewat ${-left} hari`}</p>
+      <h4>${esc(g.judul)}</h4><p>${sub}</p><p class="${st === 'overdue' ? 'nk-late' : ''}">${st === 'done' ? 'Selesai' : left >= 0 ? `Sisa ${left} hari` : `Lewat ${-left} hari`}</p>
       <div class="nk-foot"><b>${pctInt(g)}%</b>${plus}</div></article>`;
-  }).join('');
+  }
 }
 function nookHtml(live) {
   const act = nookGoals(live);
@@ -305,6 +308,7 @@ function renderGoalList() {
     box.innerHTML = `<div class="card">${emptyHtml('bi-search', S.ui.goalQuery ? 'Tidak ada goal yang cocok dengan pencarian.' : 'Belum ada goal di sini.', '<button class="btn btn-dark btn-sm" data-action="newGoal">Buat goal baru</button>')}</div>`;
     return;
   }
+  if (!mqWide.matches) { box.innerHTML = `<div class="nk-grid">${list.map(nookCard).join('')}</div>`; return; }
   const v = S.ui.goalView;
   if (v === 'list') { box.innerHTML = `<div class="glist">${list.map(rowItem).join('')}</div>`; return; }
   if (v === 'grid') { box.innerHTML = `<div class="ggrid">${list.map(g => `<div class="m-item">${goalCard(g)}</div>`).join('')}</div>`; return; }
