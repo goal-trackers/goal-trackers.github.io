@@ -415,7 +415,7 @@ function mobileTools(page) {
     lay.parentNode.insertBefore(row, lay);
     const back = root.querySelector('.hx-back');
     if (back) { back.innerHTML = '<i class="bi bi-arrow-left"></i>'; back.setAttribute('aria-label', 'Semua harta'); row.appendChild(back); btn.remove(); }
-    else row.appendChild(btn);
+    else { if (page === 'finance') { btn.setAttribute('aria-label', btn.textContent.trim()); btn.classList.add('m-plus'); } row.appendChild(btn); }
     row.appendChild(rail);
   });
 }

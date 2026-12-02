@@ -2535,3 +2535,8 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 @media (max-width: 767.98px) {
   .m-tools > .hx-back { background: var(--card) !important; color: var(--text) !important; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
 }
+/* Finansial mobile: tombol tambah jadi ikon + bulat putih */
+@media (max-width: 767.98px) {
+  .m-tools > .btn.m-plus { width: 48px; height: 48px; padding: 0 !important; justify-content: center; border-radius: 50% !important; font-size: 0 !important; gap: 0; background: var(--card) !important; color: var(--text) !important; border: 0 !important; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .m-tools > .btn.m-plus .bi { font-size: 20px; margin: 0 !important; }
+}
