@@ -157,7 +157,7 @@ function nookCard(g) {
     return `<article class="nk-card" data-action="openGoal" data-id="${g.goal_id}" aria-label="${esc(g.judul)}">
       <div class="nk-thumb" style="--c:${esc(goalColor(g))}"><i class="bi ${esc(goalIcon(g))}"></i>${g.jenis === 'Bersama' ? '<span class="nk-tag"><i class="bi bi-people"></i></span>' : ''}</div>
       <h4>${esc(g.judul)}</h4><p>${sub}</p><p class="${st === 'overdue' ? 'nk-late' : ''}">${st === 'done' ? 'Selesai' : left >= 0 ? `Sisa ${left} hari` : `Lewat ${-left} hari`}</p>
-      <div class="nk-foot"><b>${pctInt(g)}%</b>${plus}</div></article>`;
+      <div class="nk-foot"><b>${pctInt(g)}%</b><i class="nk-bar" style="--p:${Math.min(100, goalPct(g))}%"></i>${plus}</div></article>`;
   }
 }
 function nookHtml(live) {
