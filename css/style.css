@@ -2645,3 +2645,4 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .qa-ic .bi { margin: 0 !important; color: #1B1B1B !important; }
 .qa-list button.danger .qa-ic .bi { color: #C0392B !important; }
 @media (min-width: 768px) { .ggrid[style*="grid-template-columns"] > .m-item { margin: 0 !important; break-inside: auto; } }
+@media (min-width: 768px) { #page-finance .rail-add { display: none !important; } #page-finance .goals-layout:has(> .rail-stack > .rail-add) { grid-template-columns: minmax(0, 1fr) !important; } #page-finance .goals-layout > .rail-stack:not(:has(> .view-rail:not(.rail-add):not(.rail-filter):not([style*="none"]))) { display: none !important; } }
