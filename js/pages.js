@@ -155,7 +155,7 @@ function nookCard(g) {
     const sub = `${valueText(g)}${targetText(g) ? ' dari ' + targetText(g) : ''}`;
     const plus = canLog(g) && st !== 'done' ? `<button class="nk-plus" data-action="${g.tipe_target === 'Checklist' ? 'addTask' : 'logProgress'}" data-id="${g.goal_id}" aria-label="Catat progres ${esc(g.judul)}"><i class="bi bi-plus-lg"></i></button>` : '';
     return `<article class="nk-card" data-action="openGoal" data-id="${g.goal_id}" style="--c:${esc(goalColor(g))}" aria-label="${esc(g.judul)}">
-      <div class="nk-thumb${goalPhoto(g) ? ' has-ph' : ''}" style="--c:${esc(goalColor(g))}">${goalPhoto(g) ? `<img class="nk-ph-cover" src="${goalPhoto(g)}" alt="" loading="lazy" decoding="async">` : `<i class="bi ${esc(goalIcon(g))}"></i>`}${g.jenis === 'Bersama' ? '<span class="nk-tag"><i class="bi bi-people"></i></span>' : ''}</div>
+      <div class="nk-thumb${goalPhoto(g) ? ' has-ph' : ''}" style="--c:${esc(goalColor(g))}">${goalPhoto(g) ? `<img class="nk-ph-cover" src="${goalPhoto(g)}" alt="" decoding="async">` : `<i class="bi ${esc(goalIcon(g))}"></i>`}${g.jenis === 'Bersama' ? '<span class="nk-tag"><i class="bi bi-people"></i></span>' : ''}</div>
       <h4>${esc(g.judul)}</h4><p>${sub}</p><p class="${st === 'overdue' ? 'nk-late' : ''}">${st === 'done' ? 'Selesai' : left >= 0 ? `Sisa ${left} hari` : `Lewat ${-left} hari`}</p>
       <div class="nk-foot"><b>${pctInt(g)}%</b><i class="nk-bar" style="--p:${Math.min(100, goalPct(g))}%"></i></div></article>`;
   }

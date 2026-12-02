@@ -298,7 +298,7 @@ function finHartaHtml() {
   if (mob && !S.ui.hartaOpen) {
     const owns = Object.keys(HARTA).filter(j => sum[j]);
     const tiles = owns.map(j => `<article class="nk-card hx-tile" data-action="hartaPilih" data-jenis="${j}" style="--c:${HARTA[j].c}" aria-label="Buka ${esc(j)}">
-        <div class="nk-thumb${HARTA_PH[j] ? ' has-ph' : ''}" style="--c:${HARTA[j].c}">${HARTA_PH[j] ? `<img class="nk-ph-cover" src="${HARTA_PH[j]}" alt="" loading="lazy" decoding="async">` : HX_SVG[j] ? `<span class="hx-big">${HX_SVG[j]}</span>` : `<i class="bi ${HARTA[j].icon}"></i>`}<span class="nk-tag">${sum[j].n}</span></div>
+        <div class="nk-thumb${HARTA_PH[j] ? ' has-ph' : ''}" style="--c:${HARTA[j].c}">${HARTA_PH[j] ? `<img class="nk-ph-cover" src="${HARTA_PH[j]}" alt="" decoding="async">` : HX_SVG[j] ? `<span class="hx-big">${HX_SVG[j]}</span>` : `<i class="bi ${HARTA[j].icon}"></i>`}<span class="nk-tag">${sum[j].n}</span></div>
         <h4>${esc(j)}</h4><p>${qtyText(sum[j].qty)}</p>
         <div class="nk-foot"><b>${fmtShort(sum[j].nilai, 'Rp')}</b><span class="nk-plus"><i class="bi bi-arrow-up-right"></i></span></div></article>`).join('');
     const add = `<article class="nk-card hx-tile hx-add" data-action="newHarta" data-jenis="${owns[0] || 'Emas'}" aria-label="Tambah harta"><div class="nk-thumb" style="--c:var(--bg)"><i class="bi bi-plus-lg"></i></div><h4>Tambah harta</h4><p>Emas, tanah, kendaraan…</p></article>`;
