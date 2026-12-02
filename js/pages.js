@@ -282,10 +282,10 @@ function renderGoals() {
   const ownTabs = [['semua', 'Semua'], ['saya', 'Milik Saya'], ['pasangan', p ? 'Milik ' + p.nama : 'Pasangan'], ['bersama', 'Bersama'], ['selesai', 'Selesai']]
     .map(([k, l]) => `<button role="tab" aria-selected="${u.goalTab === k}" class="${u.goalTab === k ? 'on' : ''}" style="--c:#D5F0F7" data-action="goalTab" data-tab="${k}">${esc(l)}<span class="bt-n">${count[k]}</span></button>`).join('');
   $('#page-goals').innerHTML = `
-    <div class="page-head">
+    <div class="page-head fin-head goals-head">
       <div><p class="eyebrow">${count.semua} goal berjalan & selesai</p><h1>Goal Kami <span class="h-ic" style="--c:#D5F0F7" aria-hidden="true"><i class="bi bi-bullseye"></i></span></h1>${motto('goals')}</div>
       <div class="dash-right goals-right">
-        <label class="search-pill"><i class="bi bi-search"></i><input id="goalSearch" type="search" placeholder="Cari judul goal…" value="${esc(u.goalQuery)}" data-input="goalSearch" aria-label="Cari goal"></label>
+        <nav class="fin-secs hscroll goal-secs" aria-label="Kelompok goal">${[['semua', 'Semua'], ['saya', 'Milik Saya'], ['pasangan', p ? 'Milik ' + p.nama : 'Pasangan'], ['bersama', 'Bersama'], ['selesai', 'Selesai']].map(([k, l]) => `<button class="fin-sec-t ${u.goalTab === k ? 'on' : ''}" data-action="goalTab" data-tab="${k}" aria-pressed="${u.goalTab === k}">${esc(l)} <span class="n">${count[k]}</span></button>`).join('')}</nav>
         <button class="btn btn-dark btn-sm" data-action="newGoal"><i class="bi bi-plus-lg"></i> Goal Baru</button>
       </div>
     </div>

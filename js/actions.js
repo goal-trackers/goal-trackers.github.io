@@ -323,7 +323,7 @@ const Actions = {
     // tetap fokus di kotak password dan kursor tidak lompat
     i.focus({ preventScroll: true }); try { if (a !== null) i.setSelectionRange(a, b); } catch (e) { }
   },
-  goalTab: d => { S.ui.goalTab = d.tab; keepRows('#page-goals', renderGoals); },
+  goalTab: d => { S.ui.goalTab = d.tab; S.ui.goalQuery = ''; keepRows('#page-goals', renderGoals); },
   goalCat: d => { S.ui.goalCat = d.id; keepRows('#page-goals', renderGoals); },
   goalView: d => { S.ui.goalView = d.view; lsSet(KEY.view, d.view); keepRows('#page-goals', renderGoals); },
   msAdd: () => { const tipe = $('#sheet form').tipe_target.value; $('#msList').insertAdjacentHTML('beforeend', msRow({}, tipe !== 'Checklist')); const r = $$('#msList .ms-row').pop(); r.querySelector('input').focus(); },
