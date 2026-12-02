@@ -415,7 +415,8 @@ function mobileTools(page) {
     const plus = btns.filter(b => b.querySelector('.bi-plus-lg, .bi-plus'));
     const btn = plus[plus.length - 1]; if (!btn) return;
     const row = document.createElement('div'); row.className = 'm-tools';
-    lay.parentNode.insertBefore(row, lay);
+    const prevHead = lay.previousElementSibling && lay.previousElementSibling.classList.contains('inv-head') ? lay.previousElementSibling : lay;
+    lay.parentNode.insertBefore(row, prevHead);
     const back = root.querySelector('.hx-back');
     if (back) { back.innerHTML = '<i class="bi bi-arrow-left"></i>'; back.setAttribute('aria-label', 'Semua harta'); row.appendChild(back); btn.remove(); }
     else { if (page === 'finance') { btn.setAttribute('aria-label', btn.textContent.trim()); btn.classList.add('m-plus'); } row.appendChild(btn); }

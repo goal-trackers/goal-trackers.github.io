@@ -2613,3 +2613,9 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   #page-finance:has(.hx-back) .board-tabs-wrap { display: none !important; }
 }
 @media (min-width: 768px) { .hx-tiles .nk-thumb .hx-big { display: grid; place-items: center; } .hx-tiles .nk-thumb .hx-big svg { width: 64px; height: 64px; } .hx-tiles .nk-card[style*="--c"] { background: var(--c); } .hx-tiles .nk-card[style*="--c"] .nk-thumb { background: rgba(255,255,255,.92) !important; } .hx-tiles .hx-add .nk-thumb { border: 2px dashed #D8D2C8; background: transparent !important; color: #77736C; } }
+/* Investasi: kotak per jenis */
+.inv-tile .nk-thumb { display: grid; place-items: center; }
+.inv-big { display: grid; place-items: center; }
+.inv-big svg, .inv-big img { width: 64px !important; height: 64px !important; }
+.inv-head { margin: 4px 2px 12px; font-size: 16px; }
+.inv-head b { font-size: 18px; margin-right: 6px; }

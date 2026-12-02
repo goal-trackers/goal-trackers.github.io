@@ -768,8 +768,42 @@ function finAssetsHtml() {
       'Catat SBN, Sukuk Ritel, ORI, ST, deposito, dll. Kupon bersih tiap bulan otomatis masuk ke rekening pilihan (diproses pukul 07.00 WITA pada tanggal kupon).',
       '<button class="btn btn-dark btn-sm" data-action="newAsset"><i class="bi bi-plus-lg"></i> Tambah Investasi</button>')}
     ${S.assets.some(isUsd) ? `<div class="mb-3">${kursInfoHtml()}</div>` : ''}${kuponInfo}
-    ${list.length ? finLayout(cards, rowsA) : `<div class="card">${emptyHtml('bi-bank', 'Belum ada investasi tercatat.', '<button class="btn btn-dark btn-sm" data-action="newAsset">Tambah investasi pertama</button>')}</div>`}`;
+    ${!list.length ? `<div class="card">${emptyHtml('bi-bank', 'Belum ada investasi tercatat.', '<button class="btn btn-dark btn-sm" data-action="newAsset">Tambah investasi pertama</button>')}</div>` : invTilesOrList(list, cards, rowsA)}`;
 }
+const INV_NAMA = { SR: 'Sukuk Ritel', ST: 'Sukuk Tabungan', ORI: 'Obligasi Ritel', SBR: 'Savings Bond Ritel', SBN: 'Surat Berharga Negara', Deposito: 'Deposito', Obligasi: 'Obligasi', USD: 'Tabungan USD', Lainnya: 'Investasi lain' };
+/** Investasi: kotak per jenis (seperti Harta); ketuk kotak untuk melihat seri-serinya */
+function invTilesOrList(list, cards, rowsA) {
+  const jenisOf = a => ASSET_BADGE[a.jenis] ? a.jenis : 'Lainnya';
+  const order = [...new Set(list.map(jenisOf))];
+  if (!S.ui.invOpen || !order.includes(S.ui.invOpen)) {
+    S.ui.invOpen = null;
+    const tiles = order.map(j => {
+      const items = list.filter(a => jenisOf(a) === j), act = items.filter(a => a.status === 'Aktif');
+      const nom = act.reduce((s, a) => s + nomRp(a), 0), kup = act.reduce((s, a) => s + assetInfo(a).net, 0);
+      const [fg, bg] = ASSET_BADGE[j];
+      return `<article class="nk-card hx-tile inv-tile" data-action="invPilih" data-jenis="${esc(j)}" style="--c:${bg}" aria-label="Buka ${esc(INV_NAMA[j] || j)}">
+        <div class="nk-thumb"><span class="inv-big">${assetBadgeSvg(items[0], 64)}</span></div>
+        <h4>${esc(INV_NAMA[j] || j)}</h4><p>${items.length} seri · ${esc(items.slice(0, 3).map(a => a.nama).join(', '))}${items.length > 3 ? '…' : ''}</p>
+        <p>kupon ${fmtShort(kup, 'Rp')}/bln</p>
+        <div class="nk-foot"><b>${fmtShort(nom, 'Rp')}</b><span class="nk-plus"><i class="bi bi-arrow-up-right"></i></span></div></article>`;
+    }).join('');
+    return `<div class="nk-grid hx-tiles mt-1">${tiles}</div>`;
+  }
+  const j = S.ui.invOpen, idx = list.map((a, i) => jenisOf(a) === j ? i : -1).filter(i => i >= 0);
+  const sub = list.filter(a => jenisOf(a) === j), act = sub.filter(a => a.status === 'Aktif');
+  const head = `<button class="hx-back" data-action="invTutup" aria-label="Semua investasi"><i class="bi bi-arrow-left"></i> Semua investasi</button>
+    <div class="inv-head"><b>${esc(INV_NAMA[j] || j)}</b> <span class="muted tiny">${sub.length} seri · ${fmtShort(act.reduce((s, a) => s + nomRp(a), 0), 'Rp')} · kupon ${fmtShort(act.reduce((s, a) => s + assetInfo(a).net, 0), 'Rp')}/bln</span></div>`;
+  return head + finLayout(idx.map(i => cards[i]), invRows(sub));
+}
+function invRows(list) {
+  return `<div class="glist">${list.map(a => { const i = assetInfo(a); return finRow({ act: `data-action="editAsset" data-id="${a.aset_id}"`, raw: assetBadgeSvg(a, 44), title: a.nama, tint: (ASSET_BADGE[a.jenis] || ASSET_BADGE.Lainnya)[1], fg: (ASSET_BADGE[a.jenis] || ASSET_BADGE.Lainnya)[0],
+    badge: a.status !== 'Aktif' ? `<span class="badge-s s-done" style="padding:2px 8px">${esc(a.status)}</span>` : '<span class="badge-s s-active" style="padding:2px 8px">Aktif</span>',
+    sub: `${esc(a.jenis)} · ${isUsd(a) ? fmtUsd(a.nominal) + ' ≈ ' + fmtShort(nomRp(a), 'Rp') : fmtShort(a.nominal, 'Rp')} · ${isUsd(a) ? 'bunga' : 'kupon'} ${fmtShort(i.net, 'Rp')}/bln · ${i.k}/${i.n} bln`, pct: i.pct, right: Math.round(i.pct) + '%' }); }).join('')}</div>`;
+}
+Object.assign(Actions, {
+  invPilih: d => { S.ui.invOpen = d.jenis; renderFinance(); window.scrollTo(0, 0); },
+  invTutup: () => { S.ui.invOpen = null; renderFinance(); window.scrollTo(0, 0); }
+});
 function finLoansHtml() {
   const list = S.loans.slice().sort((a, b) => (loanInfo(a).done ? 1 : 0) - (loanInfo(b).done ? 1 : 0));
   const cards = list.map(l => {
