@@ -2584,3 +2584,7 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .bottom-nav button[data-nav].active::before { width: 46px; }
   [data-theme="dark"] .bottom-nav button[data-nav].active { color: #F2F2F0 !important; }
 }
+/* Desktop: bila kolom rail kosong (pilihan tampilan dipindah ke Pengaturan), papan memakai lebar penuh */
+@media (min-width: 768px) {
+  .goals-layout:has(> .view-rail:not(.rail-filter):not(.rail-add)) { grid-template-columns: minmax(0, 1fr) !important; }
+}
