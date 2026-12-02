@@ -2403,3 +2403,8 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   #page-goals .search-pill { width: 100% !important; margin: 0 !important; }
 }
 @media (max-width: 767.98px) { #page-goals .goals-right { display: none !important; } }
+/* Sambungan halus antara status bar HP (#A0A6FE) dan foto keluarga */
+@media (max-width: 767.98px) {
+  .nk-ph::before { content: ''; position: absolute; inset: 0 0 auto; height: 90px; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, #A0A6FE 0%, rgba(160,166,254,.75) 30%, rgba(160,166,254,0) 100%); }
+}
