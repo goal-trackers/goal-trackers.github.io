@@ -2588,3 +2588,13 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 @media (min-width: 768px) {
   .goals-layout:has(> .view-rail:not(.rail-filter):not(.rail-add)) { grid-template-columns: minmax(0, 1fr) !important; }
 }
+/* Desktop: kartu bersih tanpa papan, selotip, paku & kemiringan (sama seperti mobile) */
+@media (min-width: 768px) {
+  .bt-board.bt-paper, #page-finance .bt-board, .ggrid { background: none !important; background-image: none !important; box-shadow: none !important; border: 0 !important; }
+  #page-finance .bt-board { padding: 0 !important; }
+  .ggrid { padding: 0 !important; border-radius: 0 !important; }
+  .ggrid > .m-item { transform: none !important; padding: 0 !important; margin-bottom: 18px !important; }
+  .ggrid > .m-item::before, .ggrid > .m-item::after, .ggrid > .m-item > *::before { content: none !important; display: none !important; }
+  .ggrid > .m-item > * { border-radius: 24px !important; background-image: none !important; box-shadow: 0 1px 2px rgba(0,0,0,.04) !important; transform: none !important; position: relative; }
+  .ggrid .card-more { top: 14px !important; right: 14px !important; width: 40px; height: 40px; background: rgba(255,255,255,.7) !important; border: 0 !important; box-shadow: none !important; }
+}
