@@ -265,8 +265,9 @@ function hartaJenisSummary() {
   const noun = { Emas: 'keping', Perak: 'keping', Tanah: 'bidang' }[k];
   const jml = s ? (noun ? `${s.n} ${noun} / ${qtyText(s.qty)}` : qtyText(s.qty)) : (noun ? `0 ${noun}` : '0 ' + t.satuan);
   return `<div class="bt-sum">
-      <div class="bt-sum-l"><div class="harta-own">${esc(k)} yang dimiliki <b>${jml}</b></div>
-      <div class="tiny muted">${s ? `Taksiran ${fmtShort(s.nilai, 'Rp')}${s.modal ? ` · Modal ${fmtShort(s.modal, 'Rp')}` : ''}` : 'Belum ada catatan'}${k === 'Dinar' && !hargaPasar('Dinar') && dinarEstimasi() ? ' · ≈ buyback emas Antam × 4,25 gr × 91,7% (22K)' : ''}</div></div>
+      <div class="bt-sum-l"><div class="inv-head"><button class="inv-back" data-action="hartaTutup" aria-label="Semua harta"><i class="bi bi-arrow-left"></i></button>
+      <div class="inv-ht"><b>${esc(k)}</b><span>${jml}${s ? ` · Taksiran ${fmtShort(s.nilai, "Rp")}${s.modal ? ` · Modal ${fmtShort(s.modal, "Rp")}` : ""}` : ""}</span></div></div>
+      <div class="tiny muted hx-sub-old">${s ? `Taksiran ${fmtShort(s.nilai, 'Rp')}${s.modal ? ` · Modal ${fmtShort(s.modal, 'Rp')}` : ''}` : 'Belum ada catatan'}${k === 'Dinar' && !hargaPasar('Dinar') && dinarEstimasi() ? ' · ≈ buyback emas Antam × 4,25 gr × 91,7% (22K)' : ''}</div></div>
       <div class="bt-sum-act">${hartaPriceBox(k)}</div>
     </div>`;
 }
@@ -356,7 +357,7 @@ function finHartaHtml() {
     <div class="table-wrap mt-2"><table class="tbl harta-tbl"><thead><tr><th></th><th>Nama</th><th class="num">Jumlah</th><th>Tgl jual</th><th class="num">Harga jual</th><th class="num">Modal</th><th></th></tr></thead><tbody>
     ${soldK.map(h => `<tr><td>${hartaThumb(h, 30)}</td><td><b>${esc(h.nama)}</b></td><td class="num">${fmtGram(h.jumlah)} ${esc(h.satuan)}</td><td>${h.tgl_jual ? fmtDate(h.tgl_jual) : '-'}</td><td class="num">${Number(h.harga_jual) ? fmtVal(h.harga_jual, 'Rp') : '-'}</td><td class="num">${Number(h.harga_beli) ? fmtVal(h.harga_beli, 'Rp') : '-'}</td>
       <td><button class="icon-btn sm" data-action="editHarta" data-id="${h.harta_id}" aria-label="Edit"><i class="bi bi-pencil"></i></button></td></tr>`).join('')}</tbody></table></div></details>` : '';
-  const back = mob ? `<button class="hx-back" data-action="hartaTutup"><i class="bi bi-arrow-left"></i> Semua harta</button>` : '';
+  const back = '';
   return `    ${back}${table}${soldHtml}`;
 }
 

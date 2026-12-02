@@ -2631,3 +2631,9 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .inv-ht { display: grid; min-width: 0; line-height: 1.3; }
 .inv-ht b { font-size: 19px; font-weight: 700; margin: 0 !important; }
 .inv-ht span { font-size: 13px; color: var(--muted); }
+.bt-sum .inv-head { margin: 4px 0 6px !important; }
+.bt-sum .hx-sub-old { margin-left: 66px; }
+#page-finance:has(.inv-back[data-action="hartaTutup"]) .board-tabs-wrap { display: none !important; }
+#page-finance .bt-sum .hx-sub-old { display: none !important; }
+#page-finance .bt-board > .bt-sum:has(.inv-head) { padding: 4px 0 8px !important; }
+#page-finance .bt-sum:has(.inv-head) .bt-sum-act { padding-left: 0 !important; margin-left: 0 !important; }
