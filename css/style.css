@@ -2452,3 +2452,8 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .hx-back { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 999px; background: var(--card); font-weight: 700; font-size: 14px; margin-top: 14px; }
   #page-finance .hx-back ~ .goals-layout .board-tabs-wrap { display: none !important; }
 }
+/* Tombol + di kartu: putih, garis lingkaran, ikon hitam */
+@media (max-width: 767.98px) {
+  .nk-plus, .hx-tiles .nk-plus { background: #fff !important; color: #1B1B1B !important; border: 1.5px solid #1B1B1B; box-shadow: none; }
+  [data-theme="dark"] .nk-plus, [data-theme="dark"] .hx-tiles .nk-plus { background: transparent !important; color: #F2F2F0 !important; border-color: #F2F2F0; }
+}
