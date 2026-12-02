@@ -341,8 +341,11 @@ function syncThemeColor() {
   const meta = document.querySelector('meta[name=theme-color]'); if (!meta) return;
   const app = document.getElementById('app'), inApp = !!(app && !app.hidden);
   const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || getComputedStyle(document.body).backgroundColor;
-  meta.content = inApp ? bg : '#0b0b0c';
+  const onPhoto = inApp && S.ui && S.ui.page === 'dashboard' && !(typeof mqWide !== 'undefined' && mqWide.matches) && (window.scrollY || 0) < 340;
+  const c = !inApp ? '#0b0b0c' : onPhoto ? '#A0A6FE' : bg;
+  if (meta.content !== c) meta.content = c;
 }
+window.addEventListener('scroll', () => { if (S && S.ui && S.ui.page === 'dashboard') syncThemeColor(); }, { passive: true });
 
 // ============================================================
 // ROUTER SPA (tanpa URL, tanpa server)
