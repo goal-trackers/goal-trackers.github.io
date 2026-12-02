@@ -2420,3 +2420,20 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .ggrid > .m-item > .card, .ggrid > .m-item > .tpl-card, .ggrid > .m-item > * { position: relative; }
 }
 @media (max-width: 767.98px) { .ggrid > .m-item + .m-item { margin-top: 14px !important; } }
+/* Mobile: baris rekening rapi — ikon | nama & keterangan; di bawahnya saldo kiri, tombol kanan */
+@media (max-width: 767.98px) {
+  .rek-row { display: grid !important; grid-template-columns: 52px minmax(0, 1fr) auto; grid-template-areas: "ic info info" "ic saldo acts"; column-gap: 12px; row-gap: 8px; align-items: center; padding: 14px 0; }
+  .rek-row > :nth-child(1) { grid-area: ic; align-self: start; width: 52px !important; height: 52px !important; }
+  .rek-row > :nth-child(2) { grid-area: info; }
+  .rek-row > .rek-saldo { grid-area: saldo; margin: 0 !important; text-align: left !important; font-size: 18px; }
+  .rek-row > .rek-saldo small { font-size: 12px; }
+  .rek-row > :last-child { grid-area: acts; justify-self: end; }
+  .rek-row .icon-btn.sm { width: 36px; height: 36px; font-size: 15px; }
+}
+@media (max-width: 767.98px) { .rek-row > .rek-saldo { white-space: normal; min-width: 0; line-height: 1.25; } .rek-row > .rek-saldo small { white-space: normal; } }
+@media (max-width: 767.98px) {
+  .rek-row { grid-template-columns: 52px minmax(0, 1fr) !important; grid-template-areas: "ic info" "ic saldo" "ic acts" !important; }
+  .rek-row > .rek-saldo { white-space: nowrap; }
+  .rek-row > .rek-saldo small { display: inline !important; margin-left: 6px; white-space: nowrap; }
+  .rek-row > :last-child { justify-self: start; }
+}
