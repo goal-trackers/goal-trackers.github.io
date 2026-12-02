@@ -2598,3 +2598,18 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .ggrid > .m-item > * { border-radius: 24px !important; background-image: none !important; box-shadow: 0 1px 2px rgba(0,0,0,.04) !important; transform: none !important; position: relative; }
   .ggrid .card-more { top: 14px !important; right: 14px !important; width: 40px; height: 40px; background: rgba(255,255,255,.7) !important; border: 0 !important; box-shadow: none !important; }
 }
+/* Desktop: Harta memakai kotak per jenis seperti mobile */
+@media (min-width: 768px) {
+  .hx-tiles.nk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+  .hx-tiles .nk-card { padding: 12px 12px 14px; border-radius: 26px; transition: transform .2s ease, box-shadow .2s ease; display: flex; flex-direction: column; }
+  .hx-tiles .nk-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -16px rgba(40,30,10,.35); }
+  .hx-tiles .nk-thumb { position: relative; height: 150px; border-radius: 20px; margin-bottom: 12px; display: grid; place-items: center; font-size: 44px; }
+  .hx-tiles .nk-card h4 { font-size: 17px; font-weight: 700; margin: 0 2px 2px; }
+  .hx-tiles .nk-card p { font-size: 13px; color: #5F5B55; margin: 0 2px; }
+  .hx-tiles .nk-foot { display: flex; align-items: center; justify-content: space-between; margin: auto 2px 0; padding-top: 12px; }
+  .hx-tiles .nk-foot b { font-size: 18px; }
+  .hx-tiles .nk-plus { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.9); color: #1B1B1B; }
+  .hx-back { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 999px; background: var(--card); font-weight: 700; font-size: 14px; margin: 4px 0 12px; }
+  #page-finance:has(.hx-back) .board-tabs-wrap { display: none !important; }
+}
+@media (min-width: 768px) { .hx-tiles .nk-thumb .hx-big { display: grid; place-items: center; } .hx-tiles .nk-thumb .hx-big svg { width: 64px; height: 64px; } .hx-tiles .nk-card[style*="--c"] { background: var(--c); } .hx-tiles .nk-card[style*="--c"] .nk-thumb { background: rgba(255,255,255,.92) !important; } .hx-tiles .hx-add .nk-thumb { border: 2px dashed #D8D2C8; background: transparent !important; color: #77736C; } }

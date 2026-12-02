@@ -294,7 +294,7 @@ function finHartaHtml() {
   const total = Object.keys(sum).reduce((s, k) => s + sum[k].nilai, 0);
   if (!HARTA[S.ui.hartaJenis]) S.ui.hartaJenis = Object.keys(HARTA).find(k => sum[k]) || 'Emas';
   // Mobile: tampilkan kotak per jenis harta yang dimiliki; ketuk kotak untuk membuka isinya
-  const mob = typeof mqWide !== 'undefined' && !mqWide.matches;
+  const mob = true;  // mobile & desktop: kotak per jenis harta, ketuk untuk membuka isinya
   if (mob && !S.ui.hartaOpen) {
     const owns = Object.keys(HARTA).filter(j => sum[j]);
     const tiles = owns.map(j => `<article class="nk-card hx-tile" data-action="hartaPilih" data-jenis="${j}" style="--c:${HARTA[j].c}" aria-label="Buka ${esc(j)}">
@@ -506,7 +506,7 @@ Object.assign(Actions, {
   hartaPilih: d => {
     const row = document.querySelector('#page-finance .bt-row'), x = row ? row.scrollLeft : 0;
     S.ui.hartaJenis = d.jenis; S.ui.hartaGram = 'all'; S.ui.hartaSeri = 'all';
-    if (typeof mqWide !== 'undefined' && !mqWide.matches && !S.ui.hartaOpen) { S.ui.hartaOpen = true; renderFinance(); window.scrollTo(0, 0); return; }
+    if (!S.ui.hartaOpen) { S.ui.hartaOpen = true; renderFinance(); window.scrollTo(0, 0); return; }
     keepScroll(renderFinance);
     const r2 = document.querySelector('#page-finance .bt-row'); if (!r2) return;
     r2.scrollLeft = x;
