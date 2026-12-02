@@ -652,6 +652,8 @@ const HeroFx = {
   frame() {
     HeroFx.ticking = false;
     if (HeroFx.reduce || S.ui.page !== 'dashboard') return;
+    const nk = document.querySelector('#page-dashboard .nk-ph');
+    if (nk && nk.offsetWidth) { const y = Math.max(0, window.scrollY || 0), im = nk.querySelector('.nk-ph-img'), tx = nk.querySelector('.nk-ph-tx'); if (y < 700) { if (im) im.style.transform = `translate3d(0,${(y * 0.45).toFixed(1)}px,0)`; if (tx) tx.style.opacity = Math.max(0, 1 - y / 260).toFixed(2); } return; }
     const hero = document.querySelector('#page-dashboard .dash-hero'); if (!hero) return;
     const h = hero.offsetHeight || 400, top = hero.getBoundingClientRect().top + window.scrollY;
     const y = Math.max(0, (window.scrollY || 0) - Math.max(0, top - 80));
