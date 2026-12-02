@@ -2365,3 +2365,13 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   [data-theme="dark"] .nk-ph-tx { color: #fff; }
   .nook { margin-top: 0 !important; }
 }
+/* Beranda mobile: header aplikasi disembunyikan, foto mulai dari paling atas */
+@media (max-width: 767.98px) {
+  body:has(#page-dashboard.active) .topbar { display: none !important; }
+}
+@media (max-width: 767.98px) {
+  body:has(#page-dashboard.active) main.panel { border-radius: 0 !important; margin-top: 0 !important; }
+  .nk-ph { --nk-pt: 22px; border-radius: 0 !important; height: calc(420px + env(safe-area-inset-top)); }
+  .nk-ph-top { top: calc(16px + env(safe-area-inset-top)); }
+  .nk-ph-img { inset: -40px 0 0; background-position: center 78% !important; }
+}
