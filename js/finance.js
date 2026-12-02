@@ -770,6 +770,7 @@ function finAssetsHtml() {
     ${S.assets.some(isUsd) ? `<div class="mb-3">${kursInfoHtml()}</div>` : ''}${kuponInfo}
     ${!list.length ? `<div class="card">${emptyHtml('bi-bank', 'Belum ada investasi tercatat.', '<button class="btn btn-dark btn-sm" data-action="newAsset">Tambah investasi pertama</button>')}</div>` : invTilesOrList(list, cards, rowsA)}`;
 }
+const INV_PH = { SR: 'img/ph/inv-sr.webp', ST: 'img/ph/inv-st.webp' };
 const INV_NAMA = { SR: 'Sukuk Ritel', ST: 'Sukuk Tabungan', ORI: 'Obligasi Ritel', SBR: 'Savings Bond Ritel', SBN: 'Surat Berharga Negara', Deposito: 'Deposito', Obligasi: 'Obligasi', USD: 'Tabungan USD', Lainnya: 'Investasi lain' };
 /** Investasi: kotak per jenis (seperti Harta); ketuk kotak untuk melihat seri-serinya */
 function invTilesOrList(list, cards, rowsA) {
@@ -782,7 +783,7 @@ function invTilesOrList(list, cards, rowsA) {
       const nom = act.reduce((s, a) => s + nomRp(a), 0), kup = act.reduce((s, a) => s + assetInfo(a).net, 0);
       const [fg, bg] = ASSET_BADGE[j];
       return `<article class="nk-card hx-tile inv-tile" data-action="invPilih" data-jenis="${esc(j)}" style="--c:${bg}" aria-label="Buka ${esc(INV_NAMA[j] || j)}">
-        <div class="nk-thumb"><span class="inv-big">${assetBadgeSvg(Object.assign({}, items[0], { nama: "" }), 64)}</span></div>
+        ${INV_PH[j] ? `<div class="nk-thumb has-ph"><img class="nk-ph-cover" src="${INV_PH[j]}" alt="" decoding="async"></div>` : `<div class="nk-thumb"><span class="inv-big">${assetBadgeSvg(Object.assign({}, items[0], { nama: "" }), 64)}</span></div>`}
         <h4>${esc(INV_NAMA[j] || j)}</h4><p>${items.length} seri · ${esc(items.slice(0, 3).map(a => a.nama).join(', '))}${items.length > 3 ? '…' : ''}</p>
         <p>kupon ${fmtShort(kup, 'Rp')}/bln</p>
         <div class="nk-foot"><b>${fmtShort(nom, 'Rp')}</b><span class="nk-plus"><i class="bi bi-arrow-up-right"></i></span></div></article>`;
