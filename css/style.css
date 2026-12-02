@@ -2375,3 +2375,9 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .nk-ph-top { top: calc(16px + env(safe-area-inset-top)); }
   .nk-ph-img { inset: -40px 0 0; background-position: center 78% !important; }
 }
+/* Mobile: header aplikasi disembunyikan di semua halaman */
+@media (max-width: 767.98px) {
+  .topbar { display: none !important; }
+  main.panel { border-radius: 0 !important; margin-top: 0 !important; padding-top: calc(22px + env(safe-area-inset-top)) !important; }
+  .nk-ph { margin-top: calc(-22px - env(safe-area-inset-top)) !important; }
+}
