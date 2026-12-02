@@ -2574,3 +2574,13 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .nk-ph::after { height: 42% !important; }
   .nk-ph-tx { bottom: 12px !important; }
 }
+/* Navbar mobile: tab aktif = teks tebal + garis di atas (tanpa pil hitam) */
+@media (max-width: 767.98px) {
+  .bottom-nav button[data-nav] { position: relative; background: transparent !important; color: #8A867F !important; overflow: visible; }
+  .bottom-nav button[data-nav] i, .bottom-nav button[data-nav] .nav-logo { color: inherit !important; }
+  .bottom-nav button[data-nav].active { background: transparent !important; color: #1B1B1B !important; font-weight: 800 !important; }
+  .bottom-nav button[data-nav].active i { -webkit-text-stroke: .6px currentColor; }
+  .bottom-nav button[data-nav]::before { content: ''; position: absolute; top: -3px; left: 50%; width: 0; height: 4px; border-radius: 0 0 4px 4px; background: #1DB45A; transform: translateX(-50%); transition: width .25s ease; }
+  .bottom-nav button[data-nav].active::before { width: 46px; }
+  [data-theme="dark"] .bottom-nav button[data-nav].active { color: #F2F2F0 !important; }
+}
