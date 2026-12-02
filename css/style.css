@@ -2408,3 +2408,14 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .nk-ph::before { content: ''; position: absolute; inset: 0 0 auto; height: 90px; z-index: -1; pointer-events: none;
     background: linear-gradient(180deg, #A0A6FE 0%, rgba(160,166,254,.75) 30%, rgba(160,166,254,0) 100%); }
 }
+/* Mobile: tampilan kartu (papan) jadi kotak profesional — tanpa papan, selotip, paku, kemiringan */
+@media (max-width: 767.98px) {
+  .ggrid { background: none !important; background-image: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; gap: 12px !important; }
+  .ggrid > .m-item { transform: none !important; padding: 0 !important; }
+  .ggrid > .m-item::before, .ggrid > .m-item::after { content: none !important; display: none !important; }
+  .ggrid > .m-item > * { border-radius: 24px !important; background-image: none !important; box-shadow: 0 1px 2px rgba(0,0,0,.04) !important; transform: none !important; }
+}
+@media (max-width: 767.98px) {
+  .ggrid .card-more, .ggrid .tpl-row > .card-more { top: 14px !important; right: 14px !important; width: 40px; height: 40px; background: rgba(255,255,255,.7) !important; border: 0 !important; box-shadow: none !important; }
+  .ggrid > .m-item > .card, .ggrid > .m-item > .tpl-card, .ggrid > .m-item > * { position: relative; }
+}
