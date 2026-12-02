@@ -170,7 +170,7 @@ function nookHtml(live) {
   return `<section class="nook" aria-label="Ringkasan goal">
     <div class="nk-ph"><div class="nk-ph-img" aria-hidden="true"></div>
       <div class="nk-ph-top"><span>${fmtLong(today())}</span><button class="nk-ph-btn" data-action="nav" data-page="notifications" aria-label="Notifikasi"><i class="bi bi-bell"></i></button></div>
-      <div class="nk-ph-tx"><span>Assalamu'alaikum,</span><b>Keluarga ${esc(S.users.map(u => u.nama).join(' & '))}</b></div></div>
+      <div class="nk-ph-tx"><span>Assalamu'alaikum,</span><b>${esc(S.me.nama)}</b></div></div>
     <form class="nk-search" data-form="dashSearch" role="search"><i class="bi bi-search"></i><input name="q" type="search" placeholder="Cari goal, tabungan, harta…" aria-label="Cari goal"><button type="button" class="nk-add" data-action="quickAdd" aria-label="Tambah"><i class="bi bi-plus-lg"></i></button></form>
     <div class="nk-chips">${chip('semua', '', 'Semua')}${chip('bersama', 'bi-people', 'Bersama')}${chip('saya', 'bi-person', 'Saya')}${chip('pasangan', 'bi-heart', esc((partner() || {}).nama || 'Pasangan'))}</div>
     ${fav ? `<div class="nk-hero" data-action="openGoal" data-id="${fav.goal_id}">
