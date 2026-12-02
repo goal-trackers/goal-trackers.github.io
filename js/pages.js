@@ -317,7 +317,8 @@ function renderGoalList() {
   const chart = fin.length && S.ui.goalTab !== 'selesai' ? `<div class="card mt-4"><h3>Tren Tabungan 12 Bulan <span class="muted tiny">batang = setoran per bulan · garis = total terkumpul</span></h3><div class="chart-box"><canvas id="chFin" aria-label="Grafik tren tabungan per bulan" role="img"></canvas></div></div>` : '';
   const after = () => { if (chart && typeof withChart === 'function') withChart(() => drawTrend('chFin', savingsSeries(monthsBack(today().slice(0, 7), 12)))); };
   if (!other.length) { box.innerHTML = finHtml + chart; after(); return; }
-  if (!mqWide.matches) { box.innerHTML = `${finHtml}${head2}<div class="nk-grid">${other.map(nookCard).join('')}</div>${chart}`; after(); return; }
+  // Mobile & desktop: goal lainnya memakai kartu kotak (warna kategori, kotak ikon/foto putih)
+  box.innerHTML = `${finHtml}${head2}<div class="nk-grid">${other.map(nookCard).join('')}</div>${chart}`; after(); return;
   const _list = list; list.length = 0; other.forEach(g => list.push(g));
   const _wrap = html => { box.innerHTML = finHtml + head2 + html + chart; after(); };
   const v = S.ui.goalView;

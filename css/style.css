@@ -2487,3 +2487,41 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .sv-grid .card-more { top: 14px !important; right: 14px !important; width: 40px; height: 40px; background: rgba(255,255,255,.7) !important; border: 0 !important; box-shadow: none !important; }
 }
 @media (min-width: 768px) { #goalList > .gl-sec:first-child { margin-top: 56px; } }
+
+/* Desktop: kartu goal gaya kotak (warna kategori + kotak ikon putih) seperti mobile */
+@media (min-width: 768px) {
+  .nk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .nk-card { background: var(--card); border-radius: 24px; padding: 10px 10px 12px; cursor: pointer; min-width: 0; display: flex; flex-direction: column; }
+  .nk-thumb { position: relative; height: 86px; border-radius: 18px; background: var(--c); display: grid; place-items: center; font-size: 34px; color: #1B1B1B; margin-bottom: 10px; }
+  .nk-tag { position: absolute; top: 7px; right: 7px; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.85); display: grid; place-items: center; font-size: 13px; }
+  .nk-card h4 { font-size: 14.5px; font-weight: 700; margin: 0 2px 2px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nk-card p { font-size: 12px; color: var(--muted); margin: 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nk-card p.nk-late { color: #D04A3A; }
+  .nk-foot { display: flex; align-items: center; justify-content: space-between; margin: auto 2px 0; padding-top: 10px; }
+  .nk-foot b { font-size: 16px; }
+  .nk-plus { width: 34px; height: 34px; border-radius: 50%; background: #1B1B1B; color: #fff; display: grid; place-items: center; font-size: 15px; }
+  .nk-empty { grid-column: 1 / -1; background: var(--card); border-radius: 20px; padding: 22px; text-align: center; color: var(--muted); font-size: 14px; }
+  .nk-foot { gap: 10px; }
+  .nk-bar { flex: 1; height: 6px; border-radius: 99px; background: #ECE8E1; position: relative; overflow: hidden; }
+  .nk-bar::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--p); min-width: 0; background: #1DB45A; border-radius: inherit; }
+  [data-theme="dark"] .nk-bar { background: #2c2c2a; }
+  .nk-plus, .hx-tiles .nk-plus { background: #fff !important; color: #1B1B1B !important; border: 1.5px solid #1B1B1B; box-shadow: none; }
+  [data-theme="dark"] .nk-plus, [data-theme="dark"] .hx-tiles .nk-plus { background: transparent !important; color: #F2F2F0 !important; border-color: #F2F2F0; }
+  .nk-card[style*="--c"] { background: var(--c); }
+  .nk-card[style*="--c"] .nk-thumb { background: rgba(255,255,255,.92) !important; }
+  .nk-card[style*="--c"] h4 { color: #1B1B1B; }
+  .nk-card[style*="--c"] p { color: #5F5B55; }
+  .nk-card[style*="--c"] .nk-foot b { color: #1B1B1B; }
+  .nk-card[style*="--c"] .nk-bar { background: rgba(255,255,255,.7); }
+  .nk-card[style*="--c"] .nk-tag { background: color-mix(in srgb, var(--c) 55%, #fff); }
+  .nk-card[style*="--c"] .nk-plus { background: rgba(255,255,255,.9) !important; border-color: transparent !important; }
+  .nk-foot { min-height: 34px; }
+  #goalList .nk-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+  #goalList .nk-card { padding: 12px 12px 14px; border-radius: 26px; transition: transform .2s ease, box-shadow .2s ease; }
+  #goalList .nk-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -16px rgba(40,30,10,.35); }
+  #goalList .nk-thumb { height: 140px; font-size: 44px; border-radius: 20px; margin-bottom: 12px; }
+  #goalList .nk-card h4 { font-size: 16px; }
+  #goalList .nk-card p { font-size: 13px; }
+  #page-goals .view-rail:not(.rail-filter) { display: none !important; }
+}
+.nk-thumb.has-ph { position: relative; }
