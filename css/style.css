@@ -2402,3 +2402,4 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   #page-goals .goals-right { width: 100%; margin: 0 !important; }
   #page-goals .search-pill { width: 100% !important; margin: 0 !important; }
 }
+@media (max-width: 767.98px) { #page-goals .goals-right { display: none !important; } }
