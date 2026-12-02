@@ -2643,3 +2643,4 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .qa-list button { display: flex; align-items: center; gap: 12px; }
 .qa-ic { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 12px; background: var(--c); color: #1B1B1B; display: grid; place-items: center; font-size: 18px; }
 .qa-ic .bi { margin: 0 !important; color: #1B1B1B !important; }
+.qa-list button.danger .qa-ic .bi { color: #C0392B !important; }

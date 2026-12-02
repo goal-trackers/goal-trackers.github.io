@@ -298,13 +298,13 @@ const Actions = {
       <button data-action="newHarta"><span class="qa-ic" style="--c:#FFE1C7"><i class="bi bi-gem"></i></span> Tambah harta</button></div>`),
   moreMenu: () => {
     const unread = S.notifications.filter(n => n.dibaca !== 'Ya').length;
-    openSheet('Lainnya', `<div class="menu-list">
-      <button data-action="nav" data-page="celebrate"><i class="bi bi-stars"></i> Galeri Perayaan</button>
-      <button data-action="nav" data-page="reports"><i class="bi bi-bar-chart-line"></i> Laporan</button>
-      <button data-action="nav" data-page="notifications"><i class="bi bi-bell"></i> Notifikasi ${unread ? `<span class="chip ms-auto" style="background:var(--mint)">${unread}</span>` : ''}</button>
-      <button data-action="nav" data-page="settings"><i class="bi bi-sliders"></i> Pengaturan</button>
-      <button data-action="toggleTheme"><i class="bi bi-circle-half"></i> Mode ${document.documentElement.getAttribute('data-theme') === 'dark' ? 'terang' : 'gelap'}</button>
-      <button class="danger" data-action="logout"><i class="bi bi-box-arrow-right"></i> Keluar</button></div>`);
+    openSheet('Lainnya', `<div class="menu-list qa-list">
+      <button data-action="nav" data-page="celebrate"><span class="qa-ic" style="--c:#FBEBB5"><i class="bi bi-stars"></i></span> Galeri Perayaan</button>
+      <button data-action="nav" data-page="reports"><span class="qa-ic" style="--c:#D5F0F7"><i class="bi bi-bar-chart-line"></i></span> Laporan</button>
+      <button data-action="nav" data-page="notifications"><span class="qa-ic" style="--c:#FFE1C7"><i class="bi bi-bell"></i></span> Notifikasi ${unread ? `<span class="chip ms-auto" style="background:var(--mint)">${unread}</span>` : ''}</button>
+      <button data-action="nav" data-page="settings"><span class="qa-ic" style="--c:#E8D3F5"><i class="bi bi-sliders"></i></span> Pengaturan</button>
+      <button data-action="toggleTheme"><span class="qa-ic" style="--c:#E6E2DB"><i class="bi bi-circle-half"></i></span> Mode ${document.documentElement.getAttribute('data-theme') === 'dark' ? 'terang' : 'gelap'}</button>
+      <button class="danger" data-action="logout"><span class="qa-ic" style="--c:#FDDCD8"><i class="bi bi-box-arrow-right"></i></span> Keluar</button></div>`);
   },
   profileMenu: () => openSheet('Akun', `<div class="d-flex align-items-center gap-3 mb-3">${avatarHtml(S.me, 'lg')}<div><b>${esc(S.me.nama)}</b><div class="tiny muted">${esc(S.me.email)} · ${esc(S.me.peran)}</div></div></div>
     <div class="menu-list">
