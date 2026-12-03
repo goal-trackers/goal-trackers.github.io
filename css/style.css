@@ -2673,3 +2673,5 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .hx-row-v b { font-size: 15px; font-weight: 800; }
 .hx-row-v small.up { color: var(--green-ink, #1B7F3A); font-weight: 600; }
 .hx-row-v small.down { color: var(--red-ink, #C0392B); font-weight: 600; }
+.nk-ph-btn { position: relative; }
+.nk-badge { position: absolute; top: 2px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: #E5484D; color: #fff; font-size: 11px; font-weight: 800; line-height: 20px; text-align: center; text-shadow: none; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }

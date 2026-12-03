@@ -169,7 +169,7 @@ function nookHtml(live) {
   const me = S.me;
   return `<section class="nook" aria-label="Ringkasan goal">
     <div class="nk-ph"><div class="nk-ph-img" aria-hidden="true"></div>
-      <div class="nk-ph-top"><span>${fmtLong(today())}</span><button class="nk-ph-btn" data-action="nav" data-page="notifications" aria-label="Notifikasi"><i class="bi bi-bell"></i></button></div>
+      <div class="nk-ph-top"><span>${fmtLong(today())}</span>${(() => { const n = S.notifications.filter(x => x.dibaca !== 'Ya').length; return `<button class="nk-ph-btn" data-action="nav" data-page="notifications" aria-label="Notifikasi${n ? `, ${n} belum dibaca` : ''}"><i class="bi bi-bell"></i>${n ? `<span class="nk-badge">${n > 99 ? '99+' : n}</span>` : ''}</button>`; })()}</div>
       <div class="nk-ph-tx"><span>Assalamu'alaikum,</span><b>${esc(S.me.nama)}</b></div></div>
     <form class="nk-search" data-form="dashSearch" role="search"><i class="bi bi-search"></i><input name="q" type="search" placeholder="Cari goal, tabungan, harta…" aria-label="Cari goal"></form>
     <div class="nk-chips">${chip('semua', '', 'Semua')}${chip('bersama', 'bi-people', 'Bersama')}${chip('saya', 'bi-person', 'Saya')}${chip('pasangan', 'bi-heart', esc((partner() || {}).nama || 'Pasangan'))}</div>
