@@ -155,7 +155,7 @@ function nookCard(g) {
     const sub = `${valueText(g)}${targetText(g) ? ' dari ' + targetText(g) : ''}`;
     const plus = canLog(g) && st !== 'done' ? `<button class="nk-plus" data-action="${g.tipe_target === 'Checklist' ? 'addTask' : 'logProgress'}" data-id="${g.goal_id}" aria-label="Catat progres ${esc(g.judul)}"><i class="bi bi-plus-lg"></i></button>` : '';
     const chk = g.tipe_target === 'Checklist', ed = canEdit(g) && g.status !== 'Arsip';
-    const menu = cardMenuBtn(`<button data-action="openGoal" data-id="${g.goal_id}"><i class="bi bi-list-ul"></i> Rincian</button>${canLog(g) && !chk && st !== 'done' ? `<button data-action="logProgress" data-id="${g.goal_id}"><i class="bi bi-plus-circle"></i> Catat progres</button>` : ''}${chk && ed ? `<button data-action="addTask" data-id="${g.goal_id}"><i class="bi bi-list-check"></i> Tambah tugas</button>` : ''}${canEdit(g) ? `<button data-action="editGoal" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit goal</button>` : ''}`, g.judul);
+    const menu = cardMenuBtn(`<button data-action="openGoal" data-id="${g.goal_id}"><i class="bi bi-list-ul"></i> Rincian</button>${canLog(g) && !chk && st !== 'done' ? `<button data-action="logProgress" data-id="${g.goal_id}"><i class="bi bi-plus-circle"></i> Catat progres</button>` : ''}${chk && ed ? `<button data-action="addTask" data-id="${g.goal_id}"><i class="bi bi-list-check"></i> Tambah tugas</button>` : ''}${canEdit(g) ? `<button data-action="editGoal" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit</button>` : ''}`, g.judul);
     return `<article class="nk-card has-more" style="--c:${esc(goalColor(g))}" aria-label="${esc(g.judul)}">${menu}
       <div class="nk-thumb${goalPhoto(g) ? ' has-ph' : ''}" style="--c:${esc(goalColor(g))}">${goalPhoto(g) ? `<img class="nk-ph-cover" src="${goalPhoto(g)}" alt="" decoding="async">` : `<i class="bi ${esc(goalIcon(g))}"></i>`}${g.jenis === 'Bersama' ? '<span class="nk-tag"><i class="bi bi-people"></i></span>' : ''}</div>
       <h4>${esc(g.judul)}</h4><p>${sub}</p><p class="${st === 'overdue' ? 'nk-late' : ''}">${st === 'done' ? 'Selesai' : left >= 0 ? `Sisa ${left} hari` : `Lewat ${-left} hari`}</p>
@@ -213,7 +213,7 @@ function renderDashboard() {
       <div class="dash-two mt-3">
         <div class="insight"><h3><i class="bi bi-stars"></i> Insight Pintar</h3><ul>${insights().map(i => `<li style="--c:${i.c}">${esc(i.t)}</li>`).join('')}</ul></div>
         ${f.count ? `<div class="card fin-card">
-          <h3 class="mb-0">Tabungan Target <button class="link-btn" data-action="nav" data-page="finance">Detail →</button></h3>
+          <h3 class="mb-0">Tabungan &amp; Rencana <button class="link-btn" data-action="nav" data-page="goals">Lihat semua →</button></h3>
           <div class="fin-row"><b>${fmtShort(f.saved, 'Rp')}</b><span class="muted tiny">dari ${fmtShort(f.target, 'Rp')}</span></div>
           <div class="pbar"><span style="width:${f.target ? Math.min(100, f.saved / f.target * 100) : 0}%"></span></div>
           <div class="fin-row tiny"><span class="muted">Bulan ini</span><strong>+${fmtShort(f.month, 'Rp')}</strong></div>
@@ -288,7 +288,7 @@ function renderGoals() {
       <div><p class="eyebrow">${count.semua} goal berjalan & selesai</p><h1>Goal Kami <span class="h-ic" style="--c:#D5F0F7" aria-hidden="true"><i class="bi bi-bullseye"></i></span></h1>${motto('goals')}</div>
       <div class="dash-right goals-right">
         <nav class="fin-secs hscroll goal-secs" aria-label="Kelompok goal">${[['semua', 'Semua'], ['saya', 'Milik Saya'], ['pasangan', p ? 'Milik ' + p.nama : 'Pasangan'], ['bersama', 'Bersama'], ['selesai', 'Selesai']].map(([k, l]) => `<button class="fin-sec-t ${u.goalTab === k ? 'on' : ''}" data-action="goalTab" data-tab="${k}" aria-pressed="${u.goalTab === k}">${esc(l)} <span class="n">${count[k]}</span></button>`).join('')}</nav>
-        <button class="btn btn-dark btn-sm" data-action="newGoal"><i class="bi bi-plus-lg"></i> Goal Baru</button>
+        <button class="btn btn-dark btn-sm" data-action="newGoal"><i class="bi bi-plus-lg"></i> Goal baru</button>
       </div>
     </div>
     <div class="goals-layout">
@@ -399,7 +399,7 @@ function renderDetail() {
   const mainAct = checklist ? 'addTask' : 'logProgress';
   const nkd = `<section class="nkd" aria-label="Ringkasan goal">
     <div class="nkd-top"><button class="nkd-ib" data-action="back" aria-label="Kembali"><i class="bi bi-arrow-left"></i></button>
-      <div class="nkd-tt"><b>Detail goal</b><span>${g.jenis === 'Bersama' ? 'Goal bersama' : 'Goal ' + esc(userById(g.pemilik_id).nama)} · ${esc(cat.nama)}</span></div>
+      <div class="nkd-tt"><b>Rincian goal</b><span>${g.jenis === 'Bersama' ? 'Goal bersama' : 'Goal ' + esc(userById(g.pemilik_id).nama)} · ${esc(cat.nama)}</span></div>
       ${edit || canLog(g) ? `<button class="nkd-ib" data-action="goalMore" data-id="${g.goal_id}" aria-label="Opsi lainnya"><i class="bi bi-three-dots-vertical"></i></button>` : '<span class="nkd-ib ghost"></span>'}</div>
     <div class="nkd-ringwrap"><div class="nkd-ring" style="--p:${Math.min(100, pct)}%"><div><b>${pctInt(g)}%</b><small>${checklist ? 'tercapai' : 'terkumpul'}</small></div></div>
       <div class="nkd-side">${g.jenis === 'Bersama' ? ownerAvatars(g) : avatarHtml(userById(g.pemilik_id), 'sm')}</div></div>

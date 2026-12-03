@@ -134,7 +134,7 @@ function openProgressForm(goalId, tipe) {
   let g = goalId ? goalById(goalId) : null;
   const list = g ? [g] : sortGoals(loggableGoals(tipe), 'prioritas');
   if (!list.length) {
-    toast(tipe === 'Finansial' ? 'Belum ada target tabungan aktif. Buat dulu ya!' : 'Belum ada goal yang bisa dicatat. Buat goal dulu ya!');
+    toast(tipe === 'Finansial' ? 'Belum ada tabungan aktif. Buat dulu ya!' : 'Belum ada goal yang bisa dicatat. Buat goal dulu ya!');
     openGoalForm(null, { tipe });
     return;
   }
@@ -364,9 +364,9 @@ const Actions = {
       ${canLog(g) && !chk ? `<button data-action="logProgress" data-id="${g.goal_id}"><i class="bi bi-plus-circle"></i> Catat progres</button>` : ''}
       ${chk && ed ? `<button data-action="addTask" data-id="${g.goal_id}"><i class="bi bi-list-check"></i> Tambah tugas</button>` : ''}
       ${ed && typeof bisaPengeluaran === 'function' && bisaPengeluaran(g) ? `<button data-action="newPengeluaran" data-id="${g.goal_id}"><i class="bi bi-receipt"></i> ${PKAT_INFO[pkProfile(g)].btn}</button>` : ''}
-      ${canEdit(g) ? `<button data-action="editGoal" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit goal</button>` : ''}
+      ${canEdit(g) ? `<button data-action="editGoal" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit</button>` : ''}
       ${canEdit(g) ? `<button data-action="archiveGoal" data-id="${g.goal_id}"><i class="bi ${g.status === 'Arsip' ? 'bi-arrow-counterclockwise' : 'bi-archive'}"></i> ${g.status === 'Arsip' ? 'Pulihkan dari arsip' : 'Arsipkan'}</button>` : ''}
-      ${canDelete(g) ? `<button class="danger" data-action="deleteGoal" data-id="${g.goal_id}"><i class="bi bi-trash3"></i> Hapus permanen</button>` : '<p class="tiny muted mb-0 px-2">Hanya Admin yang bisa menghapus goal bersama.</p>'}</div>`);
+      ${canDelete(g) ? `<button class="danger" data-action="deleteGoal" data-id="${g.goal_id}"><i class="bi bi-trash3"></i> Hapus</button>` : '<p class="tiny muted mb-0 px-2">Hanya Admin yang bisa menghapus goal bersama.</p>'}</div>`);
   },
   archiveGoal: d => {
     const g = goalById(d.id);
@@ -430,7 +430,7 @@ const Actions = {
   },
   resetPin: d => {
     const u = userById(d.id);
-    openSheet('Reset password ' + esc(u.nama), `<form data-form="resetPin" autocomplete="off"><input type="hidden" name="uid" value="${esc(d.id)}">
+    openSheet('Reset Password ' + esc(u.nama), `<form data-form="resetPin" autocomplete="off"><input type="hidden" name="uid" value="${esc(d.id)}">
       <label class="field"><span>Password baru</span><input name="pin" type="text" maxlength="64" autocapitalize="off" autocorrect="off" spellcheck="false" required><small class="muted">6 digit angka, atau min. 8 karakter dengan huruf besar, huruf kecil, dan angka.</small></label>
       <p class="form-error" id="resetErr"></p><div class="sheet-foot"><button type="button" class="btn btn-soft" data-action="closeSheet">Batal</button><button class="btn btn-dark" type="submit">Reset password</button></div></form>`);
   },
@@ -708,7 +708,7 @@ window.addEventListener('popstate', Hist.onPop);
 Object.assign(Actions, {
   forgotPw: () => {
     const em = ($('#view-login [name=email]') || {}).value || '';
-    openSheet('Lupa password', `<form data-form="forgotReq" novalidate>
+    openSheet('Lupa Password', `<form data-form="forgotReq" novalidate>
       <p class="muted mt-0">Masukkan email yang terdaftar. Kami akan mengirim <b>kode 6 digit</b> ke email tersebut untuk membuat password baru.</p>
       <label class="field"><span>Alamat email</span><input name="email" type="email" autocomplete="username" required value="${esc(em.trim())}" placeholder="nama@gmail.com"></label>
       <p class="form-error" id="fpErr" role="alert"></p>
@@ -716,7 +716,7 @@ Object.assign(Actions, {
   },
   forgotHaveCode: () => Actions._forgotStep2(S.ui.fpEmail || '')
 });
-Actions._forgotStep2 = email => openSheet('Buat password baru', `<form data-form="forgotSet" novalidate autocomplete="off">
+Actions._forgotStep2 = email => openSheet('Buat Password Baru', `<form data-form="forgotSet" novalidate autocomplete="off">
     <p class="muted mt-0">Kode sudah dikirim ke <b>${esc(email)}</b> (cek juga folder Spam). Kode berlaku 15 menit.</p>
     <input type="hidden" name="email" value="${esc(email)}">
     <label class="field"><span>Kode verifikasi</span><input name="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required placeholder="6 digit" style="letter-spacing:6px;font-weight:700"></label>

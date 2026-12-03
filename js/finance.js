@@ -488,7 +488,7 @@ function savingsCard(g) {
     const tag = TPL[g.template] ? `<span class="chip tint tpl-tag" style="--c:${esc(goalColor(g))}"><i class="bi ${esc(TPL[g.template].ikon || (catById(TPL[g.template].cat) || {}).ikon || 'bi-bookmark')}"></i><span class="tt-l">${TPL[g.template].label}</span></span>`
       : gc ? `<span class="chip tint tpl-tag" style="--c:${esc(goalColor(g))}"><i class="bi ${esc(gc.ikon || 'bi-bookmark')}"></i><span class="tt-l">${esc(gc.nama)}</span></span>` : '';
     const mItems = [
-      canLog(g) && !done ? `<button data-action="logProgress" data-id="${g.goal_id}"><i class="bi bi-plus-lg"></i> Setor</button>` : '',
+      canLog(g) && !done ? `<button data-action="logProgress" data-id="${g.goal_id}"><i class="bi bi-plus-circle"></i> Setor</button>` : '',
       done && needsExecDate(g) && !g.tgl_pelaksanaan && canEdit(g) ? `<button data-action="execDate" data-id="${g.goal_id}"><i class="bi bi-calendar-plus"></i> Tetapkan tanggal pelaksanaan</button>` : '',
       canEdit(g) && bisaPengeluaran(g) ? `<button data-action="newPengeluaran" data-id="${g.goal_id}"><i class="bi bi-receipt"></i> ${PKAT_INFO[pkProfile(g)].btn}</button>` : '',
       `<button data-action="openGoal" data-id="${g.goal_id}"><i class="bi bi-list-ul"></i> Rincian</button>`,
@@ -764,7 +764,7 @@ function finAssetsHtml() {
   const actA = S.assets.filter(a => a.status === 'Aktif');
   return `${finSumHead(`Total investasi aktif ${fmtVal(Math.round(actA.reduce((s, a) => s + nomRp(a), 0)), 'Rp')}`, `kupon bersih ${fmtVal(actA.reduce((s, a) => s + assetInfo(a).net, 0), 'Rp')}/bln`,
       'Catat SBN, Sukuk Ritel, ORI, ST, deposito, dll. Kupon bersih tiap bulan otomatis masuk ke rekening pilihan (diproses pukul 07.00 WITA pada tanggal kupon).',
-      '<button class="btn btn-dark btn-sm" data-action="newAsset"><i class="bi bi-plus-lg"></i> Tambah Investasi</button>')}
+      '<button class="btn btn-dark btn-sm" data-action="newAsset"><i class="bi bi-plus-lg"></i> Tambah investasi</button>')}
     ${S.assets.some(isUsd) ? `<div class="mb-3">${kursInfoHtml()}</div>` : ''}${kuponInfo}
     ${!list.length ? `<div class="card">${emptyHtml('bi-bank', 'Belum ada investasi tercatat.', '<button class="btn btn-dark btn-sm" data-action="newAsset">Tambah investasi pertama</button>')}</div>` : invTilesOrList(list, cards, rowsA)}`;
 }
@@ -812,7 +812,7 @@ function loanDetailHtml(l) {
   return `<section class="nkd ln-detail" aria-label="Rincian pinjaman">
     <div class="nkd-top"><button class="nkd-ib" data-action="loanClose" aria-label="Kembali"><i class="bi bi-arrow-left"></i></button>
       <div class="nkd-tt"><b>Rincian pinjaman</b><span>${esc(l.pemberi)} · ${esc(ownerName(l.pemilik_id))}</span></div>
-      ${cardMenuBtn(`${!i.done ? `<button data-action="loanLunas" data-id="${l.pinjaman_id}"><i class="bi bi-check2-circle"></i> Tandai lunas</button>` : ''}<button data-action="editLoan" data-id="${l.pinjaman_id}"><i class="bi bi-pencil"></i> Edit</button><button class="danger" data-action="delLoan" data-id="${l.pinjaman_id}"><i class="bi bi-trash"></i> Hapus</button>`, l.nama)}</div>
+      ${cardMenuBtn(`${!i.done ? `<button data-action="loanLunas" data-id="${l.pinjaman_id}"><i class="bi bi-check2-circle"></i> Tandai lunas</button>` : ''}<button data-action="editLoan" data-id="${l.pinjaman_id}"><i class="bi bi-pencil"></i> Edit</button><button class="danger" data-action="delLoan" data-id="${l.pinjaman_id}"><i class="bi bi-trash3"></i> Hapus</button>`, l.nama)}</div>
     <div class="nkd-ringwrap"><div class="nkd-ring" style="--p:${Math.min(100, i.pct)}%"><div><b>${i.k}<span class="ln-of">/${i.n}</span></b><small>bulan terbayar</small></div></div></div>
     <div class="nkd-card">
       <div class="nkd-chips"><span class="nkd-chip"><i class="bi bi-building"></i>${esc(l.pemberi)}</span><span class="nkd-chip"><i class="bi bi-percent"></i>${esc(l.metode)}${Number(l.bunga_persen) ? ' ' + fmtN(l.bunga_persen) + '%' : ''}</span>${i.done ? '<span class="badge-s s-lunas">Lunas</span>' : '<span class="badge-s s-active">Berjalan</span>'}</div>
@@ -883,7 +883,7 @@ function finLoansHtml() {
   const runL = S.loans.filter(l => l.status !== 'Lunas' && !loanInfo(l).done);
   return `${finSumHead(`Sisa cicilan ${fmtVal(runL.reduce((s, l) => s + loanInfo(l).sisaBayar, 0), 'Rp')}`, `${fmtVal(runL.reduce((s, l) => s + loanInfo(l).c, 0), 'Rp')}/bln`,
       'Cicilan yang dipotong otomatis dari gaji dihitung berdasarkan tanggal potong. Notifikasi muncul setiap kali cicilan terpotong.',
-      '<button class="btn btn-dark btn-sm" data-action="newLoan"><i class="bi bi-plus-lg"></i> Tambah Pinjaman</button>')}
+      '<button class="btn btn-dark btn-sm" data-action="newLoan"><i class="bi bi-plus-lg"></i> Tambah pinjaman</button>')}
     ${list.length ? finLayout(cards, rowsL) : `<div class="card">${emptyHtml('bi-credit-card', 'Belum ada pinjaman tercatat.', '<button class="btn btn-dark btn-sm" data-action="newLoan">Tambah pinjaman</button>')}</div>`}`;
 }
 
@@ -1096,7 +1096,7 @@ Object.assign(Actions, {
       <span class="d-flex align-items-center gap-2"><b style="color:${Number(l.nilai_tambah) >= 0 ? 'var(--green-ink,#1B7F3A)' : 'var(--red-ink)'}">${Number(l.nilai_tambah) >= 0 ? '+' : '−'}${fmtVal(Math.abs(Number(l.nilai_tambah)), 'Rp')}</b>${l.user_id === S.me.user_id ? `<button class="icon-btn sm ghost" data-action="rekLogDel" data-id="${l.log_id}" title="Hapus transaksi" aria-label="Hapus transaksi"><i class="bi bi-trash3"></i></button>` : ''}</span></div>`).join('') : emptyHtml('bi-clock-history', 'Belum ada transaksi.')}</div>
       <div class="sheet-foot"><button type="button" class="btn btn-dark w-100" data-action="closeSheet">Tutup</button></div>`); },
   usdTx: d => { const g = goalById(d.id); if (!g) return;
-    openSheet(`Setor / tarik — ${esc(g.judul)}`, `<form data-form="usdTx" novalidate><input type="hidden" name="goal_id" value="${g.goal_id}">
+    openSheet(`Setor / Tarik — ${esc(g.judul)}`, `<form data-form="usdTx" novalidate><input type="hidden" name="goal_id" value="${g.goal_id}">
       <div class="seg mb-3"><label><input type="radio" name="arah" value="1" checked><span><i class="bi bi-plus-lg"></i> Setor</span></label><label><input type="radio" name="arah" value="-1"><span><i class="bi bi-dash-lg"></i> Tarik</span></label></div>
       <label class="field"><span>Jumlah (USD)</span><input name="usd" inputmode="decimal" placeholder="100" data-input="usdTxCalc"><em class="field-err"></em><small id="usdTxRp">Saldo sekarang ${fmtUsd(rekUsd(g))}</small></label>
       <div class="mb-3">${kursInfoHtml()}</div>
@@ -1523,7 +1523,7 @@ Object.assign(Actions, {
       <label class="field"><span>Judul hari <small>(opsional)</small></span><input name="t" maxlength="60" value="${esc(day.t || '')}" placeholder="Contoh: Jelajah kota Batu"></label>
       <button class="btn btn-dark w-100 mt-2" type="submit">Simpan</button></form>`); },
   itinAct: d => { const g = goalById(d.id); if (!g) return; const i = Number(d.i), day = itinOf(g)[i] || { a: [] }, x = d.x !== undefined && d.x !== '' ? Number(d.x) : -1, a = x >= 0 ? day.a[x] : {};
-    openSheet(`${x >= 0 ? 'Ubah' : 'Tambah'} Kegiatan · Hari ${i + 1}`, `<form data-form="itinAct" novalidate><input type="hidden" name="goal_id" value="${g.goal_id}"><input type="hidden" name="i" value="${i}"><input type="hidden" name="x" value="${x}">
+    openSheet(`${x >= 0 ? 'Edit' : 'Tambah'} Kegiatan · Hari ${i + 1}`, `<form data-form="itinAct" novalidate><input type="hidden" name="goal_id" value="${g.goal_id}"><input type="hidden" name="i" value="${i}"><input type="hidden" name="x" value="${x}">
       <div class="field"><span>Jenis</span><div class="itin-kinds">${ITIN_JENIS.map(([v, l, ic]) => `<label><input type="radio" name="k" value="${v}" ${(a.k || 'wisata') === v ? 'checked' : ''}><span><i class="bi ${ic}"></i> ${l}</span></label>`).join('')}</div></div>
       <div class="d-flex gap-2"><label class="field" style="flex:0 0 120px"><span>Jam</span><input name="j" type="time" value="${esc(a.j || '')}"></label>
         <label class="field flex-grow-1"><span>Kegiatan</span><input name="n" maxlength="80" value="${esc(a.n || '')}" placeholder="Contoh: Jatim Park 2" required><em class="field-err"></em></label></div>
@@ -1614,7 +1614,7 @@ Object.assign(Actions, {
   prepToggle: d => { const g = goalById(d.id); if (!g) return; const list = prepOf(g), p = list[Number(d.i)]; if (!p) return;
     p.ok = !p.ok; if (p.ok) p.at = today(); else delete p.at; prepSave_(g, list); toast(p.ok ? `${prepKind(p.k)[3]} ✅` : 'Ditandai belum'); },
   prepEdit: d => { const g = goalById(d.id); if (!g) return; const i = d.i !== undefined && d.i !== '' ? Number(d.i) : -1, p = i >= 0 ? prepOf(g)[i] || {} : { d1: g.tgl_pelaksanaan || '' };
-    openSheet(`${i >= 0 ? 'Ubah' : 'Tambah'} Persiapan`, `<form data-form="prepSave" novalidate><input type="hidden" name="goal_id" value="${g.goal_id}"><input type="hidden" name="i" value="${i}">
+    openSheet(`${i >= 0 ? 'Edit' : 'Tambah'} Persiapan`, `<form data-form="prepSave" novalidate><input type="hidden" name="goal_id" value="${g.goal_id}"><input type="hidden" name="i" value="${i}">
       <div class="field"><span>Jenis</span><div class="itin-kinds">${PREP_JENIS.map(([v, l, ic]) => `<label><input type="radio" name="k" value="${v}" ${(p.k || 'pesawat') === v ? 'checked' : ''}><span><i class="bi ${ic}"></i> ${l}</span></label>`).join('')}</div></div>
       <label class="field"><span>Nama / keterangan</span><input name="n" maxlength="80" value="${esc(p.n || '')}" placeholder="Contoh: Pelita Air, Hotel 1979, Rental Avanza"></label>
       <label class="field"><span>Tujuan / rute <small>(opsional)</small></span><input name="r" maxlength="60" value="${esc(p.r || '')}" placeholder="Contoh: Bpp → Sby, Kota Batu"></label>
