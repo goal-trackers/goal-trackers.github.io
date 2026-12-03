@@ -2749,3 +2749,12 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .ln-detail[style*="--ln"] .nkd-ring { background: conic-gradient(var(--ln) 0 var(--p), #DCD6CC 0) !important; }
 .ln-detail .nkd-side { position: absolute; right: 2px; top: 26px; }
 .ln-detail .nkd-ringwrap { position: relative; }
+/* Kartu goal lainnya: tombol ⋯ di pojok gambar */
+.nk-card.has-more { position: relative; cursor: default; }
+.nk-card > .card-more { position: absolute !important; top: 18px !important; right: 18px !important; z-index: 2; width: 34px !important; height: 34px !important; border-radius: 50%; background: rgba(255,255,255,.92) !important; border: 0 !important; box-shadow: 0 1px 4px rgba(0,0,0,.08) !important; display: grid; place-items: center; font-size: 16px; color: #1B1B1B; }
+.nk-card.has-more .nk-tag { display: none; }
+#goalList .nk-card:hover { transform: none !important; box-shadow: none !important; }
+/* Tombol + navbar: outline hitam */
+.bottom-nav .bn-plus { border-color: #1B1B1B !important; color: #1B1B1B !important; }
+.bottom-nav .bn-plus i { color: #1B1B1B !important; }
+[data-theme="dark"] .bottom-nav .bn-plus, [data-theme="dark"] .bottom-nav .bn-plus i { border-color: #F2F2F0 !important; color: #F2F2F0 !important; }

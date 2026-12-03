@@ -154,7 +154,9 @@ function nookCard(g) {
     const st = goalState(g), left = dayDiff(today(), g.tenggat);
     const sub = `${valueText(g)}${targetText(g) ? ' dari ' + targetText(g) : ''}`;
     const plus = canLog(g) && st !== 'done' ? `<button class="nk-plus" data-action="${g.tipe_target === 'Checklist' ? 'addTask' : 'logProgress'}" data-id="${g.goal_id}" aria-label="Catat progres ${esc(g.judul)}"><i class="bi bi-plus-lg"></i></button>` : '';
-    return `<article class="nk-card" data-action="openGoal" data-id="${g.goal_id}" style="--c:${esc(goalColor(g))}" aria-label="${esc(g.judul)}">
+    const chk = g.tipe_target === 'Checklist', ed = canEdit(g) && g.status !== 'Arsip';
+    const menu = cardMenuBtn(`<button data-action="openGoal" data-id="${g.goal_id}"><i class="bi bi-list-ul"></i> Rincian</button>${canLog(g) && !chk && st !== 'done' ? `<button data-action="logProgress" data-id="${g.goal_id}"><i class="bi bi-plus-circle"></i> Catat progres</button>` : ''}${chk && ed ? `<button data-action="addTask" data-id="${g.goal_id}"><i class="bi bi-list-check"></i> Tambah tugas</button>` : ''}${canEdit(g) ? `<button data-action="editGoal" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit goal</button>` : ''}`, g.judul);
+    return `<article class="nk-card has-more" style="--c:${esc(goalColor(g))}" aria-label="${esc(g.judul)}">${menu}
       <div class="nk-thumb${goalPhoto(g) ? ' has-ph' : ''}" style="--c:${esc(goalColor(g))}">${goalPhoto(g) ? `<img class="nk-ph-cover" src="${goalPhoto(g)}" alt="" decoding="async">` : `<i class="bi ${esc(goalIcon(g))}"></i>`}${g.jenis === 'Bersama' ? '<span class="nk-tag"><i class="bi bi-people"></i></span>' : ''}</div>
       <h4>${esc(g.judul)}</h4><p>${sub}</p><p class="${st === 'overdue' ? 'nk-late' : ''}">${st === 'done' ? 'Selesai' : left >= 0 ? `Sisa ${left} hari` : `Lewat ${-left} hari`}</p>
       <div class="nk-foot"><b>${pctInt(g)}%</b><i class="nk-bar" style="--p:${Math.min(100, goalPct(g))}%"></i></div></article>`;
