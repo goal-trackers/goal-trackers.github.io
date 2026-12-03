@@ -839,6 +839,20 @@ function rekDetailHtml(g) {
   const main = !!parseMeta(g.meta).utama, total = rekList().reduce((t, x) => t + rekRp(x), 0), share = total ? rekRp(g) / total * 100 : 0;
   const logs = S.logs.filter(l => l.goal_id === g.goal_id).sort((a, b) => String(b.tanggal + b.dibuat_pada).localeCompare(String(a.tanggal + a.dibuat_pada)));
   const masuk = logs.filter(l => String(l.tanggal).slice(0, 7) === ym && Number(l.nilai_tambah) > 0).reduce((t, l) => t + Number(l.nilai_tambah), 0);
+  const keluar = logs.filter(l => String(l.tanggal).slice(0, 7) === ym && Number(l.nilai_tambah) < 0).reduce((t, l) => t - Number(l.nilai_tambah), 0);
+  let kv, meta;
+  if (usd) {   // tabungan dolar: yang penting kurs, modal rata-rata, dan untung/rugi selisih kurs
+    const u = rekUsd(g), modal = Number(g.nilai_saat_ini || 0), avg = u ? modal / u : 0, sel = rekRp(g) - modal;
+    kv = [['Kurs hari ini', fmtVal(Math.round(kursUsd()), 'Rp')], ['Rata-rata beli', avg ? fmtVal(Math.round(avg), 'Rp') : '-'],
+      ['Selisih kurs', `${sel >= 0 ? '+' : '−'}${fmtShort(Math.abs(sel), 'Rp')}`, sel >= 0 ? 'var(--green-ink,#1B7F3A)' : 'var(--red-ink)']];
+    meta = `<i class="bi bi-cash-stack"></i> Modal rupiah ${fmtVal(modal, 'Rp')} · nilai sekarang ${fmtVal(rekRp(g), 'Rp')}${avg ? ` · ${sel >= 0 ? 'untung' : 'rugi'} ${fmtN(Math.round(Math.abs(sel) / modal * 1000) / 10)}%` : ''}`;
+  } else if (linked.length || main) {   // rekening penerima kupon investasi
+    kv = [['Masuk bln ini', fmtShort(masuk, 'Rp')], ['Kupon /bln', perBulan ? fmtShort(perBulan, 'Rp') : '-'], ['Investasi', `${linked.length} seri`]];
+    meta = `<i class="bi bi-arrow-return-right"></i> ${linked.length ? `${linked.length} investasi mengirim kupon ke sini · ±${fmtShort(perBulan, 'Rp')}/bln` : 'Belum ada kupon yang diarahkan ke sini'}`;
+  } else {   // rekening biasa
+    kv = [['Masuk bln ini', fmtShort(masuk, 'Rp')], ['Keluar bln ini', fmtShort(keluar, 'Rp')], ['Transaksi', `${logs.length}×`]];
+    meta = `<i class="bi bi-clock-history"></i> ${logs.length ? `Transaksi terakhir ${fmtDate(logs[0].tanggal)}` : 'Belum ada transaksi'}`;
+  }
   const all = S.ui.rekAll === g.goal_id, shown = all ? logs : logs.slice(0, 8);
   const rows = shown.map(l => { const v = Number(l.nilai_tambah), up = v >= 0;
     return `<div class="ln-row"><span class="ln-no ${up ? 'in' : 'out'}"><i class="bi ${up ? 'bi-arrow-down-left' : 'bi-arrow-up-right'}"></i></span><span class="ln-d">${esc(l.catatan || (up ? 'Setoran' : 'Penarikan'))}<small>${fmtDate(l.tanggal)} · ${esc((userById(l.user_id) || {}).nama || '')}</small></span><b style="color:${up ? 'var(--green-ink,#1B7F3A)' : 'var(--red-ink)'}">${up ? '+' : '−'}${fmtShort(Math.abs(v), 'Rp')}</b></div>`; }).join('');
@@ -852,10 +866,10 @@ function rekDetailHtml(g) {
     <div class="nkd-card">
       <div class="nkd-chips"><span class="nkd-chip"><i class="bi ${r.ic}"></i>${esc(rekLabel(rekJenis(g)))}</span>${main ? '<span class="badge-s s-done"><i class="bi bi-star-fill"></i> Penerima kupon</span>' : ''}</div>
       <h1>${esc(g.judul)}</h1>
-      <div class="nkd-kv"><div><small>Masuk bln ini</small><b>${fmtShort(masuk, 'Rp')}</b></div><div><small>Kupon /bln</small><b>${perBulan ? fmtShort(perBulan, 'Rp') : '-'}</b></div><div><small>Investasi</small><b>${linked.length} seri</b></div></div>
-      <div class="nkd-val"><div><small>Saldo</small><b>${usd ? fmtUsd(rekUsd(g)) + ` <span>≈ ${fmtShort(rekRp(g), 'Rp')}</span>` : fmtShort(g.nilai_saat_ini, 'Rp')}</b></div>
+      <div class="nkd-kv">${kv.map(([k, v, c]) => `<div><small>${k}</small><b${c ? ` style="color:${c}"` : ''}>${v}</b></div>`).join('')}</div>
+      <div class="nkd-val"><div><small>Saldo</small><b>${usd ? fmtUsd(rekUsd(g)) + `<span class="d-block">≈ ${fmtShort(rekRp(g), 'Rp')}</span>` : fmtShort(g.nilai_saat_ini, 'Rp')}</b></div>
         <div class="nkd-step"><button data-action="${usd ? 'usdTx' : 'logProgress'}" data-id="${g.goal_id}" data-arah="-1" aria-label="Tarik"><i class="bi bi-dash-lg"></i></button><span>Tarik</span><button class="d" data-action="${usd ? 'usdTx' : 'logProgress'}" data-id="${g.goal_id}" aria-label="Setor"><i class="bi bi-plus-lg"></i></button></div></div>
-      <div class="ln-meta"><i class="bi bi-arrow-return-right"></i> ${linked.length ? `${linked.length} investasi mengirim kupon ke sini · ±${fmtShort(perBulan, 'Rp')}/bln` : 'Belum ada kupon yang diarahkan ke sini'}</div>
+      <div class="ln-meta">${meta}</div>
     </div>
     <div class="card mt-3 ln-sched"><h3>Riwayat transaksi <span class="muted tiny">${logs.length} transaksi</span></h3>${rows || '<p class="tiny muted mb-0">Belum ada transaksi.</p>'}
       ${logs.length > 8 ? `<button class="ln-more" data-action="rekAll" data-id="${g.goal_id}">${all ? 'Ringkas riwayat' : `Lihat semua ${logs.length} transaksi`}</button>` : ''}</div>

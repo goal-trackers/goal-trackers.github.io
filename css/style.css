@@ -2761,3 +2761,5 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .ln-no.in { background: #CFF2D6; color: #136B32; }
 .ln-no.out { background: #FDDCD8; color: #A83226; }
 .ln-detail .nkd-side .rek-ic, .ln-detail .nkd-side > * { width: 44px; height: 44px; }
+.ln-detail .nkd-val b span.d-block { font-size: 13px; margin-top: 2px; }
+.ln-detail .nkd-kv b { font-size: 14px; }
