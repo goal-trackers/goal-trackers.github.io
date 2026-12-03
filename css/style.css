@@ -2679,3 +2679,6 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .badge-s.s-lunas { background: #CFF2D6 !important; color: #136B32 !important; }
 .badge-s.s-lunas .bi { color: #1DB45A; }
 [data-theme="dark"] .badge-s.s-lunas { background: rgba(29,180,90,.18) !important; color: #6FE09B !important; }
+/* Tombol + navbar: lingkaran outline */
+.bottom-nav .bn-plus { background: transparent !important; border: 2px solid #1DB45A !important; color: #1DB45A !important; box-shadow: none !important; }
+.bottom-nav .bn-plus i { color: #1DB45A !important; }
