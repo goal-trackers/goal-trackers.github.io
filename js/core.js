@@ -259,7 +259,7 @@ function boot() {
   }
 }
 
-function hideSplash() { const s = $('#splash'); if (!s) return; const wait = Math.max(0, (window.__opEnd || 0) - Date.now()); setTimeout(() => { s.classList.add('hide'); setTimeout(() => s.remove(), 600); }, wait); }
+function hideSplash() { const s = $('#splash'); if (!s) return; const wait = Math.max(0, (window.__opEnd || 0) - Date.now()); setTimeout(() => { s.classList.add('hide'); setTimeout(() => { s.remove(); syncThemeColor(); }, 600); }, wait); }
 function showLogin(msg) {
   $('#app').hidden = true;
   $('#view-login').hidden = false;
@@ -346,13 +346,18 @@ function applyTheme(t, silent) {
 /** Warna status bar HP mengikuti latar aplikasi (layar login tetap gelap) */
 function syncThemeColor() {
   const meta = document.querySelector('meta[name=theme-color]'); if (!meta) return;
-  const app = document.getElementById('app'), inApp = !!(app && !app.hidden);
+  const app = document.getElementById('app'), sp = document.getElementById('splash'), lg = document.getElementById('view-login');
+  const splashOn = !!(sp && !sp.hidden && getComputedStyle(sp).display !== 'none' && getComputedStyle(sp).visibility !== 'hidden' && Number(getComputedStyle(sp).opacity) > 0.05);
+  const loginOn = !!(lg && !lg.hidden);
+  const inApp = !!(app && !app.hidden) && !splashOn && !loginOn;
   const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || getComputedStyle(document.body).backgroundColor;
   const onPhoto = inApp && S.ui && S.ui.page === 'dashboard' && !(typeof mqWide !== 'undefined' && mqWide.matches) && (window.scrollY || 0) < 340;
   const c = !inApp ? '#0b0b0c' : onPhoto ? '#A0A6FE' : bg;
   if (meta.content !== c) meta.content = c;
 }
 window.addEventListener('scroll', () => { if (S && S.ui && S.ui.page === 'dashboard') syncThemeColor(); }, { passive: true });
+// Pantau splash & layar login supaya warna status bar ikut berubah saat keduanya muncul/hilang
+try { const mo = new MutationObserver(() => syncThemeColor()); ['splash', 'view-login', 'app'].forEach(id => { const e = document.getElementById(id); if (e) mo.observe(e, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); }); } catch (e) { }
 
 // ============================================================
 // ROUTER SPA (tanpa URL, tanpa server)
