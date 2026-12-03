@@ -404,6 +404,8 @@ function renderFinance() {
   const hs = hartaSummary(hartaOwned());
   const hartaTotal = Object.keys(hs).reduce((s, k) => s + hs[k].nilai, 0);
   const hartaSub = ['Emas', 'Tanah'].filter(k => hs[k]).map(k => qtyText(hs[k].qty)).join(' · ');
+  if (tab === 'rekening' && S.ui.rekOpen && goalById(S.ui.rekOpen)) { $('#page-finance').innerHTML = rekDetailHtml(goalById(S.ui.rekOpen)); return; }
+  S.ui.rekOpen = null;
   if (tab === 'investasi' && S.ui.assetOpen && S.assets.find(x => x.aset_id === S.ui.assetOpen)) { $('#page-finance').innerHTML = assetDetailHtml(S.assets.find(x => x.aset_id === S.ui.assetOpen)); return; }
   S.ui.assetOpen = null;
   if (tab === 'pinjaman' && S.ui.loanOpen && S.loans.find(x => x.pinjaman_id === S.ui.loanOpen)) { $('#page-finance').innerHTML = loanDetailHtml(S.loans.find(x => x.pinjaman_id === S.ui.loanOpen)); return; }
@@ -592,7 +594,7 @@ function finRekHtml() {
     return { linked, perBulan: linked.reduce((s, a) => s + assetInfo(a).net, 0), main: !!parseMeta(g.meta).utama }; };
   const selisih = g => { const sel = rekRp(g) - Number(g.nilai_saat_ini || 0);
     return Math.abs(sel) >= 1000 ? ` <span style="color:${sel > 0 ? 'var(--green-ink,#1B7F3A)' : 'var(--red-ink)'}">(${sel > 0 ? '+' : '−'}${fmtShort(Math.abs(sel), 'Rp')} kurs)</span>` : ''; };
-  const btns = (g, big) => `<button class="btn ${big ? 'btn-mint' : 'btn-soft'} btn-sm" data-action="${isUsdRek(g) ? 'usdTx' : 'logProgress'}" data-id="${g.goal_id}"><i class="bi bi-arrow-left-right"></i> Setor / tarik</button>
+  const btns = (g, big) => `<button class="btn btn-soft btn-sm" data-action="rekOpen" data-id="${g.goal_id}"><i class="bi bi-list-ul"></i> Rincian</button><button class="btn ${big ? 'btn-mint' : 'btn-soft'} btn-sm" data-action="${isUsdRek(g) ? 'usdTx' : 'logProgress'}" data-id="${g.goal_id}"><i class="bi bi-arrow-left-right"></i> Setor / tarik</button>
       <button class="btn btn-soft btn-sm" data-action="rekHist" data-id="${g.goal_id}"><i class="bi bi-clock-history"></i> Riwayat</button>
       ${canEdit(g) ? `<button class="btn btn-soft btn-sm" data-action="rekEdit" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit</button>` : ''}
       ${canDelRek(g) ? `<button class="btn btn-soft btn-sm rek-del" data-action="rekHapus" data-id="${g.goal_id}" aria-label="Hapus ${esc(g.judul)}"><i class="bi bi-trash3"></i> Hapus</button>` : ''}`;
@@ -606,7 +608,6 @@ function finRekHtml() {
         </div>
       </div>
       <div class="rek-big mt-3">${isUsdRek(g) ? `${fmtUsd(rekUsd(g))}<small class="d-block muted">≈ ${fmtVal(rekRp(g), 'Rp')}${selisih(g)}</small>` : fmtVal(g.nilai_saat_ini, 'Rp')}</div>
-      <p class="tiny muted mt-2 mb-0"><i class="bi bi-arrow-return-right"></i> ${x.linked.length ? `${x.linked.length} investasi mengirim kupon · ±${fmtShort(x.perBulan, 'Rp')}/bln` : 'Belum ada kupon yang diarahkan ke sini'}</p>
     </div>`; });
   const rows = list.map(g => { const x = info(g);
     return `<div class="rek-row">
@@ -830,6 +831,40 @@ Object.assign(Actions, {
   loanOpen: d => { S.ui.loanOpen = d.id; renderFinance(); window.scrollTo(0, 0); },
   loanAll: d => { S.ui.loanAll = S.ui.loanAll === d.id ? null : d.id; const y = window.scrollY; renderFinance(); window.scrollTo(0, y); },
   loanClose: () => { S.ui.loanOpen = null; renderFinance(); window.scrollTo(0, 0); }
+});
+/** Rincian rekening (gaya rincian pinjaman) */
+function rekDetailHtml(g) {
+  const r = REK_JENIS[rekJenis(g)] || REK_JENIS.Lainnya, usd = isUsdRek(g), ym = today().slice(0, 7);
+  const linked = S.assets.filter(a => a.status === 'Aktif' && a.goal_tujuan_id === g.goal_id), perBulan = linked.reduce((t, a) => t + assetInfo(a).net, 0);
+  const main = !!parseMeta(g.meta).utama, total = rekList().reduce((t, x) => t + rekRp(x), 0), share = total ? rekRp(g) / total * 100 : 0;
+  const logs = S.logs.filter(l => l.goal_id === g.goal_id).sort((a, b) => String(b.tanggal + b.dibuat_pada).localeCompare(String(a.tanggal + a.dibuat_pada)));
+  const masuk = logs.filter(l => String(l.tanggal).slice(0, 7) === ym && Number(l.nilai_tambah) > 0).reduce((t, l) => t + Number(l.nilai_tambah), 0);
+  const all = S.ui.rekAll === g.goal_id, shown = all ? logs : logs.slice(0, 8);
+  const rows = shown.map(l => { const v = Number(l.nilai_tambah), up = v >= 0;
+    return `<div class="ln-row"><span class="ln-no ${up ? 'in' : 'out'}"><i class="bi ${up ? 'bi-arrow-down-left' : 'bi-arrow-up-right'}"></i></span><span class="ln-d">${esc(l.catatan || (up ? 'Setoran' : 'Penarikan'))}<small>${fmtDate(l.tanggal)} · ${esc((userById(l.user_id) || {}).nama || '')}</small></span><b style="color:${up ? 'var(--green-ink,#1B7F3A)' : 'var(--red-ink)'}">${up ? '+' : '−'}${fmtShort(Math.abs(v), 'Rp')}</b></div>`; }).join('');
+  const menu = `<button data-action="${usd ? 'usdTx' : 'logProgress'}" data-id="${g.goal_id}"><i class="bi bi-arrow-left-right"></i> Setor / tarik</button>${canEdit(g) ? `<button data-action="rekEdit" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit</button>` : ''}${canDelRek(g) ? `<button class="danger" data-action="rekHapus" data-id="${g.goal_id}"><i class="bi bi-trash3"></i> Hapus</button>` : ''}`;
+  return `<section class="nkd ln-detail" style="--ln:#1DB45A" aria-label="Rincian rekening">
+    <div class="nkd-top"><button class="nkd-ib" data-action="rekClose" aria-label="Kembali"><i class="bi bi-arrow-left"></i></button>
+      <div class="nkd-tt"><b>Rincian rekening</b><span>${esc(rekLabel(rekJenis(g)))}${main ? ' · penerima kupon' : ''}</span></div>
+      ${cardMenuBtn(menu, g.judul)}</div>
+    <div class="nkd-ringwrap"><div class="nkd-ring" style="--p:${Math.min(100, share)}%"><div><b>${Math.round(share)}<span class="ln-of">%</span></b><small>dari total saldo</small></div></div>
+      <div class="nkd-side">${rekIc(rekJenis(g), 44)}</div></div>
+    <div class="nkd-card">
+      <div class="nkd-chips"><span class="nkd-chip"><i class="bi ${r.ic}"></i>${esc(rekLabel(rekJenis(g)))}</span>${main ? '<span class="badge-s s-done"><i class="bi bi-star-fill"></i> Penerima kupon</span>' : ''}</div>
+      <h1>${esc(g.judul)}</h1>
+      <div class="nkd-kv"><div><small>Masuk bln ini</small><b>${fmtShort(masuk, 'Rp')}</b></div><div><small>Kupon /bln</small><b>${perBulan ? fmtShort(perBulan, 'Rp') : '-'}</b></div><div><small>Investasi</small><b>${linked.length} seri</b></div></div>
+      <div class="nkd-val"><div><small>Saldo</small><b>${usd ? fmtUsd(rekUsd(g)) + ` <span>≈ ${fmtShort(rekRp(g), 'Rp')}</span>` : fmtShort(g.nilai_saat_ini, 'Rp')}</b></div>
+        <div class="nkd-step"><button data-action="${usd ? 'usdTx' : 'logProgress'}" data-id="${g.goal_id}" data-arah="-1" aria-label="Tarik"><i class="bi bi-dash-lg"></i></button><span>Tarik</span><button class="d" data-action="${usd ? 'usdTx' : 'logProgress'}" data-id="${g.goal_id}" aria-label="Setor"><i class="bi bi-plus-lg"></i></button></div></div>
+      <div class="ln-meta"><i class="bi bi-arrow-return-right"></i> ${linked.length ? `${linked.length} investasi mengirim kupon ke sini · ±${fmtShort(perBulan, 'Rp')}/bln` : 'Belum ada kupon yang diarahkan ke sini'}</div>
+    </div>
+    <div class="card mt-3 ln-sched"><h3>Riwayat transaksi <span class="muted tiny">${logs.length} transaksi</span></h3>${rows || '<p class="tiny muted mb-0">Belum ada transaksi.</p>'}
+      ${logs.length > 8 ? `<button class="ln-more" data-action="rekAll" data-id="${g.goal_id}">${all ? 'Ringkas riwayat' : `Lihat semua ${logs.length} transaksi`}</button>` : ''}</div>
+  </section>`;
+}
+Object.assign(Actions, {
+  rekOpen: d => { closeCardMenu(); S.ui.rekOpen = d.id; renderFinance(); window.scrollTo(0, 0); },
+  rekClose: () => { S.ui.rekOpen = null; renderFinance(); window.scrollTo(0, 0); },
+  rekAll: d => { S.ui.rekAll = S.ui.rekAll === d.id ? null : d.id; const y = window.scrollY; renderFinance(); window.scrollTo(0, y); }
 });
 /** Rincian investasi (gaya rincian pinjaman) */
 function assetDetailHtml(a) {

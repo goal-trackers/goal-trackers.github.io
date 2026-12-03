@@ -2758,3 +2758,6 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .bottom-nav .bn-plus { border-color: #1B1B1B !important; color: #1B1B1B !important; }
 .bottom-nav .bn-plus i { color: #1B1B1B !important; }
 [data-theme="dark"] .bottom-nav .bn-plus, [data-theme="dark"] .bottom-nav .bn-plus i { border-color: #F2F2F0 !important; color: #F2F2F0 !important; }
+.ln-no.in { background: #CFF2D6; color: #136B32; }
+.ln-no.out { background: #FDDCD8; color: #A83226; }
+.ln-detail .nkd-side .rek-ic, .ln-detail .nkd-side > * { width: 44px; height: 44px; }
