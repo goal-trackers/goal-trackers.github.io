@@ -1,6 +1,6 @@
 /* Goal Trackers — service worker: membuat aplikasi bisa di-install & tampilan dasar tetap terbuka saat offline.
    Data (API Google Apps Script) TIDAK di-cache di sini; aplikasi sudah menyimpan snapshot data sendiri. */
-const CACHE = 'gt-shell-v1.10.323';
+const CACHE = 'gt-shell-v1.10.324';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 const IMG_CACHE = 'gt-img-v6';   // gambar jarang berubah: disimpan permanen, dibuka dari cache (instan)
 const IMGS = ["img/ph/bonus.webp", "img/ph/darurat.webp", "img/ph/dinar.webp", "img/ph/emas2.webp", "img/ph/furniture.webp", "img/ph/insta360.webp", "img/ph/kendaraan.webp", "img/ph/inv-sr.webp?v=4", "img/ph/inv-st.webp?v=4", "img/ph/kopi.webp", "img/ph/liburan-des.webp", "img/ph/luar-negeri.webp", "img/ph/qurban.webp", "img/ph/sekolah2.webp", "img/ph/tanah.webp", "img/ph/umroh.webp"];

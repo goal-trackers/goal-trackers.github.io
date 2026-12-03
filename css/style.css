@@ -2676,3 +2676,6 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .nk-ph-btn { position: relative; }
 .nk-badge { position: absolute; top: 2px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: #E5484D; color: #fff; font-size: 11px; font-weight: 800; line-height: 20px; text-align: center; text-shadow: none; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
 .nk-badge { top: 6px !important; right: 2px !important; min-width: 15px !important; height: 15px !important; padding: 0 4px !important; font-size: 9px !important; line-height: 15px !important; box-shadow: 0 0 0 1.5px rgba(255,255,255,.9) !important; }
+.badge-s.s-lunas { background: #CFF2D6 !important; color: #136B32 !important; }
+.badge-s.s-lunas .bi { color: #1DB45A; }
+[data-theme="dark"] .badge-s.s-lunas { background: rgba(29,180,90,.18) !important; color: #6FE09B !important; }

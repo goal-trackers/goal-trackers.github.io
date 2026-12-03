@@ -817,7 +817,7 @@ function finLoansHtml() {
           <div style="font-size:18px;font-weight:800">${esc(l.nama)}</div>
           <div class="tiny muted">${esc(ownerName(l.pemilik_id))} · ${esc(l.metode)}${Number(l.bunga_persen) ? ' ' + fmtN(l.bunga_persen) + '%/thn' : ''} · potong tgl ${esc(l.tgl_potong)}</div>
         </div>
-        <div class="loan-st">${i.done ? '<span class="badge-s s-done"><i class="bi bi-check2-circle"></i> Lunas</span>' : '<span class="badge-s s-active">Berjalan</span>'}</div>
+        <div class="loan-st">${i.done ? '<span class="badge-s s-lunas"><i class="bi bi-check2-circle"></i> Lunas</span>' : '<span class="badge-s s-active">Berjalan</span>'}</div>
         <div class="loan-pk"><b>${fmtVal(l.pokok, 'Rp')}</b> <span class="muted tiny">pokok</span></div>
       </div>
       <div class="kv mt-3">
@@ -829,7 +829,7 @@ function finLoansHtml() {
     </div>`;
   });
   const rowsL = `<div class="glist">${list.map(l => { const i = loanInfo(l); return finRow({ act: `data-action="editLoan" data-id="${l.pinjaman_id}"`, ic: '<i class="bi bi-credit-card"></i>', c: '#E8D3F5', title: l.nama,
-    badge: i.done ? '<span class="badge-s s-done" style="padding:2px 8px">Lunas</span>' : '<span class="badge-s s-active" style="padding:2px 8px">Berjalan</span>',
+    badge: i.done ? '<span class="badge-s s-lunas" style="padding:2px 8px">Lunas</span>' : '<span class="badge-s s-active" style="padding:2px 8px">Berjalan</span>',
     sub: `${esc(l.pemberi)} · ${fmtShort(i.c, 'Rp')}/bln · sisa ${fmtShort(i.sisaBayar, 'Rp')}`, pct: i.pct, right: i.k + '/' + i.n }); }).join('')}</div>`;
   const runL = S.loans.filter(l => l.status !== 'Lunas' && !loanInfo(l).done);
   return `${finSumHead(`Sisa cicilan ${fmtVal(runL.reduce((s, l) => s + loanInfo(l).sisaBayar, 0), 'Rp')}`, `${fmtVal(runL.reduce((s, l) => s + loanInfo(l).c, 0), 'Rp')}/bln`,
