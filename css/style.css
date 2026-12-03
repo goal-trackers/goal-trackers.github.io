@@ -2682,3 +2682,67 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 /* Tombol + navbar: lingkaran outline */
 .bottom-nav .bn-plus { background: transparent !important; border: 2px solid #1DB45A !important; color: #1DB45A !important; box-shadow: none !important; }
 .bottom-nav .bn-plus i { color: #1DB45A !important; }
+
+/* Detail pinjaman: gaya detail goal (mobile & desktop) */
+.nkd.ln-detail { display: block; max-width: 720px; margin: 0 auto 16px; }
+@media (min-width: 768px) {
+  .ln-detail .nkd { display: block; margin: 2px 0 16px; }
+  .ln-detail .nkd-top { display: flex; align-items: center; gap: 10px; }
+  .ln-detail .nkd-ib { width: 48px; height: 48px; border-radius: 50%; background: var(--card); color: var(--text); display: grid; place-items: center; font-size: 19px; flex: 0 0 auto; }
+  .ln-detail .nkd-ib.ghost { background: none; }
+  .ln-detail .nkd-ib.soft { background: var(--bg); width: 56px; height: 56px; }
+  .ln-detail .nkd-tt { flex: 1; text-align: center; display: grid; line-height: 1.25; min-width: 0; }
+  .ln-detail .nkd-tt b { font-size: 16px; font-weight: 700; }
+  .ln-detail .nkd-tt span { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ln-detail .nkd-ringwrap { position: relative; display: grid; place-items: center; padding: 18px 0 20px; }
+  .ln-detail .nkd-ring { --p: 0%; width: 196px; height: 196px; border-radius: 50%; background: conic-gradient(#1DB45A 0 var(--p), #DCD6CC 0); display: grid; place-items: center; }
+  .ln-detail .nkd-ring > div { width: 164px; height: 164px; border-radius: 50%; background: var(--bg); display: grid; place-content: center; text-align: center; }
+  .ln-detail .nkd-ring b { font-size: 38px; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+  .ln-detail .nkd-ring small { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .ln-detail .nkd-side { position: absolute; right: 2px; top: 26px; display: grid; gap: 8px; }
+  .ln-detail .nkd-side .avatars { display: grid !important; gap: 8px; }
+  .ln-detail .nkd-side .avatar { width: 38px !important; height: 38px !important; margin: 0 !important; }
+  .ln-detail .nkd-card { background: var(--card); border-radius: 30px; padding: 18px 18px 18px; }
+  .ln-detail .nkd-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
+  .ln-detail .nkd-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--bg); font-size: 13px; font-weight: 600; }
+  .ln-detail .nkd-chips .badge-s { height: 32px; display: inline-flex; align-items: center; }
+  .ln-detail .nkd-card h1 { font-size: 24px; line-height: 1.2; margin: 0 0 2px; letter-spacing: -.01em; }
+  .ln-detail .nkd-desc { font-size: 14px; color: var(--muted); margin: 0; }
+  .ln-detail .nkd-kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+  .ln-detail .nkd-kv > div { background: var(--bg); border-radius: 16px; padding: 9px 12px; min-width: 0; }
+  .ln-detail .nkd-kv small { display: block; font-size: 12px; color: var(--muted); }
+  .ln-detail .nkd-kv b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ln-detail .nkd-ang { margin: -4px 0 12px; }
+  .ln-detail .nkd-val { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .ln-detail .nkd-val small { display: block; font-size: 12px; color: var(--muted); }
+  .ln-detail .nkd-val b { font-size: 24px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+  .ln-detail .nkd-val b span { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .ln-detail .nkd-step { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line, #E6E2DB); border-radius: 999px; padding: 4px; flex: 0 0 auto; }
+  .ln-detail .nkd-step span { font-size: 14px; font-weight: 600; }
+  .ln-detail .nkd-step button { width: 36px; height: 36px; border-radius: 50%; background: var(--bg); color: var(--text); display: grid; place-items: center; font-size: 16px; }
+  .ln-detail .nkd-step button.d { background: #1B1B1B; color: #fff; }
+  .ln-detail .nkd-acts { display: flex; gap: 10px; align-items: center; }
+  .ln-detail .nkd-main { flex: 1; height: 56px; border-radius: 999px; background: #1B1B1B; color: #fff; font-size: 16px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  [data-theme="dark"] .ln-detail .nkd-main, [data-theme="dark"] .nkd-step button.d { background: #F2F2F0; color: #111; }
+  [data-theme="dark"] .ln-detail .nkd-ring { background: conic-gradient(#1DB45A 0 var(--p), #2c2c2a 0); }
+}
+.ln-detail .card-more { position: static !important; width: 48px; height: 48px; border-radius: 50%; background: var(--card) !important; border: 0 !important; box-shadow: none !important; display: grid; place-items: center; font-size: 19px; flex: 0 0 auto; }
+.ln-detail .nkd-ring { background: conic-gradient(#8A4BC2 0 var(--p), #DCD6CC 0) !important; }
+.ln-of { font-size: 20px; color: var(--muted); font-weight: 700; }
+.ln-side { text-align: right; }
+.ln-side small { display: block; font-size: 12px; color: var(--muted); }
+.ln-side b { font-size: 17px; }
+.ln-meta { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line, #EEEAE3); padding-top: 10px; }
+.ln-sched { border-radius: 26px !important; }
+.ln-sched h3 { display: flex; justify-content: space-between; align-items: baseline; font-size: 17px; margin-bottom: 6px; }
+.ln-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.ln-row + .ln-row { border-top: 1px solid var(--line, #EEEAE3); }
+.ln-no { width: 32px; height: 32px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-size: 12px; font-weight: 800; flex: 0 0 auto; }
+.ln-row.paid .ln-no { background: #CFF2D6; color: #136B32; }
+.ln-row.next .ln-no { background: #1B1B1B; color: #fff; }
+.ln-d { flex: 1; display: grid; font-weight: 600; font-size: 14px; }
+.ln-d small { font-size: 12px; color: var(--muted); font-weight: 500; }
+.ln-row.paid .ln-d, .ln-row.paid b { opacity: .55; }
+.loan-card { cursor: pointer; }
+.ln-more { width: 100%; margin-top: 8px; height: 44px; border-radius: 999px; background: var(--bg); font-weight: 700; font-size: 14px; color: var(--text); }
+.ln-detail { padding-bottom: 90px; }
