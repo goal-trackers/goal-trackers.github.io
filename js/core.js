@@ -101,7 +101,7 @@ const S = {
   notifications: [], reactions: [], settings: {}, version: '0', assets: [], assetIncome: [], loans: [], harta: [], pengeluaran: [],
   ui: {
     page: 'dashboard', history: [], detailId: null,
-    goalTab: 'semua', goalView: (v => v === 'journey' ? 'grid' : v)(lsGet(KEY.view, 'grid')), goalQuery: '', goalCat: '', goalStatus: 'aktif', goalSort: 'tenggat',
+    goalTab: 'semua', goalView: 'grid', goalQuery: '', goalCat: '', goalStatus: 'aktif', goalSort: 'tenggat',
     reportMode: 'bulan', reportMonth: today().slice(0, 7), reportYear: today().slice(0, 4),
     tblQuery: '', tblUser: '', tblJenis: '', tblCat: '', tblPage: 1, celebUser: '',
     pendingPhoto: null, confirmCb: null, celeT: null, offline: false

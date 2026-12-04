@@ -252,7 +252,7 @@ function renderSettings() {
   const SECS = [
     ['profil', 'Profil Saya', 'Nama, foto, avatar & warna profil', '#E8D3F5', 'bi-person-circle', `<div class="d-flex align-items-center gap-2 mt-3">${avatarHtml(me)}<div style="min-width:0"><b class="d-block text-truncate">${esc(me.nama)}</b><small class="muted text-truncate d-block">${esc(me.email)}</small></div></div>`],
     ['keamanan', 'Keamanan', 'Ganti password untuk masuk', '#FFE1C7', 'bi-shield-lock', ''],
-    ['tampilan', 'Tampilan', 'Tema terang/gelap & tampilan bawaan Goals', '#D5F0F7', 'bi-palette', `<div class="tiny mt-3"><span class="chip">${theme === 'dark' ? '<i class="bi bi-moon-stars"></i> Gelap' : '<i class="bi bi-sun"></i> Terang'}</span></div>`],
+    ['tampilan', 'Tampilan', 'Tema terang atau gelap', '#D5F0F7', 'bi-palette', `<div class="tiny mt-3"><span class="chip">${theme === 'dark' ? '<i class="bi bi-moon-stars"></i> Gelap' : '<i class="bi bi-sun"></i> Terang'}</span></div>`],
     ['kategori', 'Kategori', `${activeCats().length} kategori goal`, '#CFF2D6', 'bi-tags', `<div class="set-ics mt-3">${activeCats().slice(0, 8).map(c => `<span class="ic tint" style="--c:${esc(c.warna)}"><i class="bi ${esc(c.ikon)}"></i></span>`).join('')}</div>`],
     ['template', 'Template Goal', `${nTpl} template untuk goal baru`, '#FBEBB5', 'bi-bookmark-star', ''],
     ['satuan', 'Satuan Kustom', `${units().length} satuan`, '#F8CFE0', 'bi-rulers', `<div class="mt-3 d-flex flex-wrap gap-1">${units().slice(0, 6).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>`],
@@ -282,16 +282,11 @@ function renderSettings() {
         </form>
         </div>`,
     tampilan: `<div class="card">
-        <div class="seg mb-3">
+        <div class="seg">
           <label><input type="radio" name="theme" value="light" data-change="themeSel" ${theme === 'light' ? 'checked' : ''}><span><i class="bi bi-sun"></i> Terang</span></label>
           <label><input type="radio" name="theme" value="dark" data-change="themeSel" ${theme === 'dark' ? 'checked' : ''}><span><i class="bi bi-moon-stars"></i> Gelap</span></label>
         </div>
-        <div class="seg">
-          ${[['list', 'Daftar'], ['grid', 'Kartu']].map(([k, l]) => `<label><input type="radio" name="dview" value="${k}" data-change="viewSel" ${S.ui.goalView === k ? 'checked' : ''}><span>${l}</span></label>`).join('')}
-        </div>
-        <p class="tiny muted mt-2 mb-3">Tampilan halaman Goals.</p>
-        ${[['rekening', 'Rekening'], ['investasi', 'Investasi'], ['pinjaman', 'Pinjaman'], ['harta', 'Harta']].map(([t, l]) => { const cur = (v => v === 'journey' ? 'grid' : v)(lsGet('gt_finview_' + t, t === 'harta' ? 'list' : 'grid')); return `<div class="d-flex align-items-center justify-content-between gap-2 mb-2"><span class="tiny" style="font-weight:700">${l}</span><div class="seg">${[['list', 'Daftar'], ['grid', 'Kartu']].map(([k, n]) => `<label><input type="radio" name="fv_${t}" value="${k}" data-change="finViewSel" data-tab="${t}" ${cur === k ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div></div>`; }).join('')}
-        <p class="tiny muted mt-1 mb-0">Tampilan tiap bagian Finansial.</p></div>`,
+      </div>`,
     kategori: `<div class="card"><div class="d-flex justify-content-end mb-2"><button class="btn btn-dark btn-sm" data-action="catEdit" data-id=""><i class="bi bi-plus-lg"></i> Kategori baru</button></div>${cats}</div>`,
     template: typeof tplSettingsCard === 'function' ? tplSettingsCard() : '',
     satuan: `<div class="card">

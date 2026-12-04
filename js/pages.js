@@ -293,7 +293,7 @@ function renderGoals() {
     </div>
     <div class="goals-layout">
       <div class="rail-stack">
-        <div class="view-rail" role="group" aria-label="Pilih tampilan">${views}</div>
+        
         <div class="view-rail rail-filter" role="group" aria-label="Filter & urutan">${gBtn('gcat', 'bi-tags', 'Kategori', !!u.goalCat)}${gBtn('gstat', 'bi-funnel', 'Status', u.goalStatus !== 'aktif')}${gBtn('gsort', 'bi-sort-down', 'Urutkan', u.goalSort !== 'tenggat')}</div>
       </div>
       <div>
