@@ -496,14 +496,14 @@ function savingsCard(g) {
       done && needsExecDate(g) && !g.tgl_pelaksanaan && canEdit(g) ? `<button data-action="execDate" data-id="${g.goal_id}"><i class="bi bi-calendar-plus"></i> Tetapkan tanggal pelaksanaan</button>` : '',
       canEdit(g) ? `<button data-action="editGoal" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit</button>` : ''].join('');
     const lbl = TPL[g.template] ? [TPL[g.template].ikon || (catById(TPL[g.template].cat) || {}).ikon || 'bi-bookmark', TPL[g.template].label] : gc ? [gc.ikon || 'bi-bookmark', gc.nama] : null;
-    return `<div class="card tint fin-note rek-card rk2 tap-card" data-action="openGoal" data-id="${g.goal_id}" role="button" tabindex="0" style="--c:${esc(goalColor(g))}">
-      <div class="rk2-row">
-        <div class="ring" style="--p:${goalPct(g)};--size:64px"><div><b style="font-size:15px">${pctInt(g)}%</b></div></div>
-        <div class="rk2-tx">
-          <div class="rk2-meta">${lbl ? `<span><i class="bi ${esc(lbl[0])}"></i> ${esc(lbl[1])}</span>` : ''}<span>${g.jenis === 'Bersama' ? 'Bersama' : esc(userById(g.pemilik_id).nama)}</span>${done ? '<span class="rk2-star" style="color:var(--green-ink,#1B7F3A)"><i class="bi bi-check2-circle"></i> Tercapai</span>' : ''}</div>
-          <div class="rek-name">${esc(g.judul)}</div>
-          <div class="rk2-bal">${fmtShort(g.nilai_saat_ini, 'Rp')}<span class="rk2-of"> / ${fmtShort(g.nilai_target, 'Rp')}</span></div>
-        </div>
+    const ph = goalPhoto(g), pct = pctInt(g);
+    return `<div class="card tint fin-note gk-card tap-card" data-action="openGoal" data-id="${g.goal_id}" role="button" tabindex="0" style="--c:${esc(goalColor(g))}">
+      <div class="gk-ph">${ph ? `<img src="${ph}" alt="" loading="lazy" decoding="async">` : `<i class="bi ${esc(lbl ? lbl[0] : 'bi-piggy-bank')}"></i>`}${done ? '<span class="gk-done"><i class="bi bi-check2-circle"></i> Tercapai</span>' : ''}</div>
+      <div class="gk-body">
+        <div class="rk2-meta">${lbl ? `<span><i class="bi ${esc(lbl[0])}"></i> ${esc(lbl[1])}</span>` : ''}<span>${g.jenis === 'Bersama' ? 'Bersama' : esc(userById(g.pemilik_id).nama)}</span></div>
+        <div class="gk-name">${esc(g.judul)}</div>
+        <div class="gk-row"><span class="gk-bal">${fmtShort(g.nilai_saat_ini, 'Rp')}<small> / ${fmtShort(g.nilai_target, 'Rp')}</small></span><b>${pct}%</b></div>
+        <div class="gk-bar"><i style="width:${Math.min(100, pct)}%"></i></div>
       </div>
     </div>`;
 }

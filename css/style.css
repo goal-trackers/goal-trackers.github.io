@@ -2907,3 +2907,18 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .rk2-meta > span { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 99px; background: rgba(255,255,255,.75); color: #1B1B1B; font-size: 11.5px; font-weight: 700; white-space: nowrap; line-height: 1.4; }
 .rk2-meta > span .bi { margin: 0; font-size: 12px; }
 [data-theme="dark"] .rk2-meta > span { background: rgba(255,255,255,.55); color: #1B1B1B !important; }
+/* Kartu goal tabungan: foto di atas (desain 3) */
+.gk-card { padding: 0 !important; overflow: hidden; border-radius: 24px !important; }
+.gk-ph { position: relative; height: 128px; background: color-mix(in srgb, var(--c) 70%, #fff); display: grid; place-items: center; font-size: 38px; color: rgba(27,27,27,.55); overflow: hidden; }
+.gk-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gk-done { position: absolute; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 99px; background: rgba(255,255,255,.92); color: #1F7A3D; font-size: 11.5px; font-weight: 700; }
+.gk-body { padding: 12px 16px 16px; }
+.gk-name { font-size: 16px; font-weight: 800; letter-spacing: -.01em; color: #1B1B1B; }
+.gk-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 2px 0 8px; color: #1B1B1B; }
+.gk-bal { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.gk-bal small { font-size: 13px; font-weight: 600; color: #5A5650; }
+.gk-row > b { font-size: 14px; font-weight: 800; }
+.gk-bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.7); overflow: hidden; }
+.gk-bar i { display: block; height: 100%; border-radius: 99px; background: #1DB45A; }
+[data-theme="dark"] .gk-ph { background: color-mix(in srgb, var(--c) 75%, #000); }
+[data-theme="dark"] .gk-bar { background: rgba(255,255,255,.55); }
