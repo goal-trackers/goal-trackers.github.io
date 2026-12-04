@@ -2875,3 +2875,10 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 /* Kartu pinjaman ringkas (gaya kartu investasi) */
 .ln-logo { border-radius: 14px; background: rgba(255,255,255,.75); color: #7E3FB3; font-size: 22px; }
 .iv-plus.ln-minus { color: #7E3FB3; }
+/* Mode gelap: batas kotak di halaman rincian lebih jelas, tombol ⋯ terlihat */
+[data-theme="dark"] .nkd :is(.nkd-card, .card) { background: #222 !important; border: 1px solid rgba(255,255,255,.08) !important; }
+[data-theme="dark"] .nkd :is(.nkd-kv > div, .hr-sub, .ln-row.next) { background: #2E2E2E !important; border: 1px solid rgba(255,255,255,.07); }
+[data-theme="dark"] .nkd :is(.nkd-ib, .nkd-top .card-more) { background: #262626 !important; color: #F2F2F2 !important; border: 1px solid rgba(255,255,255,.1) !important; }
+[data-theme="dark"] .nkd .nkd-top .card-more i { color: #F2F2F2 !important; }
+[data-theme="dark"] .nkd .nkd-chip:not(.on):not([style*="--c"]) { background: #2E2E2E; border: 1px solid rgba(255,255,255,.08); }
+[data-theme="dark"] .nkd :is(.nkd-step, .hi-row, .hr-li, .ln-row) { border-color: rgba(255,255,255,.1) !important; }
