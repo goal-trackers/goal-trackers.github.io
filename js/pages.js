@@ -178,7 +178,7 @@ function nookHtml(live) {
     ${fav ? `<div class="nk-hero" data-action="openGoal" data-id="${fav.goal_id}">
       <div class="nk-hero-tx"><span class="nk-eyebrow">Goal unggulan</span><h3>${esc(fav.judul)}</h3><p>Sudah ${pctInt(fav)}% · ${dayDiff(today(), fav.tenggat) >= 0 ? `sisa ${dayDiff(today(), fav.tenggat)} hari` : 'lewat tenggat'}</p>
       ${canLog(fav) ? `<button class="nk-cta" data-action="${fav.tipe_target === 'Checklist' ? 'addTask' : 'logProgress'}" data-id="${fav.goal_id}">${fav.tipe_target === 'Finansial' ? 'Setor sekarang' : 'Catat progres'} <span><i class="bi bi-arrow-up-right"></i></span></button>` : ''}</div>
-      <div class="nk-ring" style="--p:${fp}%"><span style="--c:${esc(goalColor(fav))}">${fav.tipe_target !== 'Finansial' && goalPhoto(fav) ? `<img class="nk-ph-cover" src="${goalPhoto(fav)}" alt="">` : `<i class="bi ${esc(goalIcon(fav))}"></i>`}</span></div></div>` : ''}
+      <div class="nk-ring" style="--p:${fp}%"><span style="--c:${esc(goalColor(fav))}">${goalPhoto(fav) ? `<img class="nk-ph-cover" src="${goalPhoto(fav)}" alt="">` : `<i class="bi ${esc(goalIcon(fav))}"></i>`}</span></div></div>` : ''}
   </section>`;
 }
 function renderDashboard() {
