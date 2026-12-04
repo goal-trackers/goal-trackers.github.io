@@ -403,7 +403,7 @@ function renderDetail() {
       ${edit || canLog(g) ? cardMenuBtn(goalMenuItems(g), g.judul) : '<span class="nkd-ib ghost"></span>'}</div>
     <div class="nkd-ringwrap"><div class="nkd-ring" style="--p:${Math.min(100, pct)}%"><div><b>${pctInt(g)}%</b><small>${checklist ? 'tercapai' : 'terkumpul'}</small></div></div>
       <div class="nkd-side">${g.jenis === 'Bersama' ? ownerAvatars(g) : avatarHtml(userById(g.pemilik_id), 'sm')}</div></div>
-    <div class="nkd-card">
+    <div class="nkd-card nkd-tint" style="--c:${esc(color)}">
       <div class="nkd-chips"><span class="nkd-chip"><i class="bi ${esc(goalIcon(g))}"></i>${esc(cat.nama)}</span><span class="nkd-chip"><i class="bi bi-flag"></i>${esc(g.prioritas)}</span>${priv ? '<span class="nkd-chip"><i class="bi bi-lock"></i>Privat</span>' : ''}<span class="badge-s ${cls}">${lbl}</span></div>
       <h1>${esc(g.judul)}</h1>${g.deskripsi ? `<p class="nkd-desc">${esc(g.deskripsi)}</p>` : ''}
       <div class="nkd-kv"><div><small>Tenggat</small><b>${fmtDay(g.tenggat)}</b></div><div><small>Sisa</small><b>${st === 'done' ? 'Selesai' : left >= 0 ? left + ' hari' : 'Lewat ' + (-left) + ' hr'}</b></div><div><small>${third[0]}</small><b>${third[1]}</b></div></div>

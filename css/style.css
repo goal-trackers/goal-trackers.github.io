@@ -2929,3 +2929,17 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .gk1 .iv-pills { flex-wrap: nowrap; overflow: hidden; }
 .gk1 .iv-pill { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .gk1 .iv-pill:last-child { flex: none; }
+/* Rincian goal: kartu utama berwarna sama dengan kartu goal-nya */
+.nkd .nkd-card.nkd-tint, [data-theme="dark"] .nkd .nkd-card.nkd-tint { background: var(--c) !important; color: #1B1B1B; border: 0 !important;
+  --text: #1B1B1B; --muted: #5A5650; --ink: #1B1B1B; --line: rgba(0,0,0,.1); --green-ink: #1F7A3D; --red-ink: #B3261E; }
+[data-theme="dark"] .nkd .nkd-card.nkd-tint { background: color-mix(in srgb, var(--c) 90%, #000) !important; }
+.nkd .nkd-tint :is(h1, b, .nkd-desc) { color: #1B1B1B; }
+.nkd .nkd-tint small, .nkd .nkd-tint .nkd-val span { color: #5A5650 !important; }
+.nkd .nkd-tint .nkd-kv > div, [data-theme="dark"] .nkd .nkd-tint .nkd-kv > div { background: rgba(255,255,255,.6) !important; border: 0 !important; color: #1B1B1B; }
+.nkd .nkd-tint .nkd-chip:not(.on):not([class*="s-"]), [data-theme="dark"] .nkd .nkd-tint .nkd-chip:not(.on):not([class*="s-"]) { background: rgba(255,255,255,.7) !important; border: 0 !important; color: #1B1B1B !important; }
+.nkd .nkd-tint .nkd-ang .exp-bar, [data-theme="dark"] .nkd .nkd-tint .nkd-ang .exp-bar { background: rgba(255,255,255,.65) !important; }
+.nkd .nkd-tint .hb-lbl, [data-theme="dark"] .nkd .nkd-tint .hb-lbl { color: rgba(27,27,27,.75) !important; }
+.nkd .nkd-tint .hb-lbl > b, [data-theme="dark"] .nkd .nkd-tint .hero-budget .tiny, [data-theme="dark"] .nkd .nkd-tint .hero-budget { color: #1B1B1B !important; }
+.nkd .nkd-tint .nkd-step, [data-theme="dark"] .nkd .nkd-tint .nkd-step { background: rgba(255,255,255,.6) !important; border-color: transparent !important; color: #1B1B1B; }
+[data-theme="dark"] .nkd .nkd-tint .nkd-step button:first-child { background: rgba(0,0,0,.08) !important; color: #1B1B1B !important; }
+[data-theme="dark"] .nkd .nkd-tint .nkd-step button:last-child { background: #1B1B1B !important; color: #fff !important; }
