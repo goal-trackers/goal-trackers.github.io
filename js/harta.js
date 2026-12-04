@@ -135,6 +135,7 @@ const hIc = k => `<span class="cat-ic" style="--c:${HARTA[k].c}"><i class="bi ${
 function hartaThumb(h, w) {
   if (h.jenis === 'Dinar') return coinSvg(Number(h.jumlah) === 0.5 ? 0.5 : 1, w);
   if ((h.jenis === 'Emas' || h.jenis === 'Perak') && (h.satuan === 'gram' || h.satuan === 'kg')) return barSvg(h.satuan === 'kg' ? Number(h.jumlah) * 1000 : h.jumlah, h.jenis, w);
+  if (h.jenis === 'Kendaraan') { const ic = hartaItemIcon(h); if (ic === 'bi-motor' || !ic) return `<img class="hx-veh" src="img/ph/${ic ? 'motor' : 'mobil'}.webp" alt="" decoding="async" style="width:${w || 40}px">`; }
   const t = HARTA[h.jenis] || HARTA.Lainnya;
   return `<span class="harta-emoji tint" style="--c:${t.c}"><i class="bi ${hartaItemIcon(h) || t.icon}"></i></span>`;
 }
