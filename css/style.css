@@ -2785,3 +2785,5 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .rk2-of { font-size: 13px; font-weight: 600; color: var(--muted); }
 .rk2 .ring { flex: 0 0 auto; }
 @media (max-width: 767.98px) { .ggrid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; columns: auto !important; } .ggrid > .m-item + .m-item { margin-top: 0 !important; } .ggrid > .m-item { margin-bottom: 0 !important; } }
+.rk2-meta .asset-logo.sm { display: inline-grid; width: 20px; height: 20px; }
+.rk2-meta .asset-logo.sm svg, .rk2-meta .asset-logo.sm img { width: 20px !important; height: 20px !important; }

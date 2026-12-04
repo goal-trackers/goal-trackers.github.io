@@ -734,18 +734,15 @@ function finAssetsHtml() {
     const g = goalById(a.goal_tujuan_id);
     const st = a.status !== 'Aktif' ? `<span class="badge-s s-done"><i class="bi bi-check2-circle"></i> ${esc(a.status)}</span>` : `<span class="badge-s s-active">Aktif</span>`;
     const [afg, abg] = ASSET_BADGE[a.jenis] || ASSET_BADGE.Lainnya;
-    return `<div class="card tint fin-note has-more" style="--c:${abg};--fg:${afg}">
-      <div class="tpl-row d-flex gap-2 align-items-center"><span class="asset-logo" title="${esc(a.jenis)}">${assetBadgeSvg(a, 38)}</span>${st}${cardMenuBtn(`<button data-action="assetOpen" data-id="${a.aset_id}"><i class="bi bi-list-ul"></i> Rincian</button><button data-action="editAsset" data-id="${a.aset_id}"><i class="bi bi-pencil"></i> Edit</button><button class="danger" data-action="delAsset" data-id="${a.aset_id}"><i class="bi bi-trash3"></i> Hapus</button>`, a.nama)}</div>
-      <div class="d-flex align-items-center gap-3">
-        <div class="ring" style="--p:${i.pct};--size:88px"><div><b>${i.k}</b><small>dari ${i.n} bln</small></div></div>
-        <div class="flex-grow-1" style="min-width:0">
-          <div style="font-size:18px;font-weight:800">${esc(a.nama)}</div>
-          <div class="tiny muted">${esc(ownerName(a.pemilik_id))} · kupon ${fmtN(a.kupon_persen)}%/thn · pajak ${fmtN(a.pajak_persen)}%</div>
-          <div class="mt-1"><b>${nomText(a)}</b></div>
+    return `<div class="card tint fin-note rek-card rk2 has-more" style="--c:${abg};--fg:${afg}">${cardMenuBtn(`<button data-action="assetOpen" data-id="${a.aset_id}"><i class="bi bi-list-ul"></i> Rincian</button><button data-action="editAsset" data-id="${a.aset_id}"><i class="bi bi-pencil"></i> Edit</button><button class="danger" data-action="delAsset" data-id="${a.aset_id}"><i class="bi bi-trash3"></i> Hapus</button>`, a.nama)}
+      <div class="rk2-row">
+        <div class="ring" style="--p:${i.pct};--size:64px"><div><b style="font-size:14px">${i.k}/${i.n}</b></div></div>
+        <div class="rk2-tx">
+          <div class="rk2-meta"><span><i class="bi bi-bank"></i> ${esc(a.jenis)}</span><span>${esc(ownerName(a.pemilik_id))}</span>${a.status !== 'Aktif' ? `<span class="rk2-star" style="color:var(--green-ink,#1B7F3A)"><i class="bi bi-check2-circle"></i> ${esc(a.status)}</span>` : ''}</div>
+          <div class="rek-name">${esc(a.nama)}</div>
+          <div class="rk2-bal">${nomText(a)}<small>kupon ${fmtShort(i.net, 'Rp')}/bln · ${i.left} bln lagi</small></div>
         </div>
       </div>
-      <p class="tiny muted mt-3 mb-0"><i class="bi bi-arrow-return-right"></i> Kupon masuk ke: <b style="color:var(--text)">${g ? esc(g.judul) : 'tidak diarahkan ke tabungan'}</b>
-        ${i.next && a.status === 'Aktif' ? ' · kupon berikutnya ' + fmtDate(i.next) : ''}<br>Total kupon sejak awal ±${fmtShort(i.received, 'Rp')}${i.posted ? ' · tercatat otomatis ' + fmtShort(i.posted, 'Rp') : ''}</p>
     </div>`;
   });
   const rowsA = `<div class="glist">${list.map(a => { const i = assetInfo(a); return finRow({ act: `data-action="assetOpen" data-id="${a.aset_id}"`, raw: assetBadgeSvg(a, 44), title: a.nama, tint: (ASSET_BADGE[a.jenis] || ASSET_BADGE.Lainnya)[1], fg: (ASSET_BADGE[a.jenis] || ASSET_BADGE.Lainnya)[0],
