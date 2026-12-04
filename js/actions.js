@@ -250,6 +250,17 @@ function openCategoryForm(id) {
 // ============================================================
 // AKSI (event delegation — satu listener untuk seluruh app)
 // ============================================================
+/** Isi menu ⋯ goal (dipakai menu pop-up di rincian goal & lembar opsi) */
+function goalMenuItems(g) {
+  const chk = g.tipe_target === 'Checklist', ed = canEdit(g) && g.status !== 'Arsip';
+  return `
+      ${canLog(g) && !chk ? `<button data-action="logProgress" data-id="${g.goal_id}"><i class="bi bi-plus-circle"></i> Catat progres</button>` : ''}
+      ${chk && ed ? `<button data-action="addTask" data-id="${g.goal_id}"><i class="bi bi-list-check"></i> Tambah tugas</button>` : ''}
+      ${ed && typeof bisaPengeluaran === 'function' && bisaPengeluaran(g) ? `<button data-action="newPengeluaran" data-id="${g.goal_id}"><i class="bi bi-receipt"></i> ${PKAT_INFO[pkProfile(g)].btn}</button>` : ''}
+      ${canEdit(g) ? `<button data-action="editGoal" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit</button>` : ''}
+      ${canEdit(g) ? `<button data-action="archiveGoal" data-id="${g.goal_id}"><i class="bi ${g.status === 'Arsip' ? 'bi-arrow-counterclockwise' : 'bi-archive'}"></i> ${g.status === 'Arsip' ? 'Pulihkan dari arsip' : 'Arsipkan'}</button>` : ''}
+      ${canDelete(g) ? `<button class="danger" data-action="deleteGoal" data-id="${g.goal_id}"><i class="bi bi-trash3"></i> Hapus</button>` : '<p class="tiny muted mb-0 px-2">Hanya Admin yang bisa menghapus goal bersama.</p>'}`;
+}
 const Actions = {
   setSec: d => { S.ui.setSec = d.sec || ''; renderSettings(); window.scrollTo({ top: 0 }); },
   nkdLog: () => { const el = document.querySelector('#page-detail .dg-log'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
@@ -356,18 +367,7 @@ const Actions = {
   deleteLog: d => confirmBox({ title: 'Hapus catatan progres?', text: (() => { const l = S.logs.find(x => x.log_id === d.id), p = l && logPair_(l), pg = p && p.user_id === S.me.user_id && goalById(p.goal_id); return 'Nilai goal akan dikurangi sesuai catatan ini.' + (pg ? ` Saldo ${pg.judul} juga ikut dikurangi.` : ''); })(), ok: 'Hapus', danger: true }, () => {
     hapusLogBerpasangan_(d.id);
   }),
-  goalMore: d => {
-    const g = goalById(d.id);
-    if (!g) return;
-    const chk = g.tipe_target === 'Checklist', ed = canEdit(g) && g.status !== 'Arsip';
-    openSheet('Opsi Goal', `<div class="menu-list">
-      ${canLog(g) && !chk ? `<button data-action="logProgress" data-id="${g.goal_id}"><i class="bi bi-plus-circle"></i> Catat progres</button>` : ''}
-      ${chk && ed ? `<button data-action="addTask" data-id="${g.goal_id}"><i class="bi bi-list-check"></i> Tambah tugas</button>` : ''}
-      ${ed && typeof bisaPengeluaran === 'function' && bisaPengeluaran(g) ? `<button data-action="newPengeluaran" data-id="${g.goal_id}"><i class="bi bi-receipt"></i> ${PKAT_INFO[pkProfile(g)].btn}</button>` : ''}
-      ${canEdit(g) ? `<button data-action="editGoal" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit</button>` : ''}
-      ${canEdit(g) ? `<button data-action="archiveGoal" data-id="${g.goal_id}"><i class="bi ${g.status === 'Arsip' ? 'bi-arrow-counterclockwise' : 'bi-archive'}"></i> ${g.status === 'Arsip' ? 'Pulihkan dari arsip' : 'Arsipkan'}</button>` : ''}
-      ${canDelete(g) ? `<button class="danger" data-action="deleteGoal" data-id="${g.goal_id}"><i class="bi bi-trash3"></i> Hapus</button>` : '<p class="tiny muted mb-0 px-2">Hanya Admin yang bisa menghapus goal bersama.</p>'}</div>`);
-  },
+  goalMore: d => { const g = goalById(d.id); if (!g) return; openSheet('Opsi Goal', `<div class="menu-list">${goalMenuItems(g)}</div>`); },
   archiveGoal: d => {
     const g = goalById(d.id);
     if (!g) return;

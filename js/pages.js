@@ -400,7 +400,7 @@ function renderDetail() {
   const nkd = `<section class="nkd" aria-label="Ringkasan goal">
     <div class="nkd-top"><button class="nkd-ib" data-action="back" aria-label="Kembali"><i class="bi bi-arrow-left"></i></button>
       <div class="nkd-tt"><b>Rincian goal</b><span>${g.jenis === 'Bersama' ? 'Goal bersama' : 'Goal ' + esc(userById(g.pemilik_id).nama)} · ${esc(cat.nama)}</span></div>
-      ${edit || canLog(g) ? `<button class="nkd-ib" data-action="goalMore" data-id="${g.goal_id}" aria-label="Opsi lainnya"><i class="bi bi-three-dots-vertical"></i></button>` : '<span class="nkd-ib ghost"></span>'}</div>
+      ${edit || canLog(g) ? cardMenuBtn(goalMenuItems(g), g.judul) : '<span class="nkd-ib ghost"></span>'}</div>
     <div class="nkd-ringwrap"><div class="nkd-ring" style="--p:${Math.min(100, pct)}%"><div><b>${pctInt(g)}%</b><small>${checklist ? 'tercapai' : 'terkumpul'}</small></div></div>
       <div class="nkd-side">${g.jenis === 'Bersama' ? ownerAvatars(g) : avatarHtml(userById(g.pemilik_id), 'sm')}</div></div>
     <div class="nkd-card">
@@ -423,7 +423,7 @@ function renderDetail() {
         ${g.jenis === 'Pribadi' ? `<span class="chip"><i class="bi ${priv ? 'bi-lock' : 'bi-eye'}"></i>${esc(g.visibilitas)}</span>` : ''}
         <span class="chip"><i class="bi bi-flag"></i>${esc(g.prioritas)}</span>
         <span class="badge-s ${cls}">${lbl}</span>
-        ${edit || canLog(g) ? `<button class="icon-btn hero-more" style="background:var(--card)" data-action="goalMore" data-id="${g.goal_id}" aria-label="Opsi lainnya"><i class="bi bi-three-dots"></i></button>` : ''}
+        ${edit || canLog(g) ? `<span class="hero-more">${cardMenuBtn(goalMenuItems(g), g.judul)}</span>` : ''}
       </div>
       <div class="hero-title"><h1>${esc(g.judul)}</h1>${g.deskripsi ? `<p>${esc(g.deskripsi)}</p>` : ''}</div>
       <div class="hero-main">
