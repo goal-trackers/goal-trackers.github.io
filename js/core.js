@@ -412,7 +412,9 @@ function renderPage(page) {
 /** Mobile: tombol tambah (+ Goal Baru, + Tambah rekening, dst) satu baris horizontal dengan tombol tampilan/filter */
 /** Kolom kartu (masonry) = jumlah yang benar-benar terisi, agar tidak ada kolom kosong di kanan */
 function fitCols(root) {
+  const mob = typeof mqWide !== 'undefined' && !mqWide.matches;
   (root || document).querySelectorAll('.ggrid').forEach(g => {
+    if (mob) { g.style.cssText = ''; return; }   // mobile: satu kolom, jarak diatur CSS
     const n = g.children.length, w = g.clientWidth; if (!n || !w) return;
     const max = Math.max(1, Math.floor((w + 18) / (290 + 18)));
     const cols = Math.min(n, max);                          // kolom penuh (mis. 4); kartu diisi kiri→kanan, baris demi baris
