@@ -2951,3 +2951,21 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 #page-detail .card.hc > :first-child :is(h3, .hd-t) { color: var(--text) !important; }
 #page-detail .card.hc > :first-child .muted { color: var(--muted) !important; }
 [data-theme="dark"] #page-detail .card.hc > :first-child { border-bottom-color: rgba(255,255,255,.1); }
+/* Rincian goal: itinerary netral (tanpa warna pastel per hari) */
+#page-detail .itin-panel { background: var(--bg) !important; }
+#page-detail .itin-panel .itin-list li { background: var(--card) !important; }
+#page-detail .itin-panel .itin-add { border-color: rgba(0,0,0,.15) !important; background: transparent !important; color: var(--text) !important; }
+#page-detail .itin-panel :is(.itin-pt b, .itin-n b) { color: var(--text) !important; }
+#page-detail .itin-panel .itin-ic { background: var(--bg) !important; color: var(--text) !important; }
+#page-detail .itin-panel .itin-more { background: var(--card) !important; color: var(--text) !important; }
+#page-detail .itin-tab { background: var(--bg) !important; border-color: transparent !important; color: var(--text) !important; }
+#page-detail .itin-tab.on { background: #1B1B1B !important; color: #fff !important; }
+#page-detail .itin-tab.on :is(b, small, span) { color: #fff !important; }
+[data-theme="dark"] #page-detail .itin-panel { background: #2E2E2E !important; }
+[data-theme="dark"] #page-detail .itin-panel .itin-list li, [data-theme="dark"] #page-detail .itin-panel .itin-more { background: #222 !important; }
+[data-theme="dark"] #page-detail .itin-panel .itin-add { border-color: rgba(255,255,255,.18) !important; }
+[data-theme="dark"] #page-detail .itin-tab { background: #2E2E2E !important; }
+[data-theme="dark"] #page-detail .itin-tab.on { background: #F2F2F2 !important; color: #1B1B1B !important; }
+[data-theme="dark"] #page-detail .itin-tab.on :is(b, small, span) { color: #1B1B1B !important; }
+#page-detail .itin-panel .itin-j { color: var(--text) !important; }
+#page-detail .itin-panel :is(.itin-pt span, .itin-n small) { color: var(--muted) !important; }

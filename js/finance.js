@@ -327,7 +327,7 @@ function extraDetailCards(g) {
     const tujuan = m.tujuan ? ' ke ' + esc(m.tujuan) : '';
     if (g.tgl_pelaksanaan) {
       const h = dayDiff(today(), g.tgl_pelaksanaan);
-      out += `<div class="card tint" style="--c:#FBEBB5"><h3><span class="hd-t"><i class="bi bi-calendar-event hd-ic"></i>Pelaksanaan${tujuan}</span></h3>
+      out += `<div class="card hc"><h3><span class="hd-t"><i class="bi bi-calendar-event hd-ic"></i>Pelaksanaan${tujuan}</span></h3>
         <p class="mb-2"><b style="font-size:20px">${fmtLong(g.tgl_pelaksanaan)}</b><br><span class="muted">${h > 0 ? 'H-' + h : h === 0 ? 'Hari ini!' : 'Sudah terlaksana ' + (-h) + ' hari lalu'}</span></p>
         ${canEdit(g) ? `<button class="btn btn-soft btn-sm" data-action="execDate" data-id="${g.goal_id}"><i class="bi bi-calendar-event"></i> Ubah tanggal</button>` : ''}</div>`;
     } else if (done) {
