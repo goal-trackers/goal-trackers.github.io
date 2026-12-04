@@ -2765,3 +2765,20 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .ln-detail .nkd-kv b { font-size: 14px; }
 .nkd-top .card-more { position: static !important; width: 48px; height: 48px; border-radius: 50%; background: var(--card) !important; border: 0 !important; box-shadow: none !important; display: grid; place-items: center; font-size: 19px; flex: 0 0 auto; }
 .hero-more .card-more { position: static !important; background: var(--card) !important; }
+/* Kartu rekening ringkas: ikon kiri, jenis + nama + saldo di kanan */
+.rk2 { padding: 18px 18px 18px !important; }
+.rk2 > .card-more { position: absolute !important; top: 14px !important; right: 14px !important; }
+.rk2-row { display: flex; align-items: center; gap: 14px; padding-right: 44px; }
+.rk2-row > :first-child { flex: 0 0 auto; }
+.rk2-tx { min-width: 0; flex: 1; display: grid; gap: 2px; }
+.rk2-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.rk2-meta .bi { margin-right: 2px; }
+.rk2-star { color: #B07A00; }
+.rk2 .rek-name { font-size: 16px !important; font-weight: 800; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rk2-bal { font-size: 22px; font-weight: 800; letter-spacing: -.01em; margin-top: 2px; }
+.rk2-bal small { display: block; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+/* Rincian goal: bar anggaran tetap terlihat walau kosong */
+.nkd-ang .exp-bar { background: #E6E1D9 !important; height: 8px; border-radius: 99px; overflow: hidden; }
+.nkd-ang .exp-bar > span { min-width: 0; display: block; height: 100%; border-radius: inherit; }
+.nkd-sisa { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.nkd-sisa b { font-size: 13px !important; color: var(--text); }

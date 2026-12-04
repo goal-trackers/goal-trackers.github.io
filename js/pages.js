@@ -408,7 +408,7 @@ function renderDetail() {
       <h1>${esc(g.judul)}</h1>${g.deskripsi ? `<p class="nkd-desc">${esc(g.deskripsi)}</p>` : ''}
       <div class="nkd-kv"><div><small>Tenggat</small><b>${fmtDay(g.tenggat)}</b></div><div><small>Sisa</small><b>${st === 'done' ? 'Selesai' : left >= 0 ? left + ' hari' : 'Lewat ' + (-left) + ' hr'}</b></div><div><small>${third[0]}</small><b>${third[1]}</b></div></div>
       ${typeof anggaranBarHtml === 'function' ? `<div class="nkd-ang">${anggaranBarHtml(g)}</div>` : ''}
-      <div class="nkd-val"><div><small>${checklist ? 'Tugas selesai' : 'Terkumpul'}</small><b>${valueText(g)}${targetText(g) ? ` <span>/ ${targetText(g)}</span>` : ''}</b></div>
+      <div class="nkd-val"><div><small>${checklist ? 'Tugas selesai' : 'Terkumpul'}</small><b>${valueText(g)}${targetText(g) ? ` <span>/ ${targetText(g)}</span>` : ''}</b>${fin && Number(g.nilai_target) > Number(g.nilai_saat_ini || 0) ? `<span class="nkd-sisa">Sisa <b>${fmtShort(Number(g.nilai_target) - Number(g.nilai_saat_ini || 0), 'Rp')}</b> lagi</span>` : ''}</div>
         ${live && !checklist ? `<div class="nkd-step"><button data-action="logProgress" data-id="${g.goal_id}" data-arah="-1" aria-label="${fin ? 'Tarik' : 'Kurangi'}"><i class="bi bi-dash-lg"></i></button><span>${fin ? 'Tarik' : 'Ubah'}</span><button class="d" data-action="logProgress" data-id="${g.goal_id}" aria-label="${fin ? 'Setor' : 'Tambah'}"><i class="bi bi-plus-lg"></i></button></div>` : ''}</div>
       ${live && checklist ? `<div class="nkd-acts"><button class="nkd-main" data-action="addTask" data-id="${g.goal_id}">Tambah tugas <i class="bi bi-arrow-up-right"></i></button></div>` : ''}
     </div>
