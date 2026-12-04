@@ -2853,3 +2853,6 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .hr-sub .hx-row { gap: 10px; padding: 10px 0; }
 .hr-sub .hx-row-th { width: 32px !important; height: 32px !important; border-radius: 9px; background: transparent; }
 .hr-sub .hx-row-th svg, .hr-sub .hx-row-th img { width: 26px !important; height: auto !important; max-height: 32px; }
+/* Rincian harta: ikon tanah/kendaraan dll pas di tengah kotaknya */
+:is(.hr-th, .hr-sub .hx-row-th) .harta-emoji { width: 100%; height: 100%; border-radius: inherit; font-size: 16px; margin: 0; display: grid; place-items: center; }
+:is(.hr-th, .hr-sub .hx-row-th) .harta-emoji i { line-height: 1; display: block; }
