@@ -2802,3 +2802,4 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .ln-row.next .ln-no.ln-prog::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: var(--card); }
 .ln-no.ln-prog { isolation: isolate; }
 .ln-no.ln-prog::before { z-index: -1; }
+.rk2-meta:empty { display: none; }

@@ -738,7 +738,7 @@ function finAssetsHtml() {
       <div class="rk2-row">
         <div class="ring" style="--p:${i.pct};--size:64px"><div><b style="font-size:14px">${i.k}/${i.n}</b></div></div>
         <div class="rk2-tx">
-          <div class="rk2-meta"><span class="chip tint rk2-pill" style="--c:${abg}">${esc(a.jenis)}</span><span class="chip tint rk2-pill" style="--c:${abg}">${esc(ownerName(a.pemilik_id))}</span>${a.status !== 'Aktif' ? `<span class="rk2-star" style="color:var(--green-ink,#1B7F3A)"><i class="bi bi-check2-circle"></i> ${esc(a.status)}</span>` : ''}</div>
+          <div class="rk2-meta">${a.status !== 'Aktif' ? `<span class="rk2-star" style="color:var(--green-ink,#1B7F3A)"><i class="bi bi-check2-circle"></i> ${esc(a.status)}</span>` : ''}</div>
           <div class="rek-name">${esc(a.nama)}</div>
           <div class="rk2-bal">${nomText(a)}<small>kupon ${fmtShort(i.net, 'Rp')}/bln · ${i.left} bln lagi</small></div>
         </div>
