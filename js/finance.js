@@ -911,17 +911,18 @@ function finLoansHtml() {
   const list = S.loans.slice().sort((a, b) => (loanInfo(a).done ? 1 : 0) - (loanInfo(b).done ? 1 : 0));
   const cards = list.map(l => {
     const i = loanInfo(l);
-    return `<div class="card tint fin-note loan-card tap-card" data-action="loanOpen" data-id="${l.pinjaman_id}" role="button" tabindex="0" style="--c:#E8D3F5;--fg:#7E3FB3">
-      <div class="tpl-row d-flex gap-2 align-items-center"><span class="chip tint" style="--c:#E8D3F5">${esc(l.pemberi)}</span></div>
-      <div class="loan-grid">
-        <div class="ring" style="--p:${i.pct};--size:88px"><div><b>${i.k}</b><small>dari ${i.n} bln</small></div></div>
-        <div style="min-width:0;align-self:center">
-          <div style="font-size:18px;font-weight:800">${esc(l.nama)}</div>
-          <div class="tiny muted">${esc(ownerName(l.pemilik_id))} · ${esc(l.metode)}${Number(l.bunga_persen) ? ' ' + fmtN(l.bunga_persen) + '%/thn' : ''} · potong tgl ${esc(l.tgl_potong)}</div>
-        </div>
-        <div class="loan-st">${i.done ? '<span class="badge-s s-lunas"><i class="bi bi-check2-circle"></i> Lunas</span>' : '<span class="badge-s s-active">Berjalan</span>'}</div>
-        <div class="loan-pk"><b>${fmtVal(l.pokok, 'Rp')}</b> <span class="muted tiny">pokok</span></div>
+    const aktif = !i.done && i.next, prev = i.k > 0 ? addMonthsDay(l.tgl_mulai, i.k - 1, l.tgl_potong) : l.tgl_mulai;
+    const tot = aktif ? Math.max(1, dayDiff(prev, i.next)) : 1, sisaH = aktif ? Math.max(0, dayDiff(today(), i.next)) : 0, rp = aktif ? Math.round(Math.min(tot, Math.max(0, tot - sisaH)) / tot * 100) : 100;
+    return `<div class="card tint fin-note iv-card loan-card tap-card" data-action="loanOpen" data-id="${l.pinjaman_id}" role="button" tabindex="0" style="--c:#E8D3F5;--fg:#7E3FB3">
+      <div class="iv-top">
+        <span class="iv-logo ln-logo"><i class="bi bi-credit-card"></i></span>
+        <div class="iv-id"><div class="iv-name">${esc(l.nama)}</div><div class="iv-pills"><span class="iv-pill">${esc(l.pemberi)}</span><span class="iv-pill"><i class="bi bi-person"></i> ${esc(ownerName(l.pemilik_id))}</span></div></div>
+        <div class="iv-amt"><b>${fmtShort(l.pokok, 'Rp')}</b><small>pokok${Number(l.bunga_persen) ? ' · ' + fmtN(l.bunga_persen) + '%' : ''}</small></div>
       </div>
+      ${aktif ? `<div class="iv-next"><span class="iv-ring" style="--rp:${rp}%"><span>${i.k + 1}</span></span><div class="iv-nx"><small>Cicilan berikutnya</small><b>${fmtDay(i.next)} · ${sisaH ? sisaH + ' hari lagi' : 'hari ini'}</b></div><b class="iv-plus ln-minus">−${fmtShort(i.c, 'Rp')}</b></div>`
+        : `<div class="iv-next done"><i class="bi bi-check2-circle"></i><div class="iv-nx"><b>Lunas</b><small>${i.n} cicilan terbayar</small></div></div>`}
+      <div class="iv-bar"><i style="width:${Math.min(100, i.pct)}%"></i></div>
+      <div class="iv-foot"><span>${i.k} dari ${i.n} cicilan</span><span>lunas ${MONTHS[+i.lunas.slice(5, 7) - 1]} ${i.lunas.slice(0, 4)}</span></div>
     </div>`;
   });
   const rowsL = `<div class="glist">${list.map(l => { const i = loanInfo(l); return finRow({ act: `data-action="loanOpen" data-id="${l.pinjaman_id}"`, ic: '<i class="bi bi-credit-card"></i>', c: '#E8D3F5', title: l.nama,

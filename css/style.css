@@ -2872,3 +2872,6 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .hi-th:has(.hx-veh) { width: auto; height: auto; }
 .hi-th .hx-veh { width: 200px !important; max-height: 150px; margin: 0 auto; }
 :is(.hr-th, .hr-sub .hx-row-th, .hx-row-th) .hx-veh { width: 100% !important; }
+/* Kartu pinjaman ringkas (gaya kartu investasi) */
+.ln-logo { border-radius: 14px; background: rgba(255,255,255,.75); color: #7E3FB3; font-size: 22px; }
+.iv-plus.ln-minus { color: #7E3FB3; }
