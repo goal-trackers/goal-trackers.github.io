@@ -496,15 +496,20 @@ function savingsCard(g) {
       done && needsExecDate(g) && !g.tgl_pelaksanaan && canEdit(g) ? `<button data-action="execDate" data-id="${g.goal_id}"><i class="bi bi-calendar-plus"></i> Tetapkan tanggal pelaksanaan</button>` : '',
       canEdit(g) ? `<button data-action="editGoal" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit</button>` : ''].join('');
     const lbl = TPL[g.template] ? [TPL[g.template].ikon || (catById(TPL[g.template].cat) || {}).ikon || 'bi-bookmark', TPL[g.template].label] : gc ? [gc.ikon || 'bi-bookmark', gc.nama] : null;
-    const ph = goalPhoto(g), pct = pctInt(g);
-    return `<div class="card tint fin-note gk-card tap-card" data-action="openGoal" data-id="${g.goal_id}" role="button" tabindex="0" style="--c:${esc(goalColor(g))}">
-      <div class="gk-ph">${ph ? `<img src="${ph}" alt="" loading="lazy" decoding="async">` : `<i class="bi ${esc(lbl ? lbl[0] : 'bi-piggy-bank')}"></i>`}${done ? '<span class="gk-done"><i class="bi bi-check2-circle"></i> Tercapai</span>' : ''}</div>
-      <div class="gk-body">
-        <div class="rk2-meta">${lbl ? `<span><i class="bi ${esc(lbl[0])}"></i> ${esc(lbl[1])}</span>` : ''}<span>${g.jenis === 'Bersama' ? 'Bersama' : esc(userById(g.pemilik_id).nama)}</span></div>
-        <div class="gk-name">${esc(g.judul)}</div>
-        <div class="gk-row"><span class="gk-bal">${fmtShort(g.nilai_saat_ini, 'Rp')}<small> / ${fmtShort(g.nilai_target, 'Rp')}</small></span><b>${pct}%</b></div>
-        <div class="gk-bar"><i style="width:${Math.min(100, pct)}%"></i></div>
+    const ph = goalPhoto(g), pct = pctInt(g), ym = today().slice(0, 7);
+    const masuk = S.logs.filter(l => l.goal_id === g.goal_id && String(l.tanggal).slice(0, 7) === ym).reduce((t, l) => t + (Number(l.nilai_tambah) || 0), 0);
+    const hari = g.tenggat ? dayDiff(today(), g.tenggat) : null, need = Math.ceil(monthlyNeed(g) || 0);
+    const owner = g.jenis === 'Bersama' ? 'Bersama' : esc(userById(g.pemilik_id).nama);
+    return `<div class="card tint fin-note iv-card gk1 tap-card" data-action="openGoal" data-id="${g.goal_id}" role="button" tabindex="0" style="--c:${esc(goalColor(g))};--fg:#1B8A47">
+      <div class="iv-top">
+        <span class="gk1-ph">${ph ? `<img src="${ph}" alt="" loading="lazy" decoding="async">` : `<i class="bi ${esc(lbl ? lbl[0] : 'bi-piggy-bank')}"></i>`}</span>
+        <div class="iv-id"><div class="iv-name">${esc(g.judul)}</div><div class="iv-pills">${lbl ? `<span class="iv-pill"><i class="bi ${esc(lbl[0])}"></i> ${esc(lbl[1])}</span>` : ''}<span class="iv-pill">${owner}</span></div></div>
+        <div class="iv-amt"><b>${fmtShort(g.nilai_target, 'Rp')}</b><small>target</small></div>
       </div>
+      ${done ? `<div class="iv-next done"><i class="bi bi-check2-circle"></i><div class="iv-nx"><b>Tercapai</b><small>${fmtShort(g.nilai_saat_ini, 'Rp')} terkumpul</small></div></div>`
+        : `<div class="iv-next"><span class="iv-ring" style="--rp:${Math.min(100, pct)}%"><span>${pct}%</span></span><div class="iv-nx"><small>Setoran bulan ini</small><b>${need ? 'Saran ' + fmtShort(need, 'Rp') + '/bln' : 'Setor kapan saja'}</b></div><b class="iv-plus">+${fmtShort(masuk, 'Rp')}</b></div>`}
+      <div class="iv-bar"><i style="width:${Math.min(100, pct)}%"></i></div>
+      <div class="iv-foot"><span>${fmtShort(g.nilai_saat_ini, 'Rp')} terkumpul</span><span>${g.tenggat ? MONTHS[+g.tenggat.slice(5, 7) - 1] + ' ' + g.tenggat.slice(0, 4) + (hari !== null && hari >= 0 ? ' · ' + hari + ' hari lagi' : '') : 'tanpa tenggat'}</span></div>
     </div>`;
 }
 function finSavingsHtml(f) {
