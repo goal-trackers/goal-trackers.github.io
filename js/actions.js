@@ -254,7 +254,6 @@ function openCategoryForm(id) {
 function goalMenuItems(g) {
   const chk = g.tipe_target === 'Checklist', ed = canEdit(g) && g.status !== 'Arsip';
   return `
-      ${canLog(g) && !chk ? `<button data-action="logProgress" data-id="${g.goal_id}"><i class="bi bi-plus-circle"></i> Catat progres</button>` : ''}
       ${chk && ed ? `<button data-action="addTask" data-id="${g.goal_id}"><i class="bi bi-list-check"></i> Tambah tugas</button>` : ''}
       ${ed && typeof bisaPengeluaran === 'function' && bisaPengeluaran(g) ? `<button data-action="newPengeluaran" data-id="${g.goal_id}"><i class="bi bi-receipt"></i> ${PKAT_INFO[pkProfile(g)].btn}</button>` : ''}
       ${canEdit(g) ? `<button data-action="editGoal" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit</button>` : ''}
