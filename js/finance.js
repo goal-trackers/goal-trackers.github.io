@@ -404,6 +404,7 @@ function renderFinance() {
   const hs = hartaSummary(hartaOwned());
   const hartaTotal = Object.keys(hs).reduce((s, k) => s + hs[k].nilai, 0);
   const hartaSub = ['Emas', 'Tanah'].filter(k => hs[k]).map(k => qtyText(hs[k].qty)).join(' · ');
+  if (tab === 'harta' && S.ui.hartaOpen && S.ui.hartaView !== 'tabel' && typeof hartaRincianHtml === 'function') { const own = hartaOwned(), sm = hartaSummary(own), kk = S.ui.hartaJenis; $('#page-finance').innerHTML = `<div class="nkd ln-detail hr-page">${hartaRincianHtml(kk, own.filter(h => h.jenis === kk), sm[kk])}</div>`; return; }
   if (tab === 'rekening' && S.ui.rekOpen && goalById(S.ui.rekOpen)) { $('#page-finance').innerHTML = rekDetailHtml(goalById(S.ui.rekOpen)); return; }
   S.ui.rekOpen = null;
   if (tab === 'investasi' && S.ui.assetOpen && S.assets.find(x => x.aset_id === S.ui.assetOpen)) { $('#page-finance').innerHTML = assetDetailHtml(S.assets.find(x => x.aset_id === S.ui.assetOpen)); return; }
