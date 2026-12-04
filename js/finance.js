@@ -734,15 +734,19 @@ function finAssetsHtml() {
     const g = goalById(a.goal_tujuan_id);
     const st = a.status !== 'Aktif' ? `<span class="badge-s s-done"><i class="bi bi-check2-circle"></i> ${esc(a.status)}</span>` : `<span class="badge-s s-active">Aktif</span>`;
     const [afg, abg] = ASSET_BADGE[a.jenis] || ASSET_BADGE.Lainnya;
-    return `<div class="card tint fin-note rek-card rk2 tap-card" data-action="assetOpen" data-id="${a.aset_id}" role="button" tabindex="0" style="--c:${abg};--fg:${afg}">
-      <div class="rk2-row">
-        <div class="ring" style="--p:${i.pct};--size:64px"><div><b style="font-size:14px">${i.k}/${i.n}</b></div></div>
-        <div class="rk2-tx">
-          <div class="rk2-meta">${a.status !== 'Aktif' ? `<span class="rk2-star" style="color:var(--green-ink,#1B7F3A)"><i class="bi bi-check2-circle"></i> ${esc(a.status)}</span>` : ''}</div>
-          <div class="rek-name">${esc(a.nama)}</div>
-          <div class="rk2-bal">${nomText(a)}<small>kupon ${fmtShort(i.net, 'Rp')}/bln · ${i.left} bln lagi</small></div>
-        </div>
+    const aktif = a.status === 'Aktif' && i.next, nno = i.k + 1;
+    const prev = i.k === 0 ? a.tgl_mulai : addMonthsDay(a.tgl_mulai, i.k, a.tgl_kupon);
+    const tot = aktif ? Math.max(1, dayDiff(prev, i.next)) : 1, sisaH = aktif ? Math.max(0, dayDiff(today(), i.next)) : 0, rp = aktif ? Math.round(Math.min(tot, Math.max(0, tot - sisaH)) / tot * 100) : 100;
+    return `<div class="card tint fin-note iv-card tap-card" data-action="assetOpen" data-id="${a.aset_id}" role="button" tabindex="0" style="--c:${abg};--fg:${afg}">
+      <div class="iv-top">
+        <span class="iv-logo">${assetBadgeSvg(Object.assign({}, a, { nama: '' }), 42)}</span>
+        <div class="iv-id"><div class="iv-name">${esc(a.nama)}</div><div class="iv-pills"><span class="iv-pill">${esc(a.jenis)}</span><span class="iv-pill"><i class="bi bi-person"></i> ${esc(ownerName(a.pemilik_id))}</span></div></div>
+        <div class="iv-amt"><b>${isUsd(a) ? fmtUsd(a.nominal) : fmtShort(a.nominal, 'Rp')}</b><small>${fmtN(a.kupon_persen)}%/thn</small></div>
       </div>
+      ${aktif ? `<div class="iv-next"><span class="iv-ring" style="--rp:${rp}%"><span>${nno}</span></span><div class="iv-nx"><small>Kupon berikutnya</small><b>${fmtDay(i.next)} · ${sisaH ? sisaH + ' hari lagi' : 'hari ini'}</b></div><b class="iv-plus">+${fmtShort(i.net, 'Rp')}</b></div>`
+        : `<div class="iv-next done"><i class="bi bi-check2-circle"></i><div class="iv-nx"><b>${esc(a.status === 'Aktif' ? 'Kupon selesai' : a.status)}</b><small>Total kupon ±${fmtShort(i.received, 'Rp')}</small></div></div>`}
+      <div class="iv-bar"><i style="width:${Math.min(100, i.pct)}%"></i></div>
+      <div class="iv-foot"><span>${i.k} dari ${i.n} kupon</span><span>jatuh tempo ${MONTHS[+i.maturity.slice(5, 7) - 1]} ${i.maturity.slice(0, 4)}</span></div>
     </div>`;
   });
   const rowsA = `<div class="glist">${list.map(a => { const i = assetInfo(a); return finRow({ act: `data-action="assetOpen" data-id="${a.aset_id}"`, raw: assetBadgeSvg(a, 44), title: a.nama, tint: (ASSET_BADGE[a.jenis] || ASSET_BADGE.Lainnya)[1], fg: (ASSET_BADGE[a.jenis] || ASSET_BADGE.Lainnya)[0],
