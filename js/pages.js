@@ -440,7 +440,7 @@ function renderDetail() {
     ${(() => {
       const ringkas = `<div class="card hc dg-ringkas" style="--hc:#D5F0F7"><h3>Ringkasan</h3><div class="kv">${kv}</div></div>`;
       const msCard = `<div class="card hc" style="--hc:#E8D3F5"><h3>${checklist ? 'Daftar Tugas' : 'Milestone'} <span class="muted tiny">${ms.filter(m => m.status === 'Selesai').length}/${ms.length}</span></h3>${msHtml}</div>`;
-      const riwayat = `<div class="card hc span3 span2 dg-log" style="--hc:#E6E6E1"><h3>Riwayat Progres <span class="muted tiny">${logs.length} catatan</span></h3>${logHtml}</div>`;
+      const riwayat = `<div class="card hc span3 span2 dg-log" style="--hc:#CBD9FB"><h3>Riwayat Progres <span class="muted tiny">${logs.length} catatan</span></h3>${logHtml}</div>`;
       if (typeof isLiburan_ === 'function' && isLiburan_(g)) {
         // Itinerary di kolom sendiri: panjangnya tidak menarik tinggi kartu lain
         return `<div class="detail-grid dg-itin">
