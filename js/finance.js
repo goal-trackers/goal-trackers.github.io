@@ -334,7 +334,7 @@ function extraDetailCards(g) {
       out += `<div class="card tint" style="--c:#CFF2D6"><h3><span class="hd-t"><i class="bi bi-stars hd-ic"></i>Dana terkumpul!</span></h3><p class="mb-3">Saatnya menetapkan tanggal pelaksanaan${tujuan}.</p>
         ${canEdit(g) ? `<button class="btn btn-dark btn-sm" data-action="execDate" data-id="${g.goal_id}"><i class="bi bi-calendar-plus"></i> Tetapkan tanggal</button>` : ''}</div>`;
     } else {
-      out += `<div class="card"><h3><span class="hd-t"><i class="bi bi-calendar-event hd-ic"></i>Tanggal Pelaksanaan</span></h3><p class="muted tiny mb-2">Ditetapkan setelah dana terkumpul. Sisa ${fmtShort(Math.max(0, g.nilai_target - g.nilai_saat_ini), 'Rp')} lagi.</p>
+      out += `<div class="card hc"><h3><span class="hd-t"><i class="bi bi-calendar-event hd-ic"></i>Tanggal Pelaksanaan</span></h3><p class="muted tiny mb-2">Ditetapkan setelah dana terkumpul. Sisa ${fmtShort(Math.max(0, g.nilai_target - g.nilai_saat_ini), 'Rp')} lagi.</p>
         ${canEdit(g) ? `<button class="link-btn p-0" style="min-height:0" data-action="execDate" data-id="${g.goal_id}">Tetapkan sekarang saja</button>` : ''}</div>`;
     }
   }
