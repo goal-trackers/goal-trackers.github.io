@@ -600,7 +600,7 @@ function finRekHtml() {
       ${canDelRek(g) ? `<button class="btn btn-soft btn-sm rek-del" data-action="rekHapus" data-id="${g.goal_id}" aria-label="Hapus ${esc(g.judul)}"><i class="bi bi-trash3"></i> Hapus</button>` : ''}`;
   const cards = list.map(g => { const r = REK_JENIS[rekJenis(g)] || REK_JENIS.Lainnya, x = info(g);
     return `<div class="card tint fin-note rek-card has-more" style="--c:${r.c}">
-      <div class="tpl-row d-flex gap-2 align-items-center flex-wrap"><span class="chip tint tpl-tag" style="--c:${r.c}"><i class="bi ${r.ic}"></i> ${esc(rekLabel(rekJenis(g)))}</span>${x.main ? '<span class="badge-s s-done"><i class="bi bi-star-fill"></i> Penerima kupon</span>' : ''}${cardMenuBtn(btns(g, true), g.judul)}</div>
+      <div class="tpl-row d-flex gap-2 align-items-center flex-wrap"><span class="chip tint tpl-tag" style="--c:${r.c}"><i class="bi ${r.ic}"></i> ${esc(rekLabel(rekJenis(g)))}</span>${x.main ? '<span class="badge-s s-done"><i class="bi bi-star-fill"></i> Penerima kupon</span>' : ''}${cardMenuBtn(`<button data-action="rekOpen" data-id="${g.goal_id}"><i class="bi bi-list-ul"></i> Rincian</button>${canEdit(g) ? `<button data-action="rekEdit" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit</button>` : ''}${canDelRek(g) ? `<button class="danger" data-action="rekHapus" data-id="${g.goal_id}"><i class="bi bi-trash3"></i> Hapus</button>` : ''}`, g.judul)}</div>
       <div class="d-flex align-items-center gap-3">
         ${rekIc(rekJenis(g), 52)}
         <div class="flex-grow-1" style="min-width:0">
