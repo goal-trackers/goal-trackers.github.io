@@ -2795,3 +2795,10 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .rk2-row { padding-right: 0 !important; }
 /* Cincin di kartu ringkas lebih tipis */
 .rk2 .ring > div { width: calc(var(--size) - 12px) !important; height: calc(var(--size) - 12px) !important; }
+.rk2-pill { padding: 3px 10px !important; font-size: 12px !important; font-weight: 700; min-height: 0 !important; color: #1B1B1B !important; }
+.rk2 .rk2-meta:has(.rk2-pill) { margin-bottom: 4px; }
+/* Kupon berikutnya: cincin progres menuju tanggal kupon */
+.ln-row.next .ln-no.ln-prog { background: conic-gradient(var(--ln, #1B1B1B) var(--rp), #E6E1D9 0) !important; color: #1B1B1B; position: relative; }
+.ln-row.next .ln-no.ln-prog::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: var(--card); }
+.ln-no.ln-prog { isolation: isolate; }
+.ln-no.ln-prog::before { z-index: -1; }

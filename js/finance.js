@@ -738,7 +738,7 @@ function finAssetsHtml() {
       <div class="rk2-row">
         <div class="ring" style="--p:${i.pct};--size:64px"><div><b style="font-size:14px">${i.k}/${i.n}</b></div></div>
         <div class="rk2-tx">
-          <div class="rk2-meta"><span><i class="bi bi-bank"></i> ${esc(a.jenis)}</span><span>${esc(ownerName(a.pemilik_id))}</span>${a.status !== 'Aktif' ? `<span class="rk2-star" style="color:var(--green-ink,#1B7F3A)"><i class="bi bi-check2-circle"></i> ${esc(a.status)}</span>` : ''}</div>
+          <div class="rk2-meta"><span class="chip tint rk2-pill" style="--c:${abg}">${esc(a.jenis)}</span><span class="chip tint rk2-pill" style="--c:${abg}">${esc(ownerName(a.pemilik_id))}</span>${a.status !== 'Aktif' ? `<span class="rk2-star" style="color:var(--green-ink,#1B7F3A)"><i class="bi bi-check2-circle"></i> ${esc(a.status)}</span>` : ''}</div>
           <div class="rek-name">${esc(a.nama)}</div>
           <div class="rk2-bal">${nomText(a)}<small>kupon ${fmtShort(i.net, 'Rp')}/bln · ${i.left} bln lagi</small></div>
         </div>
@@ -874,7 +874,10 @@ function assetDetailHtml(a) {
   const i = assetInfo(a), g = goalById(a.goal_tujuan_id), [afg, abg] = ASSET_BADGE[a.jenis] || ASSET_BADGE.Lainnya;
   const all = S.ui.assetAll === a.aset_id, from = all ? 0 : Math.max(0, i.k - 2), to = all ? i.n : Math.min(i.n, i.k + 6);
   const rows = Array.from({ length: i.n }, (_, x) => ({ no: x + 1, tgl: addMonthsDay(a.tgl_mulai, x + 1, a.tgl_kupon) })).slice(from, to).map(r => { const paid = r.no <= i.k;
-    return `<div class="ln-row ${paid ? 'paid' : ''}${!paid && r.no === i.k + 1 ? ' next' : ''}"><span class="ln-no">${paid ? '<i class="bi bi-check-lg"></i>' : r.no}</span><span class="ln-d">Kupon ke-${r.no}<small>${fmtDate(r.tgl)}</small></span><b>${fmtShort(i.net, 'Rp')}</b></div>`; }).join('');
+    const isNext = !paid && r.no === i.k + 1 && a.status === 'Aktif';
+    let ring = '';
+    if (isNext) { const prev = r.no === 1 ? a.tgl_mulai : addMonthsDay(a.tgl_mulai, r.no - 1, a.tgl_kupon), tot = Math.max(1, dayDiff(prev, r.tgl)), jalan = Math.min(tot, Math.max(0, dayDiff(prev, today()))); ring = ` style="--rp:${Math.round(jalan / tot * 100)}%"`; }
+    return `<div class="ln-row ${paid ? 'paid' : ''}${isNext ? ' next' : ''}"><span class="ln-no${isNext ? ' ln-prog' : ''}"${ring}${isNext ? ` title="${dayDiff(today(), r.tgl)} hari lagi"` : ''}>${paid ? '<i class="bi bi-check-lg"></i>' : r.no}</span><span class="ln-d">Kupon ke-${r.no}<small>${fmtDate(r.tgl)}${isNext ? ` · ${dayDiff(today(), r.tgl)} hari lagi` : ''}</small></span><b>${fmtShort(i.net, 'Rp')}</b></div>`; }).join('');
   return `<section class="nkd ln-detail" style="--ln:${afg}" aria-label="Rincian investasi">
     <div class="nkd-top"><button class="nkd-ib" data-action="assetClose" aria-label="Kembali"><i class="bi bi-arrow-left"></i></button>
       <div class="nkd-tt"><b>Rincian investasi</b><span>${esc(a.jenis)} · ${esc(ownerName(a.pemilik_id))}</span></div>
