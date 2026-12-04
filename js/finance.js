@@ -490,27 +490,19 @@ function savingsCard(g) {
     const tag = TPL[g.template] ? `<span class="chip tint tpl-tag" style="--c:${esc(goalColor(g))}"><i class="bi ${esc(TPL[g.template].ikon || (catById(TPL[g.template].cat) || {}).ikon || 'bi-bookmark')}"></i><span class="tt-l">${TPL[g.template].label}</span></span>`
       : gc ? `<span class="chip tint tpl-tag" style="--c:${esc(goalColor(g))}"><i class="bi ${esc(gc.ikon || 'bi-bookmark')}"></i><span class="tt-l">${esc(gc.nama)}</span></span>` : '';
     const mItems = [
-      canLog(g) && !done ? `<button data-action="logProgress" data-id="${g.goal_id}"><i class="bi bi-plus-circle"></i> Setor</button>` : '',
-      done && needsExecDate(g) && !g.tgl_pelaksanaan && canEdit(g) ? `<button data-action="execDate" data-id="${g.goal_id}"><i class="bi bi-calendar-plus"></i> Tetapkan tanggal pelaksanaan</button>` : '',
-      canEdit(g) && bisaPengeluaran(g) ? `<button data-action="newPengeluaran" data-id="${g.goal_id}"><i class="bi bi-receipt"></i> ${PKAT_INFO[pkProfile(g)].btn}</button>` : '',
       `<button data-action="openGoal" data-id="${g.goal_id}"><i class="bi bi-list-ul"></i> Rincian</button>`,
+      done && needsExecDate(g) && !g.tgl_pelaksanaan && canEdit(g) ? `<button data-action="execDate" data-id="${g.goal_id}"><i class="bi bi-calendar-plus"></i> Tetapkan tanggal pelaksanaan</button>` : '',
       canEdit(g) ? `<button data-action="editGoal" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit</button>` : ''].join('');
-    return `<div class="card tint fin-note has-more" style="--c:${esc(goalColor(g))}">
-      ${tag ? `<div class="tpl-row align-items-center gap-2">${tag}${cardMenuBtn(mItems, g.judul)}</div>` : cardMenuBtn(mItems, g.judul)}
-      <div class="d-flex align-items-center gap-3">
-        <div class="ring" style="--p:${goalPct(g)};--size:84px"><div><b>${pctInt(g)}%</b></div></div>
-        <div class="flex-grow-1" style="min-width:0">
-          <div style="color:var(--text);font-size:17px;font-weight:800">${esc(g.judul)}</div>
-          <div class="tiny muted">${g.jenis === 'Bersama' ? 'Bersama' : esc(userById(g.pemilik_id).nama)}${m.tujuan ? ' · ' + esc(m.tujuan) : ''} · target ${fmtDate(g.tenggat)}</div>
-          <div class="mt-1"><b>${fmtShort(g.nilai_saat_ini, 'Rp')}</b> <span class="muted tiny">/ ${fmtShort(g.nilai_target, 'Rp')}</span></div>
+    const lbl = TPL[g.template] ? [TPL[g.template].ikon || (catById(TPL[g.template].cat) || {}).ikon || 'bi-bookmark', TPL[g.template].label] : gc ? [gc.ikon || 'bi-bookmark', gc.nama] : null;
+    return `<div class="card tint fin-note rek-card rk2 has-more" style="--c:${esc(goalColor(g))}">${cardMenuBtn(mItems, g.judul)}
+      <div class="rk2-row">
+        <div class="ring" style="--p:${goalPct(g)};--size:64px"><div><b style="font-size:15px">${pctInt(g)}%</b></div></div>
+        <div class="rk2-tx">
+          <div class="rk2-meta">${lbl ? `<span><i class="bi ${esc(lbl[0])}"></i> ${esc(lbl[1])}</span>` : ''}<span>${g.jenis === 'Bersama' ? 'Bersama' : esc(userById(g.pemilik_id).nama)}</span>${done ? '<span class="rk2-star" style="color:var(--green-ink,#1B7F3A)"><i class="bi bi-check2-circle"></i> Tercapai</span>' : ''}</div>
+          <div class="rek-name">${esc(g.judul)}</div>
+          <div class="rk2-bal">${fmtShort(g.nilai_saat_ini, 'Rp')}<span class="rk2-of"> / ${fmtShort(g.nilai_target, 'Rp')}</span></div>
         </div>
       </div>
-      ${rekTujuan(g) ? `<div class="tiny muted mt-2"><i class="bi bi-arrow-return-right"></i> Setoran masuk ke <b>${esc(rekTujuan(g).judul)}</b></div>` : ''}
-      <div class="kv mt-3">
-        <div><small>Sisa</small><b>${fmtShort(Math.max(0, g.nilai_target - g.nilai_saat_ini), 'Rp')}</b></div>
-        <div><small>${done ? (needsExecDate(g) ? 'Pelaksanaan' : 'Status') : 'Saran setoran'}</small><b>${done ? (needsExecDate(g) ? (g.tgl_pelaksanaan ? fmtDate(g.tgl_pelaksanaan) : 'Belum ditetapkan') : 'Tercapai') : fmtShort(Math.ceil(monthlyNeed(g)), 'Rp') + '/bln'}</b></div>
-      </div>
-      ${punyaPengeluaran(g) ? (() => { const a = anggaranInfo(g), lb = a.sisa < 0; return `<div class="kv mt-2"><div><small>Terpakai</small><b>${fmtShort(a.pakai, 'Rp')}</b></div><div><small>${lb ? 'Kelebihan' : 'Sisa anggaran'}</small><b style="color:${lb ? 'var(--red-ink)' : 'var(--green-ink,#1B7F3A)'}">${lb ? '−' : ''}${fmtShort(Math.abs(a.sisa), 'Rp')}</b></div></div>`; })() : ''}
     </div>`;
 }
 function finSavingsHtml(f) {

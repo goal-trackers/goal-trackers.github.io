@@ -2782,3 +2782,5 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .nkd-ang .exp-bar > span { min-width: 0; display: block; height: 100%; border-radius: inherit; }
 .nkd-sisa { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
 .nkd-sisa b { font-size: 13px !important; color: var(--text); }
+.rk2-of { font-size: 13px; font-weight: 600; color: var(--muted); }
+.rk2 .ring { flex: 0 0 auto; }
