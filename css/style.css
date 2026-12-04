@@ -2882,3 +2882,23 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 [data-theme="dark"] .nkd .nkd-top .card-more i { color: #F2F2F2 !important; }
 [data-theme="dark"] .nkd .nkd-chip:not(.on):not([style*="--c"]) { background: #2E2E2E; border: 1px solid rgba(255,255,255,.08); }
 [data-theme="dark"] .nkd :is(.nkd-step, .hi-row, .hr-li, .ln-row) { border-color: rgba(255,255,255,.1) !important; }
+/* ═════════ Mode gelap: penyempurnaan menyeluruh (kontras & batas) ═════════ */
+/* Cincin progres: lintasan gelap, bukan krem terang */
+[data-theme="dark"] :is(.nkd, .ln-detail) .nkd-ring { background: conic-gradient(var(--ring-c, #1DB45A) 0 var(--p), #34342F 0) !important; }
+/* Anggaran di rincian goal (di atas kartu gelap) */
+[data-theme="dark"] .nkd .hero-budget { color: #F2F2F2; }
+[data-theme="dark"] .nkd .hero-budget .exp-bar { background: #34342F; }
+[data-theme="dark"] .nkd .hb-lbl { color: rgba(242,242,242,.7); }
+[data-theme="dark"] .nkd .hb-lbl > b, [data-theme="dark"] .nkd .hero-budget .tiny { color: #F2F2F2; }
+/* Panah di pojok kotak pastel (Investasi, Harta, Goal lainnya) */
+[data-theme="dark"] :is(.nk-card, .hx-tiles .nk-card) .nk-plus { background: #1B1B1B !important; color: #fff !important; border-color: #1B1B1B !important; }
+/* Nomor kupon/cicilan berjalan di riwayat */
+[data-theme="dark"] .ln-row.next .ln-no.ln-prog { background: conic-gradient(#F2F2F2 var(--rp), #45453F 0) !important; color: #F2F2F2 !important; }
+[data-theme="dark"] .ln-row.next .ln-no.ln-prog::before { background: #2E2E2E; }
+[data-theme="dark"] .ln-no:not(.ln-prog) { background: #34342F; color: #F2F2F2; }
+/* Garis grafik laporan dan teks sumbu */
+[data-theme="dark"] .hr-ax, [data-theme="dark"] .hr-lg { color: #A6A6A6; }
+/* Kartu dan kotak umum: batas halus agar tidak menyatu dengan latar */
+[data-theme="dark"] .card:not(.tint):not(.fin-note) { border: 1px solid rgba(255,255,255,.07); }
+[data-theme="dark"] :is(.form-control, .form-select, input, select, textarea) { border-color: rgba(255,255,255,.14) !important; }
+[data-theme="dark"] .nkd-ang .exp-bar { background: #34342F !important; }
