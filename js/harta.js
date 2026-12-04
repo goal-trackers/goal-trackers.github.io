@@ -359,7 +359,7 @@ function hartaRincianHtml(k, items, s) {
   const riw = dShow.map(d => { const L = byD[d], on = open['d:' + d], units = [...new Set(L.map(unitKey))], owners = [...new Set(L.map(h => ownerName(h.pemilik_id)))];
     return `<button class="hr-li" data-action="hrToggle" data-k="d:${esc(d)}" aria-expanded="${!!on}"><span class="hr-d"><b>${d === '-' ? 'Tanpa tanggal' : fmtDate(d)}</b><small>${L.length} ${isW || k === 'Dinar' ? 'keping' : 'item'} · ${esc(units.length === 1 ? units[0] : units.length + ' ukuran')} · ${esc(owners.join(', '))}</small></span><b>${fmtShort(L.reduce((a, h) => a + (Number(h.harga_beli) || 0), 0), 'Rp')}</b><i class="bi bi-chevron-${on ? 'up' : 'down'} hr-ch"></i></button>
       ${on ? `<div class="hr-sub">${hartaMobileList(k, L, 'hxItem')}</div>` : ''}`; }).join('');
-  const menu = cardMenuBtn(`<button data-action="newHarta" data-jenis="${esc(k)}"><i class="bi bi-plus-circle"></i> Tambah ${esc(k.toLowerCase())}</button><button data-action="hrTabel"><i class="bi bi-table"></i> Tampilan tabel</button>`, k);
+  const menu = cardMenuBtn(`<button data-action="newHarta" data-jenis="${esc(k)}"><i class="bi bi-plus-circle"></i> Tambah ${esc(k.toLowerCase())}</button>`, k);
   return `<section class="hr-wrap">
     <div class="nkd-top"><button class="nkd-ib" data-action="hartaTutup" aria-label="Kembali"><i class="bi bi-arrow-left"></i></button>
       <div class="nkd-tt"><b>Rincian ${esc(k.toLowerCase())}</b><span>${s ? esc(qtyText(s.qty)) : ''}${items.length ? ` · ${items.length} ${isW || k === 'Dinar' ? 'keping' : 'item'}` : ''}</span></div>${menu}</div>
@@ -397,7 +397,7 @@ function finHartaHtml() {
     return `<div class="nk-grid hx-tiles mt-3">${tiles}${add}</div>`;
   }
   const k = S.ui.hartaJenis, t = HARTA[k], s = sum[k];
-  if (S.ui.hartaView !== 'tabel') return hartaRincianHtml(k, owned.filter(h => h.jenis === k), s);
+  S.ui.hartaView = null; return hartaRincianHtml(k, owned.filter(h => h.jenis === k), s);
   const tabs = Object.keys(HARTA).map(j => `<button class="chip-btn cat-chip ${j === k ? 'on' : ''}" data-action="hartaPilih" data-jenis="${j}" aria-pressed="${j === k}">${hIc(j)}${j}${sum[j] ? ` <span class="n">${sum[j].n}</span>` : ''}</button>`).join('');
   const items = owned.filter(h => h.jenis === k).sort((a, b) => String(b.tgl_beli).localeCompare(String(a.tgl_beli)));
   const isBar = k === 'Emas' || k === 'Perak';
