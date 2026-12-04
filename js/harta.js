@@ -161,11 +161,11 @@ function keepScroll(fn) {
 }
 
 /** Mobile: daftar baris modern (gambar · nama & keterangan · nilai) menggantikan tabel lebar */
-function hartaMobileList(jenis, items) {
+function hartaMobileList(jenis, items, act) {
   const rows = items.map(h => {
     const n = hartaNilai(h), beli = Number(h.harga_beli) || 0, v = (n.pasar || n.susut) ? n.v : 0, d = v && beli ? v - beli : null;
     const sub = [Number(h.jumlah) && h.satuan ? `${fmtGram(h.jumlah)} ${esc(h.satuan)}` : '', h.tgl_beli ? fmtDate(h.tgl_beli) : '', esc(ownerName(h.pemilik_id))].filter(Boolean).join(' · ');
-    return `<button class="hx-row" data-action="editHarta" data-id="${h.harta_id}">
+    return `<button class="hx-row" data-action="${act || 'editHarta'}" data-id="${h.harta_id}">
       <span class="hx-row-th">${hartaThumb(h, 44)}</span>
       <span class="hx-row-tx"><b>${esc(h.nama)}</b><small>${sub}</small>${h.lokasi ? `<small>${esc(h.lokasi)}</small>` : ''}</span>
       <span class="hx-row-v"><b>${v ? fmtShort(v, 'Rp') : beli ? fmtShort(beli, 'Rp') : '-'}</b>${d !== null ? `<small class="${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '+' : '−'}${fmtShort(Math.abs(d), 'Rp')} · ${d >= 0 ? '+' : '−'}${fmtN(Math.round(Math.abs(d / beli * 100) * 10) / 10)}%</small>` : `<small>harga beli</small>`}</span>
@@ -302,6 +302,34 @@ function hartaBoardTabs() {
   return `<div class="board-tabs-wrap"><div class="board-tabs"><nav class="text-tabs bt-row" aria-label="Jenis harta">${Object.keys(HARTA).map(j => `<button class="${j === k ? 'on' : ''}" style="--c:${HARTA[j].c}" data-action="hartaPilih" data-jenis="${j}" aria-pressed="${j === k}">${j}${sum[j] ? `<span class="bt-n">${sum[j].n}</span>` : ''}</button>`).join('')}</nav>
     <button class="bt-next" data-action="btScroll" aria-label="Geser pilihan jenis"><i class="bi bi-arrow-right"></i></button></div></div>`;
 }
+/** Rincian satu keping/item harta: kartu ringkas di tengah + daftar keterangan */
+function hartaItemHtml(h) {
+  const n = hartaNilai(h), beli = Number(h.harga_beli) || 0, v = (n.pasar || n.susut) ? n.v : 0, d = v && beli ? v - beli : null;
+  const q = Number(h.jumlah) || 0, isW = h.satuan === 'gram' || h.satuan === 'kg';
+  let lama = '';
+  if (h.tgl_beli) { const a = new Date(h.tgl_beli), b = new Date(); let m = (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth(); if (b.getDate() < a.getDate()) m--; if (m >= 0) lama = m < 1 ? 'Kurang dari 1 bulan' : [Math.floor(m / 12) ? Math.floor(m / 12) + ' tahun' : '', m % 12 ? m % 12 + ' bulan' : ''].filter(Boolean).join(' '); }
+  const row = (k, val) => val ? `<div class="hi-row"><span>${k}</span><b>${val}</b></div>` : '';
+  const menu = cardMenuBtn(`<button data-action="editHarta" data-id="${h.harta_id}"><i class="bi bi-pencil"></i> Edit</button><button class="danger" data-action="delHarta" data-id="${h.harta_id}"><i class="bi bi-trash3"></i> Hapus</button>`, h.nama);
+  return `<section class="hr-wrap">
+    <div class="nkd-top"><button class="nkd-ib" data-action="hxItemClose" aria-label="Kembali"><i class="bi bi-arrow-left"></i></button>
+      <div class="nkd-tt"><b>Rincian ${esc(String(h.jenis || '').toLowerCase())}</b><span>${esc(h.nama || '')}</span></div>${menu}</div>
+    <div class="card hr-card hi-hero mt-3"><div class="hi-th">${hartaThumb(h, 56)}</div>
+      <div class="hi-nm">${esc(h.nama || h.jenis)}</div>
+      <div class="hi-big">${fmtShort(v || beli, 'Rp')}</div>
+      ${d !== null ? `<div class="hi-d ${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '+' : '−'}${fmtShort(Math.abs(d), 'Rp')} (${d >= 0 ? '+' : '−'}${fmtN(Math.round(Math.abs(d / beli * 100) * 10) / 10)}%) sejak dibeli</div>` : `<div class="hi-d muted">${v ? 'nilai taksiran' : 'harga beli'}</div>`}</div>
+    <div class="card hr-card hi-list mt-3">
+      ${row(isW ? 'Berat' : 'Jumlah', q ? `${fmtGram(q)} ${esc(h.satuan || '')}` : '')}
+      ${row('Tanggal beli', h.tgl_beli ? fmtDate(h.tgl_beli) : '')}
+      ${row('Harga beli', beli ? fmtVal(beli, 'Rp') : '')}
+      ${row(`Harga per ${esc(h.satuan || 'satuan')} saat beli`, beli && q && h.satuan && h.satuan !== 'unit' ? fmtVal(Math.round(beli / q), 'Rp') : '')}
+      ${row(`Harga per ${esc(h.satuan || 'satuan')} sekarang`, n.per ? fmtVal(Math.round(n.per), 'Rp') : '')}
+      ${row('Lama disimpan', lama)}
+      ${row('Pemilik', esc(ownerName(h.pemilik_id)))}
+      ${row('Lokasi', h.lokasi ? esc(h.lokasi) : '')}
+      ${row('Catatan', h.catatan ? esc(h.catatan) : '')}
+    </div>
+  </section>`;
+}
 /** Rincian satu jenis harta: grafik nilai, per berat/ukuran (bisa dibuka), riwayat pembelian per tanggal */
 function hartaRincianHtml(k, items, s) {
   const t = HARTA[k] || {}, unitKey = h => `${fmtGram(h.jumlah)} ${h.satuan || ''}`.trim();
@@ -323,14 +351,14 @@ function hartaRincianHtml(k, items, s) {
   const perB = gk.map(g => { const L = groups[g], on = open['b:' + g];
     const tot = L.reduce((a, h) => a + (Number(h.jumlah) || 0), 0);
     return `<button class="hr-li" data-action="hrToggle" data-k="b:${esc(g)}" aria-expanded="${!!on}"><span class="hr-th">${hartaThumb(L[0], 30)}</span><span class="hr-n">${esc(g)}</span><span class="hr-c">${L.length} ${isW || k === 'Dinar' ? 'keping' : 'item'}</span><b>${isW ? fmtGram(tot) + ' gr' : fmtShort(L.reduce((a, h) => a + val(h), 0), 'Rp')}</b><i class="bi bi-chevron-${on ? 'up' : 'down'} hr-ch"></i></button>
-      ${on ? `<div class="hr-sub">${hartaMobileList(k, L)}</div>` : ''}`; }).join('');
+      ${on ? `<div class="hr-sub">${hartaMobileList(k, L, 'hxItem')}</div>` : ''}`; }).join('');
   // Riwayat pembelian per tanggal
   const byD = {}; items.forEach(h => { const d = h.tgl_beli || '-'; (byD[d] = byD[d] || []).push(h); });
   const dk = Object.keys(byD).sort((a, b) => b.localeCompare(a));
   const showAll = S.ui.hrAllD, dShow = showAll ? dk : dk.slice(0, 6);
   const riw = dShow.map(d => { const L = byD[d], on = open['d:' + d], units = [...new Set(L.map(unitKey))], owners = [...new Set(L.map(h => ownerName(h.pemilik_id)))];
     return `<button class="hr-li" data-action="hrToggle" data-k="d:${esc(d)}" aria-expanded="${!!on}"><span class="hr-d"><b>${d === '-' ? 'Tanpa tanggal' : fmtDate(d)}</b><small>${L.length} ${isW || k === 'Dinar' ? 'keping' : 'item'} · ${esc(units.length === 1 ? units[0] : units.length + ' ukuran')} · ${esc(owners.join(', '))}</small></span><b>${fmtShort(L.reduce((a, h) => a + (Number(h.harga_beli) || 0), 0), 'Rp')}</b><i class="bi bi-chevron-${on ? 'up' : 'down'} hr-ch"></i></button>
-      ${on ? `<div class="hr-sub">${hartaMobileList(k, L)}</div>` : ''}`; }).join('');
+      ${on ? `<div class="hr-sub">${hartaMobileList(k, L, 'hxItem')}</div>` : ''}`; }).join('');
   const menu = cardMenuBtn(`<button data-action="newHarta" data-jenis="${esc(k)}"><i class="bi bi-plus-circle"></i> Tambah ${esc(k.toLowerCase())}</button><button data-action="hrTabel"><i class="bi bi-table"></i> Tampilan tabel</button>`, k);
   return `<section class="hr-wrap">
     <div class="nkd-top"><button class="nkd-ib" data-action="hartaTutup" aria-label="Kembali"><i class="bi bi-arrow-left"></i></button>
@@ -345,6 +373,8 @@ function hartaRincianHtml(k, items, s) {
   </section>`;
 }
 Object.assign(Actions, {
+  hxItem: d => { closeCardMenu && closeCardMenu(); Hist.onSub(); S.ui.hartaItem = d.id; renderFinance(); window.scrollTo(0, 0); },
+  hxItemClose: () => { if (Hist.backSub()) return; S.ui.hartaItem = null; renderFinance(); window.scrollTo(0, 0); },
   hrToggle: d => { S.ui.hrOpen = S.ui.hrOpen || {}; S.ui.hrOpen[d.k] = !S.ui.hrOpen[d.k]; keepScroll(renderFinance); },
   hrAllD: () => { S.ui.hrAllD = !S.ui.hrAllD; keepScroll(renderFinance); },
   hrTabel: () => { closeCardMenu(); S.ui.hartaView = 'tabel'; renderFinance(); }
@@ -565,7 +595,7 @@ Object.assign(Actions, {
   newHarta: d => openHartaForm(null, d.jenis),
   editHarta: d => openHartaForm(d.id),
   hartaHarga: d => openHargaForm(d.jenis),
-  hartaTutup: () => { if (S.ui.hartaView === 'tabel') { S.ui.hartaView = null; renderFinance(); return; } if (Hist.backSub()) return; S.ui.hartaOpen = false; renderFinance(); window.scrollTo(0, 0); },
+  hartaTutup: () => { S.ui.hartaItem = null; if (S.ui.hartaView === 'tabel') { S.ui.hartaView = null; renderFinance(); return; } if (Hist.backSub()) return; S.ui.hartaOpen = false; renderFinance(); window.scrollTo(0, 0); },
   hartaPilih: d => {
     const row = document.querySelector('#page-finance .bt-row'), x = row ? row.scrollLeft : 0;
     S.ui.hartaJenis = d.jenis; S.ui.hartaGram = 'all'; S.ui.hartaSeri = 'all';

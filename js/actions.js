@@ -667,7 +667,7 @@ const Hist = {
   backSub() { if (this.st().gt === 'sub') { history.back(); return true; } return false; },
   closeTopSub() {
     const u = S.ui; if (u.page !== 'finance') return false;
-    for (const k of ['assetOpen', 'loanOpen', 'rekOpen', 'invOpen', 'hartaOpen']) if (u[k]) { u[k] = k === 'hartaOpen' ? false : null; renderFinance(); window.scrollTo(0, 0); return true; }
+    for (const k of ['assetOpen', 'loanOpen', 'rekOpen', 'invOpen', 'hartaItem', 'hartaOpen']) if (u[k]) { u[k] = k === 'hartaOpen' ? false : null; renderFinance(); window.scrollTo(0, 0); return true; }
     return false;
   },
   onSheet() { try { if (this.touched()) history.pushState({ gt: 'sheet', d: this.d() + 1 }, ''); } catch (x) { } },
