@@ -794,8 +794,8 @@ function invRows(list) {
     sub: `${esc(a.jenis)} · ${isUsd(a) ? fmtUsd(a.nominal) + ' ≈ ' + fmtShort(nomRp(a), 'Rp') : fmtShort(a.nominal, 'Rp')} · ${isUsd(a) ? 'bunga' : 'kupon'} ${fmtShort(i.net, 'Rp')}/bln · ${i.k}/${i.n} bln`, pct: i.pct, right: Math.round(i.pct) + '%' }); }).join('')}</div>`;
 }
 Object.assign(Actions, {
-  invPilih: d => { S.ui.invOpen = d.jenis; renderFinance(); window.scrollTo(0, 0); },
-  invTutup: () => { S.ui.invOpen = null; renderFinance(); window.scrollTo(0, 0); }
+  invPilih: d => { Hist.onSub(); S.ui.invOpen = d.jenis; renderFinance(); window.scrollTo(0, 0); },
+  invTutup: () => { if (Hist.backSub()) return; S.ui.invOpen = null; renderFinance(); window.scrollTo(0, 0); }
 });
 /** Detail pinjaman (gaya detail goal): cincin besar, kartu info, jadwal cicilan */
 function loanDetailHtml(l) {
@@ -821,9 +821,9 @@ function loanDetailHtml(l) {
   </section>`;
 }
 Object.assign(Actions, {
-  loanOpen: d => { S.ui.loanOpen = d.id; renderFinance(); window.scrollTo(0, 0); },
+  loanOpen: d => { Hist.onSub(); S.ui.loanOpen = d.id; renderFinance(); window.scrollTo(0, 0); },
   loanAll: d => { S.ui.loanAll = S.ui.loanAll === d.id ? null : d.id; const y = window.scrollY; renderFinance(); window.scrollTo(0, y); },
-  loanClose: () => { S.ui.loanOpen = null; renderFinance(); window.scrollTo(0, 0); }
+  loanClose: () => { if (Hist.backSub()) return; S.ui.loanOpen = null; renderFinance(); window.scrollTo(0, 0); }
 });
 /** Rincian rekening (gaya rincian pinjaman) */
 function rekDetailHtml(g) {
@@ -869,8 +869,8 @@ function rekDetailHtml(g) {
   </section>`;
 }
 Object.assign(Actions, {
-  rekOpen: d => { closeCardMenu(); S.ui.rekOpen = d.id; renderFinance(); window.scrollTo(0, 0); },
-  rekClose: () => { S.ui.rekOpen = null; renderFinance(); window.scrollTo(0, 0); },
+  rekOpen: d => { closeCardMenu(); Hist.onSub(); S.ui.rekOpen = d.id; renderFinance(); window.scrollTo(0, 0); },
+  rekClose: () => { if (Hist.backSub()) return; S.ui.rekOpen = null; renderFinance(); window.scrollTo(0, 0); },
   rekAll: d => { S.ui.rekAll = S.ui.rekAll === d.id ? null : d.id; const y = window.scrollY; renderFinance(); window.scrollTo(0, y); }
 });
 /** Rincian investasi (gaya rincian pinjaman) */
@@ -901,8 +901,8 @@ function assetDetailHtml(a) {
   </section>`;
 }
 Object.assign(Actions, {
-  assetOpen: d => { S.ui.assetOpen = d.id; renderFinance(); window.scrollTo(0, 0); },
-  assetClose: () => { S.ui.assetOpen = null; renderFinance(); window.scrollTo(0, 0); },
+  assetOpen: d => { Hist.onSub(); S.ui.assetOpen = d.id; renderFinance(); window.scrollTo(0, 0); },
+  assetClose: () => { if (Hist.backSub()) return; S.ui.assetOpen = null; renderFinance(); window.scrollTo(0, 0); },
   assetAll: d => { S.ui.assetAll = S.ui.assetAll === d.id ? null : d.id; const y = window.scrollY; renderFinance(); window.scrollTo(0, y); }
 });
 function finLoansHtml() {

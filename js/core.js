@@ -372,6 +372,7 @@ const NAV_GROUP = { detail: 'goals', celebrate: 'more', reports: 'more', setting
 
 function navigateTo(page, opts = {}) {
   if (!RENDER()[page]) page = 'dashboard';
+  if (S.ui.page !== page) { S.ui.assetOpen = S.ui.loanOpen = S.ui.rekOpen = S.ui.invOpen = null; S.ui.hartaOpen = false; }
   if (page !== 'detail' && !opts.fromPop) {
     // Halaman inti (navbar): riwayat dirapatkan — kembali selalu ke Beranda, bukan semua halaman yang pernah dibuka
     S.ui.history = page === 'dashboard' ? [] : [{ page: 'dashboard', detailId: null }];

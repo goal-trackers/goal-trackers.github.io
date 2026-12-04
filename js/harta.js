@@ -517,11 +517,11 @@ Object.assign(Actions, {
   newHarta: d => openHartaForm(null, d.jenis),
   editHarta: d => openHartaForm(d.id),
   hartaHarga: d => openHargaForm(d.jenis),
-  hartaTutup: () => { S.ui.hartaOpen = false; renderFinance(); window.scrollTo(0, 0); },
+  hartaTutup: () => { if (Hist.backSub()) return; S.ui.hartaOpen = false; renderFinance(); window.scrollTo(0, 0); },
   hartaPilih: d => {
     const row = document.querySelector('#page-finance .bt-row'), x = row ? row.scrollLeft : 0;
     S.ui.hartaJenis = d.jenis; S.ui.hartaGram = 'all'; S.ui.hartaSeri = 'all';
-    if (!S.ui.hartaOpen) { S.ui.hartaOpen = true; renderFinance(); window.scrollTo(0, 0); return; }
+    if (!S.ui.hartaOpen) { Hist.onSub(); S.ui.hartaOpen = true; renderFinance(); window.scrollTo(0, 0); return; }
     keepScroll(renderFinance);
     const r2 = document.querySelector('#page-finance .bt-row'); if (!r2) return;
     r2.scrollLeft = x;

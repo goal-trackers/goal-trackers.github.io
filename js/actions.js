@@ -662,6 +662,14 @@ const Hist = {
       else history.pushState(this.entry(page, 0, d + 1), '');
     } catch (x) { }
   },
+  /** Sub-halaman di dalam Finansial (rincian rekening/investasi/pinjaman, isi harta/jenis investasi) */
+  onSub() { try { if (this.touched()) history.pushState({ gt: 'sub', page: S.ui.page, d: this.d() + 1 }, ''); } catch (x) { } },
+  backSub() { if (this.st().gt === 'sub') { history.back(); return true; } return false; },
+  closeTopSub() {
+    const u = S.ui; if (u.page !== 'finance') return false;
+    for (const k of ['assetOpen', 'loanOpen', 'rekOpen', 'invOpen', 'hartaOpen']) if (u[k]) { u[k] = k === 'hartaOpen' ? false : null; renderFinance(); window.scrollTo(0, 0); return true; }
+    return false;
+  },
   onSheet() { try { if (this.touched()) history.pushState({ gt: 'sheet', d: this.d() + 1 }, ''); } catch (x) { } },
   onSheetClosed() { if (this.st().gt === 'sheet' && !this.popping) { this.skip++; history.back(); } },
   canBack() { return this.st().gt === 'page' && this.d() > 0 && !(S.ui.page === 'dashboard'); },
@@ -680,6 +688,7 @@ const Hist = {
     const st = ev.state || {};
     const hadSheet = document.body.classList.contains('sheet-open');
     if (hadSheet) { Hist.popping = true; closeSheet(); Hist.popping = false; return; }
+    if (Hist.closeTopSub()) return;   // rincian → kembali ke kartu dulu
     if (st.gt !== 'page') return;
     // Tujuan kembali: detail → halaman sebelumnya; halaman inti → Beranda
     const cur = S.ui.page;
