@@ -2787,3 +2787,11 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 @media (max-width: 767.98px) { .ggrid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; columns: auto !important; } .ggrid > .m-item + .m-item { margin-top: 0 !important; } .ggrid > .m-item { margin-bottom: 0 !important; } }
 .rk2-meta .asset-logo.sm { display: inline-grid; width: 20px; height: 20px; }
 .rk2-meta .asset-logo.sm svg, .rk2-meta .asset-logo.sm img { width: 20px !important; height: 20px !important; }
+/* Kartu bisa diketuk: buka rincian; tanda saat ditekan */
+.tap-card { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s ease, box-shadow .12s ease, filter .12s ease; }
+.tap-card:active { transform: scale(.975); filter: brightness(.96); }
+.tap-card:focus-visible { outline: 3px solid #1B1B1B; outline-offset: 2px; }
+@media (hover: hover) { .tap-card:hover { box-shadow: 0 10px 24px -14px rgba(40,30,10,.35) !important; } }
+.rk2-row { padding-right: 0 !important; }
+/* Cincin di kartu ringkas lebih tipis */
+.rk2 .ring > div { width: calc(var(--size) - 12px) !important; height: calc(var(--size) - 12px) !important; }

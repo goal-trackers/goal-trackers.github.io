@@ -494,7 +494,7 @@ function savingsCard(g) {
       done && needsExecDate(g) && !g.tgl_pelaksanaan && canEdit(g) ? `<button data-action="execDate" data-id="${g.goal_id}"><i class="bi bi-calendar-plus"></i> Tetapkan tanggal pelaksanaan</button>` : '',
       canEdit(g) ? `<button data-action="editGoal" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit</button>` : ''].join('');
     const lbl = TPL[g.template] ? [TPL[g.template].ikon || (catById(TPL[g.template].cat) || {}).ikon || 'bi-bookmark', TPL[g.template].label] : gc ? [gc.ikon || 'bi-bookmark', gc.nama] : null;
-    return `<div class="card tint fin-note rek-card rk2 has-more" style="--c:${esc(goalColor(g))}">${cardMenuBtn(mItems, g.judul)}
+    return `<div class="card tint fin-note rek-card rk2 tap-card" data-action="openGoal" data-id="${g.goal_id}" role="button" tabindex="0" style="--c:${esc(goalColor(g))}">
       <div class="rk2-row">
         <div class="ring" style="--p:${goalPct(g)};--size:64px"><div><b style="font-size:15px">${pctInt(g)}%</b></div></div>
         <div class="rk2-tx">
@@ -591,7 +591,7 @@ function finRekHtml() {
       ${canEdit(g) ? `<button class="btn btn-soft btn-sm" data-action="rekEdit" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit</button>` : ''}
       ${canDelRek(g) ? `<button class="btn btn-soft btn-sm rek-del" data-action="rekHapus" data-id="${g.goal_id}" aria-label="Hapus ${esc(g.judul)}"><i class="bi bi-trash3"></i> Hapus</button>` : ''}`;
   const cards = list.map(g => { const r = REK_JENIS[rekJenis(g)] || REK_JENIS.Lainnya, x = info(g);
-    return `<div class="card tint fin-note rek-card rk2 has-more" style="--c:${r.c}">${cardMenuBtn(`<button data-action="rekOpen" data-id="${g.goal_id}"><i class="bi bi-list-ul"></i> Rincian</button>${canEdit(g) ? `<button data-action="rekEdit" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit</button>` : ''}${canDelRek(g) ? `<button class="danger" data-action="rekHapus" data-id="${g.goal_id}"><i class="bi bi-trash3"></i> Hapus</button>` : ''}`, g.judul)}
+    return `<div class="card tint fin-note rek-card rk2 tap-card" data-action="rekOpen" data-id="${g.goal_id}" role="button" tabindex="0" style="--c:${r.c}">
       <div class="rk2-row">
         ${rekIc(rekJenis(g), 56)}
         <div class="rk2-tx">
@@ -734,7 +734,7 @@ function finAssetsHtml() {
     const g = goalById(a.goal_tujuan_id);
     const st = a.status !== 'Aktif' ? `<span class="badge-s s-done"><i class="bi bi-check2-circle"></i> ${esc(a.status)}</span>` : `<span class="badge-s s-active">Aktif</span>`;
     const [afg, abg] = ASSET_BADGE[a.jenis] || ASSET_BADGE.Lainnya;
-    return `<div class="card tint fin-note rek-card rk2 has-more" style="--c:${abg};--fg:${afg}">${cardMenuBtn(`<button data-action="assetOpen" data-id="${a.aset_id}"><i class="bi bi-list-ul"></i> Rincian</button><button data-action="editAsset" data-id="${a.aset_id}"><i class="bi bi-pencil"></i> Edit</button><button class="danger" data-action="delAsset" data-id="${a.aset_id}"><i class="bi bi-trash3"></i> Hapus</button>`, a.nama)}
+    return `<div class="card tint fin-note rek-card rk2 tap-card" data-action="assetOpen" data-id="${a.aset_id}" role="button" tabindex="0" style="--c:${abg};--fg:${afg}">
       <div class="rk2-row">
         <div class="ring" style="--p:${i.pct};--size:64px"><div><b style="font-size:14px">${i.k}/${i.n}</b></div></div>
         <div class="rk2-tx">
@@ -902,8 +902,8 @@ function finLoansHtml() {
   const list = S.loans.slice().sort((a, b) => (loanInfo(a).done ? 1 : 0) - (loanInfo(b).done ? 1 : 0));
   const cards = list.map(l => {
     const i = loanInfo(l);
-    return `<div class="card tint fin-note has-more loan-card" style="--c:#E8D3F5;--fg:#7E3FB3">
-      <div class="tpl-row d-flex gap-2 align-items-center"><span class="chip tint" style="--c:#E8D3F5">${esc(l.pemberi)}</span>${cardMenuBtn(`<button data-action="loanOpen" data-id="${l.pinjaman_id}"><i class="bi bi-list-ul"></i> Rincian</button>${!i.done ? `<button data-action="loanLunas" data-id="${l.pinjaman_id}"><i class="bi bi-check2-circle"></i> Tandai lunas</button>` : ''}<button data-action="editLoan" data-id="${l.pinjaman_id}"><i class="bi bi-pencil"></i> Edit</button><button class="danger" data-action="delLoan" data-id="${l.pinjaman_id}"><i class="bi bi-trash3"></i> Hapus</button>`, l.nama)}</div>
+    return `<div class="card tint fin-note loan-card tap-card" data-action="loanOpen" data-id="${l.pinjaman_id}" role="button" tabindex="0" style="--c:#E8D3F5;--fg:#7E3FB3">
+      <div class="tpl-row d-flex gap-2 align-items-center"><span class="chip tint" style="--c:#E8D3F5">${esc(l.pemberi)}</span></div>
       <div class="loan-grid">
         <div class="ring" style="--p:${i.pct};--size:88px"><div><b>${i.k}</b><small>dari ${i.n} bln</small></div></div>
         <div style="min-width:0;align-self:center">
