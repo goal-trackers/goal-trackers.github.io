@@ -414,6 +414,7 @@ function renderDetail() {
     </div>
   </section>`;
 
+  page.style.setProperty('--gc', color);
   page.innerHTML = `${nkd}
     <button class="back" data-action="back"><i class="bi bi-arrow-left"></i> Kembali</button>
     <div class="hero tint" style="--c:${esc(color)}">

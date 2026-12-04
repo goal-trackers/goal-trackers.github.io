@@ -2969,3 +2969,15 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 [data-theme="dark"] #page-detail .itin-tab.on :is(b, small, span) { color: #1B1B1B !important; }
 #page-detail .itin-panel .itin-j { color: var(--text) !important; }
 #page-detail .itin-panel :is(.itin-pt span, .itin-n small) { color: var(--muted) !important; }
+/* ═════ Header kotak rincian mengikuti warna kategori/kartu ═════ */
+#page-detail .card.hc > :first-child { background: var(--gc, var(--hc)) !important; color: #1B1B1B !important; border-bottom: 0 !important; }
+#page-detail .card.hc > :first-child :is(h3, .hd-t, .hd-ic, i) { color: #1B1B1B !important; }
+#page-detail .card.hc > :first-child .muted { color: rgba(27,27,27,.6) !important; }
+/* Finansial: kotak riwayat & per berat */
+.ln-detail .card.ln-sched { padding-top: 0 !important; overflow: hidden; }
+.ln-detail .card.ln-sched > h3:first-child { margin: 0 -20px 12px; padding: 14px 20px; background: var(--hc, #E6E6E1); color: #1B1B1B !important; }
+.ln-detail .card.ln-sched > h3:first-child .muted { color: rgba(27,27,27,.6) !important; }
+.ln-detail .hr-card { overflow: hidden; }
+.ln-detail .hr-card > .hr-h:first-child { margin: -14px -16px 8px; padding: 13px 16px; background: var(--hc, #E6E6E1); color: #1B1B1B; }
+.ln-detail .hr-card > .hr-h:first-child .muted { color: rgba(27,27,27,.6) !important; }
+[data-theme="dark"] .ln-detail .card.ln-sched > h3:first-child, [data-theme="dark"] .ln-detail .hr-card > .hr-h:first-child, [data-theme="dark"] #page-detail .card.hc > :first-child { background: color-mix(in srgb, var(--gc, var(--hc)) 90%, #000) !important; }
