@@ -2902,3 +2902,8 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 [data-theme="dark"] .card:not(.tint):not(.fin-note) { border: 1px solid rgba(255,255,255,.07); }
 [data-theme="dark"] :is(.form-control, .form-select, input, select, textarea) { border-color: rgba(255,255,255,.14) !important; }
 [data-theme="dark"] .nkd-ang .exp-bar { background: #34342F !important; }
+/* Kartu ringkas (tabungan & rekening): kategori, pemilik, penerima kupon sebagai pil */
+.rk2-meta { gap: 6px; margin-bottom: 6px; }
+.rk2-meta > span { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 99px; background: rgba(255,255,255,.75); color: #1B1B1B; font-size: 11.5px; font-weight: 700; white-space: nowrap; line-height: 1.4; }
+.rk2-meta > span .bi { margin: 0; font-size: 12px; }
+[data-theme="dark"] .rk2-meta > span { background: rgba(255,255,255,.55); color: #1B1B1B !important; }
