@@ -2988,3 +2988,7 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .nk-mi:active > span { transform: scale(.92); }
 [data-theme="dark"] .nk-menu { background: #222; border: 1px solid rgba(255,255,255,.08); }
 @media (min-width: 768px) { .nk-menu { grid-template-columns: repeat(9, minmax(0, 1fr)); max-width: 820px; } }
+/* Beranda: foto keluarga lebih kecil */
+.nk-ph { height: 320px; }
+@media (max-width: 767.98px) { .nk-ph { height: calc(280px + env(safe-area-inset-top)) !important; } }
+@media (max-width: 767.98px) { .nk-ph-img { background: url('../img/beranda.webp?v=1') center bottom 40px / 330px auto no-repeat, linear-gradient(180deg, rgb(163,170,253) 0%, rgb(150,156,243) 15%, rgb(101,107,195) 34%, rgb(101,107,196) 52%, rgb(122,127,221) 71%, rgb(105,110,204) 89%) !important; } }
