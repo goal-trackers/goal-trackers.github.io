@@ -3018,3 +3018,31 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   #page-dashboard .stats.kpi .stat span { grid-column: 1 / -1; text-align: center; justify-self: center; }
 }
 @media (max-width: 767.98px) { #page-dashboard .stats.kpi .stat { justify-content: center !important; justify-items: center !important; } #page-dashboard .stats.kpi .stat b { justify-self: start !important; } #page-dashboard .stats.kpi .stat .k-ic { justify-self: end !important; } }
+/* Beranda: Agenda & Pencapaian sebagai slide geser */
+.side-title { display: flex; align-items: center; gap: 8px; }
+.sl-all { margin-left: auto; background: none; border: 0; padding: 0; font-size: 13px; font-weight: 700; color: #1F7A6B; }
+.sl-ph { display: none; }
+.sl-dots { display: none; }
+@media (max-width: 767.98px) {
+  .sl-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 2px 16px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .sl-row::-webkit-scrollbar { display: none; }
+  .sl-row > .ev { flex: 0 0 86%; scroll-snap-align: start; scroll-margin-left: 16px; margin: 0 !important; position: relative; min-height: 150px; display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; }
+  .sl-row > .ev:has(.sl-ph) { padding-right: 118px !important; }
+  .sl-ph { display: block; position: absolute; right: 12px; top: 12px; bottom: 12px; width: 98px; height: calc(100% - 24px); object-fit: cover; border-radius: 18px; }
+  .sl-row > .ev .ev-body { flex: 1; }
+  .sl-row > .ev .ev-foot { margin-top: auto; }
+  .sl-dots { display: flex; gap: 6px; margin: 10px 0 18px; padding-left: 2px; }
+  .sl-dots i { width: 7px; height: 7px; border-radius: 99px; background: #9DB8B5; transition: width .2s; }
+  .sl-dots i.on { width: 22px; background: #1F7A6B; }
+  .sl-hide { display: none !important; }
+  [data-theme="dark"] .sl-all { color: #7FD1C0; }
+  [data-theme="dark"] .sl-dots i { background: #4A5755; } [data-theme="dark"] .sl-dots i.on { background: #7FD1C0; }
+}
+@media (max-width: 767.98px) {
+  .sl-row > .ev { flex-basis: 90%; }
+  .sl-row > .ev:has(.sl-ph) { padding-right: 112px !important; }
+  .sl-ph { width: 90px; }
+  .sl-row > .ev .ev-head { flex-wrap: wrap; row-gap: 2px; }
+  .sl-row > .ev .ev-head > span { white-space: nowrap; font-size: 12px; }
+  .sl-row > .ev .ev-head .date { margin-left: 0; width: 100%; order: 5; opacity: .7; }
+}

@@ -116,24 +116,37 @@ function agendaHtml() {
   const cards = list.map(g => {
     const left = dayDiff(today(), g.tenggat);
     const lbl = left > 1 ? `Sisa ${left} hari` : left === 1 ? 'Besok' : left === 0 ? 'Hari ini' : `Terlambat ${-left} hari`;
-    return `<div class="ev tint" style="--c:${esc(goalColor(g))}">
+    const ph = goalPhoto(g);
+    return `<div class="ev tint sl-card" style="--c:${esc(goalColor(g))}">
+      ${ph ? `<img class="sl-ph" src="${ph}" alt="" loading="lazy" decoding="async">` : ''}
       <div class="ev-head">${ownerAvatars(g)}<span>${g.jenis === 'Bersama' ? 'Goal Bersama' : 'Goal Pribadi'}</span><span class="date">${fmtDay(g.tenggat)}</span></div>
       <div class="ev-body"><b>${esc(g.judul)}</b><br><span class="tiny">${valueText(g)}${targetText(g) ? ' dari ' + targetText(g) : ''} · ${pctInt(g)}%</span></div>
       <button class="ev-foot w-100" data-action="openGoal" data-id="${g.goal_id}"><i class="bi bi-clock"></i> ${lbl}</button>
     </div>`;
   }).join('');
-  return `<h2 class="side-title">Agenda & Tenggat <span class="h-ic" style="--c:#D5F0F7" aria-hidden="true"><i class="bi bi-calendar3"></i></span></h2>${cards || ''}${financeAgendaHtml()}${cards || financeAgendaHtml() ? '' : '<p class="muted">Tidak ada tenggat dekat. Santai dulu ☕</p>'}
-    <button class="ev dashed w-100" data-action="newGoal"><i class="bi bi-plus-circle"></i> Tambah goal baru</button>`;
+  const fin = financeAgendaHtml(), n = (cards + fin).split('class="ev tint').length - 1;
+  return `<h2 class="side-title">Agenda & Tenggat <span class="h-ic" style="--c:#D5F0F7" aria-hidden="true"><i class="bi bi-calendar3"></i></span><button class="sl-all" data-action="nav" data-page="goals">Lihat semua</button></h2>
+    ${n ? `<div class="sl-row" data-sl>${cards}${fin}</div>${slDots(n)}` : '<p class="muted">Tidak ada tenggat dekat.</p>'}
+    <button class="ev dashed w-100 sl-hide" data-action="newGoal"><i class="bi bi-plus-circle"></i> Tambah goal baru</button>`;
 }
+/** Titik penanda posisi slide (aktif diperbarui saat digeser) */
+function slDots(n) { return n > 1 ? `<div class="sl-dots" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''; }
+document.addEventListener('scroll', e => {
+  const r = e.target; if (!r.matches || !r.matches('[data-sl]')) return;
+  const kids = r.children; if (!kids.length) return;
+  const w = kids[0].getBoundingClientRect().width + 12, i = Math.min(kids.length - 1, Math.round(r.scrollLeft / w));
+  const dots = r.nextElementSibling; if (dots && dots.classList.contains('sl-dots')) [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+}, true);
 function recentAchHtml() {
-  const list = liveAch().sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal))).slice(0, 3);
+  const list = liveAch().sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal))).slice(0, 6);
   if (!list.length) return '';
-  return `<h2 class="side-title">Pencapaian Terbaru <span class="h-ic" style="--c:#FBEBB5" aria-hidden="true"><i class="bi bi-stars"></i></span></h2>` + list.map(a => {
-    const g = goalById(a.goal_id) || {};
-    return `<div class="ev tint" style="--c:${esc(g.kategori_id ? goalColor(g) : '#CFF2D6')}">
+  return `<h2 class="side-title">Pencapaian Terbaru <span class="h-ic" style="--c:#FBEBB5" aria-hidden="true"><i class="bi bi-stars"></i></span><button class="sl-all" data-action="nav" data-page="celebrate">Lihat semua</button></h2><div class="sl-row" data-sl>` + list.map(a => {
+    const g = goalById(a.goal_id) || {}, ph = g.goal_id ? goalPhoto(g) : '';
+    return `<div class="ev tint sl-card" style="--c:${esc(g.kategori_id ? goalColor(g) : '#CFF2D6')}">
+      ${ph ? `<img class="sl-ph" src="${ph}" alt="" loading="lazy" decoding="async">` : ''}
       <div class="ev-head">${avatarHtml(userById(a.user_id), 'sm')}<span>${esc(a.jenis)}</span><span class="date">${fmtDay(a.tanggal)}</span></div>
       <div class="ev-body">${esc(a.pesan)}</div></div>`;
-  }).join('') + `<button class="link-btn" data-action="nav" data-page="celebrate">Lihat galeri perayaan →</button>`;
+  }).join('') + `</div>${slDots(list.length)}<button class="link-btn sl-hide" data-action="nav" data-page="celebrate">Lihat galeri perayaan →</button>`;
 }
 /** Beranda mobile gaya "nook": cari, chip, goal unggulan, grid goal berjalan (disembunyikan di desktop) */
 function nookGoals(live) {
