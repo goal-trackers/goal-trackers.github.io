@@ -3046,3 +3046,8 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .sl-row > .ev .ev-head > span { white-space: nowrap; font-size: 12px; }
   .sl-row > .ev .ev-head .date { margin-left: 0; width: 100%; order: 5; opacity: .7; }
 }
+/* Menu Tambah / Lainnya: baris lebih kecil dan rapat */
+.menu-list.qa-list { gap: 6px !important; }
+.menu-list.qa-list button { padding: 8px 12px !important; min-height: 0 !important; font-size: 15px !important; border-radius: 16px !important; gap: 12px; margin: 0 !important; }
+.qa-list .qa-ic { width: 34px; height: 34px; border-radius: 10px; font-size: 16px; }
+.qa-list + .tiny, .sheet .qa-sec { margin: 12px 0 6px !important; }
