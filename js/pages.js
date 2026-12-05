@@ -129,6 +129,20 @@ function agendaHtml() {
     ${n ? `<div class="sl-row" data-sl>${cards}${fin}</div>${slDots(n)}` : '<p class="muted">Tidak ada tenggat dekat.</p>'}
     <button class="ev dashed w-100 sl-hide" data-action="newGoal"><i class="bi bi-plus-circle"></i> Tambah goal baru</button>`;
 }
+/** Slide otomatis tiap 4 detik; berhenti sebentar saat disentuh/digeser pengguna */
+(() => {
+  let pauseUntil = 0;
+  ['pointerdown', 'touchstart', 'wheel'].forEach(ev => document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('[data-sl]')) pauseUntil = Date.now() + 8000; }, { passive: true, capture: true }));
+  setInterval(() => {
+    if (document.hidden || Date.now() < pauseUntil || !matchMedia('(max-width: 767.98px)').matches) return;
+    document.querySelectorAll('.page.active [data-sl]').forEach(r => {
+      const kids = r.children; if (kids.length < 2 || r.offsetParent === null) return;
+      const w = kids[0].getBoundingClientRect().width + 12, i = Math.round(r.scrollLeft / w);
+      const atEnd = r.scrollLeft + r.clientWidth >= r.scrollWidth - 4 || i >= kids.length - 1;
+      r.scrollTo({ left: atEnd ? 0 : (i + 1) * w, behavior: 'smooth' });
+    });
+  }, 4000);
+})();
 /** Titik penanda posisi slide (aktif diperbarui saat digeser) */
 function slDots(n) { return n > 1 ? `<div class="sl-dots" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''; }
 document.addEventListener('scroll', e => {
