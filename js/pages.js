@@ -126,22 +126,26 @@ function agendaHtml() {
   }).join('');
   const fin = financeAgendaHtml(), n = (cards + fin).split('class="ev tint').length - 1;
   return `<h2 class="side-title">Agenda & Tenggat <span class="h-ic" style="--c:#D5F0F7" aria-hidden="true"><i class="bi bi-calendar3"></i></span><button class="sl-all" data-action="nav" data-page="goals">Lihat semua</button></h2>
-    ${n ? `<div class="sl-row" data-sl>${cards}${fin}</div>${slDots(n)}` : '<p class="muted">Tidak ada tenggat dekat.</p>'}
+    ${n ? `<div class="sl-row" data-sl="4000">${cards}${fin}</div>${slDots(n)}` : '<p class="muted">Tidak ada tenggat dekat.</p>'}
     <button class="ev dashed w-100 sl-hide" data-action="newGoal"><i class="bi bi-plus-circle"></i> Tambah goal baru</button>`;
 }
 /** Slide otomatis tiap 4 detik; berhenti sebentar saat disentuh/digeser pengguna */
 (() => {
-  let pauseUntil = 0;
-  ['pointerdown', 'touchstart', 'wheel'].forEach(ev => document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('[data-sl]')) pauseUntil = Date.now() + 8000; }, { passive: true, capture: true }));
+  ['pointerdown', 'touchstart', 'wheel'].forEach(ev => document.addEventListener(ev, e => { { const r = e.target.closest && e.target.closest('[data-sl]'); if (r) r._slNext = Date.now() + 8000; } }, { passive: true, capture: true }));
   setInterval(() => {
-    if (document.hidden || Date.now() < pauseUntil || !matchMedia('(max-width: 767.98px)').matches) return;
+    if (document.hidden || !matchMedia('(max-width: 767.98px)').matches) return;
+    const now = Date.now();
     document.querySelectorAll('.page.active [data-sl]').forEach(r => {
       const kids = r.children; if (kids.length < 2 || r.offsetParent === null) return;
+      const ms = Number(r.dataset.sl) || 4000;
+      if (!r._slNext) { r._slNext = now + ms + (Number(r.dataset.slDelay) || 0); return; }
+      if (now < r._slNext) return;
+      r._slNext = now + ms;
       const w = kids[0].getBoundingClientRect().width + 12, i = Math.round(r.scrollLeft / w);
       const atEnd = r.scrollLeft + r.clientWidth >= r.scrollWidth - 4 || i >= kids.length - 1;
       r.scrollTo({ left: atEnd ? 0 : (i + 1) * w, behavior: 'smooth' });
     });
-  }, 4000);
+  }, 250);
 })();
 /** Titik penanda posisi slide (aktif diperbarui saat digeser) */
 function slDots(n) { return n > 1 ? `<div class="sl-dots" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''; }
@@ -154,7 +158,7 @@ document.addEventListener('scroll', e => {
 function recentAchHtml() {
   const list = liveAch().sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal))).slice(0, 6);
   if (!list.length) return '';
-  return `<h2 class="side-title">Pencapaian Terbaru <span class="h-ic" style="--c:#FBEBB5" aria-hidden="true"><i class="bi bi-stars"></i></span><button class="sl-all" data-action="nav" data-page="celebrate">Lihat semua</button></h2><div class="sl-row" data-sl>` + list.map(a => {
+  return `<h2 class="side-title">Pencapaian Terbaru <span class="h-ic" style="--c:#FBEBB5" aria-hidden="true"><i class="bi bi-stars"></i></span><button class="sl-all" data-action="nav" data-page="celebrate">Lihat semua</button></h2><div class="sl-row" data-sl="6000" data-sl-delay="2000">` + list.map(a => {
     const g = goalById(a.goal_id) || {}, ph = g.goal_id ? goalPhoto(g) : '';
     return `<div class="ev tint sl-card" style="--c:${esc(g.kategori_id ? goalColor(g) : '#CFF2D6')}">
       ${ph ? `<img class="sl-ph" src="${ph}" alt="" loading="lazy" decoding="async">` : ''}
