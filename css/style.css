@@ -2992,3 +2992,21 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .nk-ph { height: 320px; }
 @media (max-width: 767.98px) { .nk-ph { height: calc(280px + env(safe-area-inset-top)) !important; } }
 @media (max-width: 767.98px) { .nk-ph-img { background: url('../img/beranda.webp?v=1') center bottom 40px / 330px auto no-repeat, linear-gradient(180deg, rgb(163,170,253) 0%, rgb(150,156,243) 15%, rgb(101,107,195) 34%, rgb(101,107,196) 52%, rgb(122,127,221) 71%, rgb(105,110,204) 89%) !important; } }
+/* Beranda mobile: tanggal di kanan sejajar nama */
+.nk-ph-date { display: none; }
+@media (max-width: 767.98px) {
+  .nk-ph-top > span { visibility: hidden; }
+  .nk-ph-tx { grid-template-columns: 1fr auto; }
+  .nk-ph-tx > span { grid-column: 1 / -1; }
+  .nk-ph-date { display: block; grid-column: 2; grid-row: 2; align-self: end; font-style: normal; font-size: 12.5px; font-weight: 600; color: #5A5650; padding-bottom: 5px; white-space: nowrap; }
+  [data-theme="dark"] .nk-ph-date { color: rgba(255,255,255,.75); }
+}
+/* Beranda mobile: 4 kotak ringkasan sejajar */
+@media (max-width: 767.98px) {
+  #page-dashboard .stats.kpi { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
+  #page-dashboard .stats.kpi .stat { padding: 12px 6px 11px !important; min-height: 0 !important; border-radius: 20px !important; text-align: center !important; display: flex !important; align-content: center !important; flex-direction: column; align-items: center; gap: 2px; }
+  #page-dashboard .stats.kpi .stat::after, #page-dashboard .stats.kpi .stat .k-go, #page-dashboard .stats.kpi .stat small, #page-dashboard .stats.kpi .stat .k-bar { display: none !important; }
+  #page-dashboard .stats.kpi .stat .k-ic { width: 34px !important; height: 34px !important; font-size: 16px !important; border-radius: 11px !important; margin: 0 0 6px !important; position: static !important; }
+  #page-dashboard .stats.kpi .stat b { font-size: 22px !important; line-height: 1.1; margin: 0 !important; justify-self: center !important; }
+  #page-dashboard .stats.kpi .stat span { font-size: 11px !important; line-height: 1.2; font-weight: 700; margin: 0 !important; }
+}

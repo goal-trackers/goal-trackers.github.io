@@ -172,7 +172,7 @@ function nookHtml(live) {
   return `<section class="nook" aria-label="Ringkasan goal">
     <div class="nk-ph"><div class="nk-ph-img" aria-hidden="true"></div>
       <div class="nk-ph-top"><span>${fmtLong(today())}</span>${(() => { const n = S.notifications.filter(x => x.dibaca !== 'Ya').length; return `<button class="nk-ph-btn" data-action="nav" data-page="notifications" aria-label="Notifikasi${n ? `, ${n} belum dibaca` : ''}"><i class="bi bi-bell"></i>${n ? `<span class="nk-badge">${n > 99 ? '99+' : n}</span>` : ''}</button>`; })()}</div>
-      <div class="nk-ph-tx"><span>Assalamu'alaikum,</span><b>${esc(S.me.nama)}</b></div></div>
+      <div class="nk-ph-tx"><span>Assalamu'alaikum,</span><b>${esc(S.me.nama)}</b><em class="nk-ph-date">${fmtLong(today())}</em></div></div>
     <form class="nk-search" data-form="dashSearch" role="search"><i class="bi bi-search"></i><input name="q" type="search" placeholder="Cari goal, tabungan, harta…" aria-label="Cari goal"></form>
     <nav class="nk-menu" aria-label="Menu cepat">${[['goals', '', 'bi-bullseye', '#1DB45A', 'Goals'], ['finance', 'rekening', 'bi-bank', '#2E9E6B', 'Rekening'], ['finance', 'investasi', 'bi-graph-up-arrow', '#2B8FD6', 'Investasi'], ['finance', 'pinjaman', 'bi-credit-card', '#8E4FC7', 'Pinjaman'], ['finance', 'harta', 'bi-gem', '#D9A21B', 'Harta'],
       ['reports', '', 'bi-bar-chart-line', '#2C7FA8', 'Laporan'], ['celebrate', '', 'bi-stars', '#E3A21A', 'Perayaan'], ['notifications', '', 'bi-bell', '#E5793B', 'Notifikasi'], ['settings', '', 'bi-sliders', '#6B6B6B', 'Pengaturan']]
