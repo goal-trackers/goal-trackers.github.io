@@ -266,7 +266,7 @@ const Actions = {
   nkFocusSearch: () => { const i = document.querySelector('#page-dashboard .nk-search input'); if (i) { i.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => i.focus(), 300); } },
   dashChip: d => { S.ui.dashChip = d.k; const y = window.scrollY; renderDashboard(); window.scrollTo(0, y); },
   dashGo: d => { S.ui.goalStatus = d.status; S.ui.goalTab = 'semua'; S.ui.goalCat = ''; S.ui.goalQuery = ''; navigateTo('goals'); },
-  nav: d => { if (d.page === 'goals' && d.tab) { S.ui.goalTab = d.tab; S.ui.goalStatus = 'aktif'; } if (d.page === 'settings') S.ui.setSec = ''; if (d.page === 'finance') S.ui.finTab = 'rekening'; navigateTo(d.page); },
+  nav: d => { if (d.page === 'goals' && d.tab) { S.ui.goalTab = d.tab; S.ui.goalStatus = 'aktif'; } if (d.page === 'settings') S.ui.setSec = ''; if (d.page === 'finance') S.ui.finTab = d.tab || 'rekening'; navigateTo(d.page); },
   back: () => goBack(),
   openGoal: d => { if (d.id) navigateTo('detail', { detailId: d.id }); },
   newGoal: d => openGoalForm(null, { jenis: d.jenis, tipe: d.tipe, tpl: d.tpl }),
