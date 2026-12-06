@@ -3106,3 +3106,17 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 [data-theme="dark"] #page-detail .itin-tab :is(b, small, span) { color: #F2F2F2 !important; }
 [data-theme="dark"] #page-detail .itin-panel .itin-more { background: #2E2E2E !important; }
 [data-theme="dark"] #page-detail .itin-tab.on, [data-theme="dark"] #page-detail .itin-tab.on :is(b, small, span) { color: #F2F2F2 !important; }
+/* Notifikasi: lebih rapat + pemisah per hari */
+.notif { margin-bottom: 2px !important; padding: 7px 10px !important; gap: 10px !important; grid-template-columns: 34px 1fr auto !important; }
+.notif .ic { width: 34px !important; height: 34px !important; border-radius: 10px !important; font-size: 15px !important; }
+.notif p { font-size: 13.5px !important; line-height: 1.3 !important; }
+.notif small { font-size: 11.5px !important; }
+.notif-day { display: flex; align-items: center; gap: 10px; margin: 12px 2px 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.notif-day:first-child { margin-top: 2px; }
+.notif-day::after { content: ''; flex: 1; height: 1px; background: var(--line, #E2DDD4); }
+[data-theme="dark"] .notif-day::after { background: rgba(255,255,255,.12); }
+/* Itinerary: pil hari terpilih hitam */
+#page-detail .itin-tab.on { background: #1B1B1B !important; border-color: #1B1B1B !important; }
+#page-detail .itin-tab.on, #page-detail .itin-tab.on :is(b, small, span) { color: #fff !important; }
+[data-theme="dark"] #page-detail .itin-tab.on { background: #F2F2F2 !important; border-color: #F2F2F2 !important; }
+[data-theme="dark"] #page-detail .itin-tab.on, [data-theme="dark"] #page-detail .itin-tab.on :is(b, small, span) { color: #1B1B1B !important; }

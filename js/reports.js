@@ -325,9 +325,11 @@ function renderNotifications() {
   $('#page-notifications').innerHTML = `
     <div class="page-head"><div><p class="eyebrow">${unread} belum dibaca</p><h1>Notifikasi <span class="h-ic" style="--c:#FBEBB5" aria-hidden="true"><i class="bi bi-bell"></i></span></h1></div>
       ${unread ? '<button class="btn btn-soft btn-sm" data-action="readAll"><i class="bi bi-check2-all"></i> Tandai semua dibaca</button>' : ''}</div>
-    <div style="max-width:760px">${list.length ? list.map(n => {
+    <div style="max-width:760px">${list.length ? list.map((n, i) => {
       const [ic, c] = NOTIF_ICON[n.jenis] || NOTIF_ICON.info;
-      return `<button class="notif ${n.dibaca === 'Ya' ? 'read' : ''}" data-action="notifOpen" data-id="${n.notif_id}">
+      const d = String(n.dibuat_pada).slice(0, 10), prev = i ? String(list[i - 1].dibuat_pada).slice(0, 10) : '';
+      const diff = dayDiff(d, today()), lbl = diff === 0 ? 'Hari ini' : diff === 1 ? 'Kemarin' : fmtLong(d);
+      return `${d !== prev ? `<div class="notif-day"><span>${esc(lbl)}</span></div>` : ''}<button class="notif ${n.dibaca === 'Ya' ? 'read' : ''}" data-action="notifOpen" data-id="${n.notif_id}">
         <span class="ic tint" style="--c:${c}"><i class="bi ${ic}"></i></span>
         <span><p>${esc(n.pesan)}</p><small>${timeAgo(n.dibuat_pada)}</small></span>
         ${n.dibaca === 'Ya' ? '<span></span>' : '<span class="unread" aria-label="Belum dibaca"></span>'}</button>`;
