@@ -3051,3 +3051,7 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .menu-list.qa-list button { padding: 8px 12px !important; min-height: 0 !important; font-size: 15px !important; border-radius: 16px !important; gap: 12px; margin: 0 !important; }
 .qa-list .qa-ic { width: 34px; height: 34px; border-radius: 10px; font-size: 16px; }
 .qa-list + .tiny, .sheet .qa-sec { margin: 12px 0 6px !important; }
+/* Notifikasi: lebih rapat */
+.notif { margin-bottom: 4px !important; padding: 9px 12px !important; min-height: 0 !important; gap: 10px !important; grid-template-columns: 38px 1fr auto !important; border-radius: 16px !important; }
+.notif .ic { width: 38px !important; height: 38px !important; border-radius: 12px !important; font-size: 16px !important; }
+.notif p { font-size: 14px !important; line-height: 1.35 !important; }
