@@ -867,7 +867,7 @@ function rekDetailHtml(g) {
       <div class="nkd-chips"><span class="nkd-chip"><i class="bi ${r.ic}"></i>${esc(rekLabel(rekJenis(g)))}</span>${main ? '<span class="badge-s s-done"><i class="bi bi-star-fill"></i> Penerima kupon</span>' : ''}</div>
       <h1>${esc(g.judul)}</h1>
       <div class="nkd-kv">${kv.map(([k, v, c]) => `<div><small>${k}</small><b${c ? ` style="color:${c}"` : ''}>${v}</b></div>`).join('')}</div>
-      <div class="nkd-val"><div><small>Saldo</small><b>${usd ? fmtUsd(rekUsd(g)) + `<span class="d-block">≈ ${fmtShort(rekRp(g), 'Rp')}</span>` : fmtShort(g.nilai_saat_ini, 'Rp')}</b></div>
+      <div class="nkd-val"><div><small>Saldo</small>${(() => { const t = usd ? fmtUsd(rekUsd(g)) : fmtVal(g.nilai_saat_ini, 'Rp'), fs = t.length > 15 ? 20 : t.length > 12 ? 23 : ''; return `<b class="rk-full"${fs ? ` style="font-size:${fs}px"` : ''}>${t}${usd ? `<span class="d-block">≈ ${fmtVal(rekRp(g), 'Rp')}</span>` : ''}</b>`; })()}</div>
         <div class="nkd-step"><button data-action="${usd ? 'usdTx' : 'logProgress'}" data-id="${g.goal_id}" data-arah="-1" aria-label="Tarik"><i class="bi bi-dash-lg"></i></button><span>Tarik</span><button class="d" data-action="${usd ? 'usdTx' : 'logProgress'}" data-id="${g.goal_id}" aria-label="Setor"><i class="bi bi-plus-lg"></i></button></div></div>
       <div class="ln-meta">${meta}</div>
     </div>

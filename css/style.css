@@ -3127,3 +3127,9 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .notif.read small { font-weight: 400 !important; }
 [data-theme="dark"] .notif, [data-theme="dark"] .notif.read { background: #222 !important; border: 1px solid rgba(255,255,255,.06); }
 [data-theme="dark"] .notif:not(.read) :is(p, small), [data-theme="dark"] .notif.read p { color: #F2F2F2 !important; }
+/* Rincian rekening: saldo lengkap, tidak terpotong */
+.nkd-val b.rk-full { white-space: nowrap; letter-spacing: -.01em; }
+/* Beranda: angka notifikasi di menu cepat */
+.nk-mi > span { position: relative; }
+.nk-mi-badge { position: absolute; top: -3px; right: -5px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: #E5484D; color: #fff; font-style: normal; font-size: 11px; font-weight: 800; display: grid; place-items: center; border: 2px solid var(--card, #fff); line-height: 1; }
+[data-theme="dark"] .nk-mi-badge { border-color: #222; }
