@@ -3082,3 +3082,6 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 [data-theme="dark"] .card:is(.iv-card, .rk2) :is(.iv-pill, .rk2-meta > span) :is(b, small, *) { color: #1B1B1B !important; }
 [data-theme="dark"] .iv-card :is(.iv-next, .iv-ring span) { background: #2E2E2E !important; }
 [data-theme="dark"] .iv-card .iv-bar, [data-theme="dark"] .rk2 :is(.pbar, .rk2-bar) { background: #34342F !important; }
+/* Semua bar progres hijau seragam */
+.iv-bar i, .gk-bar i, .pbar > span, .row-item.row-tint .pbar > span { background: #1DB45A !important; }
+.stats.kpi .k-bar::before, .nk-bar::before { background: #1DB45A !important; }
