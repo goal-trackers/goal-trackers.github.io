@@ -3069,3 +3069,16 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 [data-theme="dark"] .gk1 :is(.iv-next, .iv-ring span) { background: #2E2E2E !important; }
 [data-theme="dark"] .gk1 .iv-ring span { color: #F2F2F2 !important; }
 [data-theme="dark"] .gk1 .iv-bar { background: #34342F !important; }
+/* Kartu rekening, investasi, pinjaman: dasar putih, warna kategori di pil */
+.card.tint.fin-note:is(.iv-card, .rk2) { background: #fff !important; }
+:is(.iv-card, .rk2) :is(.iv-pill, .rk2-meta > span) { background: var(--c) !important; color: #1B1B1B !important; }
+:is(.iv-card, .rk2) :is(.iv-pill, .rk2-meta > span) * { color: #1B1B1B !important; }
+.iv-card :is(.iv-next, .iv-ring span) { background: #F5F3EF !important; }
+.iv-card .iv-bar, .rk2 :is(.pbar, .rk2-bar) { background: #EEEBE5 !important; }
+.iv-card .ln-logo { background: var(--c) !important; }
+[data-theme="dark"] .card.tint.fin-note:is(.iv-card, .rk2) { background: #222 !important; border: 1px solid rgba(255,255,255,.08) !important; }
+[data-theme="dark"] .card:is(.iv-card, .rk2) :is(.iv-name, .iv-amt b, .iv-nx b, .iv-plus, .rek-name, .rk2-bal, .rk2-bal *, b, .iv-ring span) { color: #F2F2F2 !important; }
+[data-theme="dark"] .card:is(.iv-card, .rk2) :is(.iv-amt small, .iv-nx small, .iv-foot, .iv-foot span, .rk2-of, small) { color: #A6A6A6 !important; }
+[data-theme="dark"] .card:is(.iv-card, .rk2) :is(.iv-pill, .rk2-meta > span) :is(b, small, *) { color: #1B1B1B !important; }
+[data-theme="dark"] .iv-card :is(.iv-next, .iv-ring span) { background: #2E2E2E !important; }
+[data-theme="dark"] .iv-card .iv-bar, [data-theme="dark"] .rk2 :is(.pbar, .rk2-bar) { background: #34342F !important; }
