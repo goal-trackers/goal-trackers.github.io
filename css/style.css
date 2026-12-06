@@ -3133,3 +3133,33 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .nk-mi > span { position: relative; }
 .nk-mi-badge { position: absolute; top: -3px; right: -5px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: #E5484D; color: #fff; font-style: normal; font-size: 11px; font-weight: 800; display: grid; place-items: center; border: 2px solid var(--card, #fff); line-height: 1; }
 [data-theme="dark"] .nk-mi-badge { border-color: #222; }
+
+/* Beranda: slide Agenda & Pencapaian — foto penuh, teks putih di bawah (desain 4) */
+@media (max-width: 767.98px) {
+.sl-row > .ev { flex-basis: 66% !important; padding: 10px !important; min-height: 0 !important; }
+.sl-row > .ev:has(.sl-ph) { padding-right: 10px !important; }
+.sl-row > .ev .sl-ph { position: static !important; width: 100% !important; height: 120px !important; order: -2; border-radius: 16px !important; margin-bottom: 10px; }
+.sl-row > .ev .ev-body { background: transparent !important; padding: 0 4px !important; font-size: 13px; }
+.sl-row > .ev .ev-body b { font-size: 16px; display: block; line-height: 1.25; margin-bottom: 2px; }
+.sl-row > .ev .ev-head { padding: 0 4px; margin-bottom: 6px !important; }
+.sl-row > .ev .ev-foot { margin-top: 12px !important; border-radius: 16px !important; padding: 11px !important; font-size: 14px !important; }
+/* 1 seperti contoh: kartu putih bergaris, tombol hijau penuh */
+/* 2 latar warna kategori, tombol putih */
+/* 3 kartu putih, pil tanggal di atas foto, tombol hitam */
+/* foto penuh dengan teks putih di atasnya */
+.sl-row > .ev:has(.sl-ph) { padding: 0 !important; min-height: 250px !important; color: #fff; background: #333 !important; justify-content: flex-end; }
+.sl-row > .ev:has(.sl-ph) .sl-ph { position: absolute !important; inset: 0 !important; height: 100% !important; border-radius: 0 !important; margin: 0; }
+.sl-row > .ev:has(.sl-ph)::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(0,0,0,.75)); z-index: 1; }
+.sl-row > .ev:has(.sl-ph) > :not(.sl-ph) { position: relative; z-index: 2; color: #fff !important; }
+.sl-row > .ev:has(.sl-ph) .ev-head, .sl-row > .ev:has(.sl-ph) .ev-body { padding: 0 14px !important; }
+.sl-row > .ev:has(.sl-ph) .ev-head { order: 1; margin-top: 14px; }
+.sl-row > .ev:has(.sl-ph) .ev-body { order: 2; }
+.sl-row > .ev:has(.sl-ph) .ev-body * { color: #fff !important; }
+.sl-row > .ev:has(.sl-ph) .ev-head * { color: #fff !important; }
+.sl-row > .ev:has(.sl-ph) .ev-foot { order: 3; margin: 12px 14px 14px !important; width: auto !important; background: #fff !important; color: #1B1B1B !important; }
+.sl-row > .ev:has(.sl-ph) .ev-foot * { color: #1B1B1B !important; }
+.sl-row > .ev:has(.sl-ph):not(:has(.ev-foot)) .ev-body { margin-bottom: 14px; }
+/* 5 kartu putih, foto pendek, tombol garis tepi warna kategori */
+}
+
+@media (max-width: 767.98px) { .sl-row > .ev:has(.sl-ph) .ev-body { flex: 0 0 auto !important; } .sl-row > .ev:has(.sl-ph) .ev-head { margin-top: auto !important; } }
