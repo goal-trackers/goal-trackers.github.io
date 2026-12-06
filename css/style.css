@@ -3120,3 +3120,10 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 #page-detail .itin-tab.on, #page-detail .itin-tab.on :is(b, small, span) { color: #fff !important; }
 [data-theme="dark"] #page-detail .itin-tab.on { background: #F2F2F2 !important; border-color: #F2F2F2 !important; }
 [data-theme="dark"] #page-detail .itin-tab.on, [data-theme="dark"] #page-detail .itin-tab.on :is(b, small, span) { color: #1B1B1B !important; }
+/* Notifikasi: latar putih; baru = tebal, sudah dibaca = normal */
+.notif, .notif.read { background: #fff !important; box-shadow: none !important; }
+.notif:not(.read) p, .notif:not(.read) small { font-weight: 800 !important; color: #1B1B1B !important; }
+.notif.read p { font-weight: 400 !important; color: #1B1B1B !important; }
+.notif.read small { font-weight: 400 !important; }
+[data-theme="dark"] .notif, [data-theme="dark"] .notif.read { background: #222 !important; border: 1px solid rgba(255,255,255,.06); }
+[data-theme="dark"] .notif:not(.read) :is(p, small), [data-theme="dark"] .notif.read p { color: #F2F2F2 !important; }
