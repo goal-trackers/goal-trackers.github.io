@@ -3163,3 +3163,18 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 }
 
 @media (max-width: 767.98px) { .sl-row > .ev:has(.sl-ph) .ev-body { flex: 0 0 auto !important; } .sl-row > .ev:has(.sl-ph) .ev-head { margin-top: auto !important; } }
+/* Beranda: slide Agenda & Pencapaian muat 2 kolom */
+@media (max-width: 767.98px) {
+  .sl-row > .ev { flex-basis: calc(50% - 6px) !important; border-radius: 20px !important; }
+  .sl-row > .ev:has(.sl-ph) { min-height: 200px !important; }
+  .sl-row > .ev .ev-body { font-size: 11.5px !important; line-height: 1.35 !important; }
+  .sl-row > .ev .ev-body b { font-size: 14px !important; }
+  .sl-row > .ev .ev-head { gap: 6px !important; }
+  .sl-row > .ev .ev-head > span { font-size: 11px !important; }
+  .sl-row > .ev .ev-head .avatar, .sl-row > .ev .ev-head .avs .avatar { width: 22px !important; height: 22px !important; font-size: 10px !important; }
+  .sl-row > .ev:has(.sl-ph) :is(.ev-head, .ev-body) { padding: 0 10px !important; }
+  .sl-row > .ev:has(.sl-ph) .ev-head { margin-top: auto !important; margin-bottom: 4px !important; }
+  .sl-row > .ev:has(.sl-ph) .ev-foot { margin: 8px 10px 10px !important; padding: 7px 6px !important; font-size: 12px !important; border-radius: 12px !important; }
+  .sl-row > .ev:has(.sl-ph):not(:has(.ev-foot)) .ev-body { margin-bottom: 10px !important; }
+  .sl-row > .ev:not(:has(.sl-ph)) { padding: 10px !important; }
+}
