@@ -3085,3 +3085,11 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 /* Semua bar progres hijau seragam */
 .iv-bar i, .gk-bar i, .pbar > span, .row-item.row-tint .pbar > span { background: #1DB45A !important; }
 .stats.kpi .k-bar::before, .nk-bar::before { background: #1DB45A !important; }
+/* Semua cincin progres hijau seragam */
+.card.fin-note .ring { background: conic-gradient(#1DB45A calc(var(--p) * 1%), rgba(17,17,17,.08) 0) !important; }
+.ln-detail .nkd-ring, .ln-detail[style*="--ln"] .nkd-ring { background: conic-gradient(#1DB45A 0 var(--p), #DCD6CC 0) !important; }
+.iv-ring { background: conic-gradient(#1DB45A var(--rp), #E6E1D9 0) !important; }
+.ln-row.next .ln-no.ln-prog { background: conic-gradient(#1DB45A var(--rp), #E6E1D9 0) !important; }
+[data-theme="dark"] .ln-row.next .ln-no.ln-prog { background: conic-gradient(#1DB45A var(--rp), #45453F 0) !important; }
+[data-theme="dark"] :is(.nkd, .ln-detail) .nkd-ring { background: conic-gradient(#1DB45A 0 var(--p), #34342F 0) !important; }
+[data-theme="dark"] .iv-ring { background: conic-gradient(#1DB45A var(--rp), #45453F 0) !important; }
