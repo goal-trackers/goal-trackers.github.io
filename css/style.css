@@ -3178,3 +3178,12 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .sl-row > .ev:has(.sl-ph):not(:has(.ev-foot)) .ev-body { margin-bottom: 10px !important; }
   .sl-row > .ev:not(:has(.sl-ph)) { padding: 10px !important; }
 }
+/* Agenda: kartu kupon/jatuh tempo dengan logo investasi (ST, SR) */
+@media (max-width: 767.98px) {
+  .sl-row > .ev:has(.sl-logo) { background: #fff !important; }
+  .sl-row > .ev:has(.sl-logo)::before { display: none; }
+  .sl-row > .ev:has(.sl-ph) .sl-ph.sl-logo { inset: 10px 12px auto 12px !important; height: 68px !important; width: calc(100% - 24px) !important; object-fit: contain !important; border-radius: 12px !important; background: #fff; }
+  .sl-row > .ev:has(.sl-logo) > :not(.sl-ph), .sl-row > .ev:has(.sl-logo) > :not(.sl-ph) * { color: #1B1B1B !important; }
+  .sl-row > .ev:has(.sl-logo) .ev-foot { background: #F2F0EC !important; }
+  [data-theme="dark"] .sl-row > .ev:has(.sl-logo) { background: #fff !important; }
+}

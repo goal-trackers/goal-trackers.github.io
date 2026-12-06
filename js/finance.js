@@ -345,19 +345,19 @@ function financeAgendaHtml() {
   const t = today(), ev = [];
   S.goals.forEach(g => {
     if (g.tgl_pelaksanaan && g.tgl_pelaksanaan >= t && dayDiff(t, g.tgl_pelaksanaan) <= 60) {
-      ev.push({ d: g.tgl_pelaksanaan, c: goalColor(g), head: '<i class="bi bi-calendar-event ag-ic"></i> Pelaksanaan', body: g.judul, foot: 'H-' + dayDiff(t, g.tgl_pelaksanaan), act: `data-action="openGoal" data-id="${g.goal_id}"` });
+      ev.push({ ph: goalPhoto(g), d: g.tgl_pelaksanaan, c: goalColor(g), head: '<i class="bi bi-calendar-event ag-ic"></i> Pelaksanaan', body: g.judul, foot: 'H-' + dayDiff(t, g.tgl_pelaksanaan), act: `data-action="openGoal" data-id="${g.goal_id}"` });
     }
   });
   S.assets.filter(a => a.status === 'Aktif').forEach(a => {
     const i = assetInfo(a);
-    if (i.next && dayDiff(t, i.next) <= 10) ev.push({ d: i.next, c: '#CFF2D6', head: '<i class="bi bi-cash-coin ag-ic"></i> Kupon masuk', body: a.nama + ' · ' + fmtShort(i.net, 'Rp'), foot: dayDiff(t, i.next) ? 'Sisa ' + dayDiff(t, i.next) + ' hari' : 'Hari ini', act: 'data-action="nav" data-page="finance" data-fintab="investasi"' });
-    if (dayDiff(t, i.maturity) >= 0 && dayDiff(t, i.maturity) <= 60) ev.push({ d: i.maturity, c: '#FBEBB5', head: '<i class="bi bi-bank ag-ic"></i> Jatuh tempo', body: a.nama + ' · pokok ' + (isUsd(a) ? fmtUsd(a.nominal) : fmtShort(a.nominal, 'Rp')) + ' kembali', foot: 'Sisa ' + dayDiff(t, i.maturity) + ' hari', act: 'data-action="nav" data-page="finance" data-fintab="investasi"' });
+    if (i.next && dayDiff(t, i.next) <= 10) ev.push({ ph: INV_PH[a.jenis], d: i.next, c: '#CFF2D6', head: '<i class="bi bi-cash-coin ag-ic"></i> Kupon masuk', body: a.nama + ' · ' + fmtShort(i.net, 'Rp'), foot: dayDiff(t, i.next) ? 'Sisa ' + dayDiff(t, i.next) + ' hari' : 'Hari ini', act: 'data-action="nav" data-page="finance" data-fintab="investasi"' });
+    if (dayDiff(t, i.maturity) >= 0 && dayDiff(t, i.maturity) <= 60) ev.push({ ph: INV_PH[a.jenis], d: i.maturity, c: '#FBEBB5', head: '<i class="bi bi-bank ag-ic"></i> Jatuh tempo', body: a.nama + ' · pokok ' + (isUsd(a) ? fmtUsd(a.nominal) : fmtShort(a.nominal, 'Rp')) + ' kembali', foot: 'Sisa ' + dayDiff(t, i.maturity) + ' hari', act: 'data-action="nav" data-page="finance" data-fintab="investasi"' });
   });
   S.loans.filter(l => l.status !== 'Lunas').forEach(l => {
     const i = loanInfo(l);
     if (i.next && dayDiff(t, i.next) <= 10) ev.push({ d: i.next, c: '#E8D3F5', head: '<i class="bi bi-credit-card ag-ic"></i> Potong cicilan', body: l.nama + ' · ke-' + (i.k + 1) + '/' + i.n + ' · ' + fmtShort(i.c, 'Rp'), foot: dayDiff(t, i.next) ? 'Sisa ' + dayDiff(t, i.next) + ' hari' : 'Hari ini', act: 'data-action="nav" data-page="finance" data-fintab="pinjaman"' });
   });
-  return ev.sort((a, b) => a.d.localeCompare(b.d)).slice(0, 4).map(e => `<div class="ev tint" style="--c:${esc(e.c)}">
+  return ev.sort((a, b) => a.d.localeCompare(b.d)).slice(0, 4).map(e => `<div class="ev tint sl-card" style="--c:${esc(e.c)}">${e.ph ? `<img class="sl-ph${/inv-/.test(e.ph) ? ' sl-logo' : ''}" src="${e.ph}" alt="" loading="lazy" decoding="async">` : ''}
     <div class="ev-head"><span>${e.head}</span><span class="date">${fmtDay(e.d)}</span></div>
     <div class="ev-body">${esc(e.body)}</div>
     <button class="ev-foot w-100" ${e.act}><i class="bi bi-clock"></i> ${esc(e.foot)}</button></div>`).join('');
