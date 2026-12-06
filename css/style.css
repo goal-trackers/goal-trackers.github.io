@@ -3093,3 +3093,16 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 [data-theme="dark"] .ln-row.next .ln-no.ln-prog { background: conic-gradient(#1DB45A var(--rp), #45453F 0) !important; }
 [data-theme="dark"] :is(.nkd, .ln-detail) .nkd-ring { background: conic-gradient(#1DB45A 0 var(--p), #34342F 0) !important; }
 [data-theme="dark"] .iv-ring { background: conic-gradient(#1DB45A var(--rp), #45453F 0) !important; }
+/* Itinerary: pil hari & kotak hari putih, menyatu dengan rinciannya */
+#page-detail .itin-tab { background: #fff !important; border: 1px solid #E6E1D9 !important; color: #1B1B1B !important; }
+#page-detail .itin-tab.on { background: #fff !important; border: 2px solid #1B1B1B !important; color: #1B1B1B !important; }
+#page-detail .itin-tab.on :is(b, small, span) { color: #1B1B1B !important; }
+#page-detail .itin-panel { background: #fff !important; border: 1px solid #E6E1D9 !important; }
+#page-detail .itin-panel .itin-list li { background: #fff !important; }
+#page-detail .itin-panel .itin-list { border: 0 !important; }
+#page-detail .itin-panel .itin-more { background: #F5F3EF !important; }
+[data-theme="dark"] #page-detail .itin-tab, [data-theme="dark"] #page-detail .itin-panel, [data-theme="dark"] #page-detail .itin-panel .itin-list li { background: #222 !important; border-color: rgba(255,255,255,.12) !important; color: #F2F2F2 !important; }
+[data-theme="dark"] #page-detail .itin-tab.on { background: #222 !important; border-color: #F2F2F2 !important; }
+[data-theme="dark"] #page-detail .itin-tab :is(b, small, span) { color: #F2F2F2 !important; }
+[data-theme="dark"] #page-detail .itin-panel .itin-more { background: #2E2E2E !important; }
+[data-theme="dark"] #page-detail .itin-tab.on, [data-theme="dark"] #page-detail .itin-tab.on :is(b, small, span) { color: #F2F2F2 !important; }
