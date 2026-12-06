@@ -143,7 +143,10 @@ function agendaHtml() {
       r._slNext = now + ms;
       const w = kids[0].getBoundingClientRect().width + 12, i = Math.round(r.scrollLeft / w);
       const atEnd = r.scrollLeft + r.clientWidth >= r.scrollWidth - 4 || i >= kids.length - 1;
-      r.scrollTo({ left: atEnd ? 0 : (i + 1) * w, behavior: 'smooth' });
+      if (!atEnd) { r.scrollTo({ left: (i + 1) * w, behavior: 'smooth' }); return; }
+      // Kembali ke awal tanpa menggulir melewati semua kartu: pudar, lompat, muncul lagi
+      r.style.transition = 'opacity .25s'; r.style.opacity = '0';
+      setTimeout(() => { r.scrollTo({ left: 0, behavior: 'instant' }); r.style.opacity = '1'; r.dispatchEvent(new Event('scroll')); }, 260);
     });
   }, 250);
 })();
