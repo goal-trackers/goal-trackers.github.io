@@ -3055,3 +3055,17 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .notif { margin-bottom: 4px !important; padding: 9px 12px !important; min-height: 0 !important; gap: 10px !important; grid-template-columns: 38px 1fr auto !important; border-radius: 16px !important; }
 .notif .ic { width: 38px !important; height: 38px !important; border-radius: 12px !important; font-size: 16px !important; }
 .notif p { font-size: 14px !important; line-height: 1.35 !important; }
+/* Kartu goal tabungan: dasar putih, warna kategori dipakai di pil */
+.card.gk1 { background: #fff !important; }
+.gk1 .iv-pill { background: var(--c) !important; color: #1B1B1B !important; }
+.gk1 .iv-pill * { color: #1B1B1B !important; }
+.gk1 .iv-next { background: #F5F3EF !important; }
+.gk1 .iv-ring span { background: #F5F3EF !important; }
+.gk1 .iv-bar { background: #EEEBE5 !important; }
+.gk1 .gk1-ph { background: var(--c) !important; }
+[data-theme="dark"] .card.tint.fin-note.iv-card.gk1, [data-theme="dark"] .card.gk1 { background: #222 !important; border: 1px solid rgba(255,255,255,.08) !important; }
+[data-theme="dark"] .card.gk1 :is(.iv-name, .iv-amt b, .iv-nx b, .iv-plus) { color: #F2F2F2 !important; }
+[data-theme="dark"] .card.gk1 :is(.iv-amt small, .iv-nx small, .iv-foot, .iv-foot span) { color: #A6A6A6 !important; }
+[data-theme="dark"] .gk1 :is(.iv-next, .iv-ring span) { background: #2E2E2E !important; }
+[data-theme="dark"] .gk1 .iv-ring span { color: #F2F2F2 !important; }
+[data-theme="dark"] .gk1 .iv-bar { background: #34342F !important; }
