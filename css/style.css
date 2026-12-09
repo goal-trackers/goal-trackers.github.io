@@ -3310,3 +3310,5 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .timeline .tl-item p { order: 2; flex: 1; min-width: 0; margin: 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14.5px; }
   .timeline .tl-item .tl-head .date { order: 3; margin-left: auto; white-space: nowrap; }
 }
+@media (min-width: 768px) { .timeline .tl-item { margin-bottom: 4px !important; padding: 8px 14px !important; } .timeline .tl-item + .tl-item { margin-top: 0 !important; } }
+@media (min-width: 768px) { .timeline { gap: 6px !important; } .timeline .tl-item { margin-bottom: 0 !important; } }
