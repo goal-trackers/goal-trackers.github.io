@@ -3302,3 +3302,11 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .hr-page .hr-wrap > .hi-hero { grid-column: 1; background: var(--hc) !important; }
   .hr-page .hr-wrap > .hi-list { grid-column: 2 / -1; }
 }
+/* Web: Galeri Perayaan, setiap pencapaian satu baris */
+@media (min-width: 768px) {
+  .timeline .tl-item { display: flex !important; align-items: center; gap: 12px; padding: 10px 16px !important; min-height: 0 !important; margin-bottom: 8px !important; border-radius: 16px !important; }
+  .timeline .tl-item .tl-head { display: contents; }
+  .timeline .tl-item .tl-head > i { order: 0; }
+  .timeline .tl-item p { order: 2; flex: 1; min-width: 0; margin: 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14.5px; }
+  .timeline .tl-item .tl-head .date { order: 3; margin-left: auto; white-space: nowrap; }
+}
