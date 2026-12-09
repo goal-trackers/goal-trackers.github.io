@@ -133,7 +133,7 @@ function agendaHtml() {
 (() => {
   ['pointerdown', 'touchstart', 'wheel'].forEach(ev => document.addEventListener(ev, e => { { const r = e.target.closest && e.target.closest('[data-sl]'); if (r) r._slNext = Date.now() + 8000; } }, { passive: true, capture: true }));
   setInterval(() => {
-    if (document.hidden || !matchMedia('(max-width: 767.98px)').matches) return;
+    if (document.hidden) return;
     const now = Date.now();
     document.querySelectorAll('.page.active [data-sl]').forEach(r => {
       const kids = r.children; if (kids.length < 2 || r.offsetParent === null) return;
@@ -196,6 +196,18 @@ function nookCard(g) {
       <div class="nk-foot"><b>${pctInt(g)}%</b><i class="nk-bar" style="--p:${Math.min(100, goalPct(g))}%"></i></div></article>`;
   }
 }
+function nookGoalHtml(live) {
+  const act = nookGoals(live);
+  const fav = act.find(g => parseMeta(g.meta).unggulan) || sortGoals(act.filter(g => g.jenis === 'Bersama'), 'prioritas')[0] || act.slice().sort((a, b) => goalPct(b) - goalPct(a))[0];
+  const c = S.ui.dashChip || 'semua';
+  const chip = (k, ic, t) => `<button class="nk-chip${c === k ? ' on' : ''}" data-action="dashChip" data-k="${k}">${ic ? `<i class="bi ${ic}"></i>` : ''}${t}</button>`;
+  const fp = fav ? Math.min(100, goalPct(fav)) : 0;
+  return `    <div class="nk-chips">${chip('semua', '', 'Semua')}${chip('bersama', 'bi-people', 'Bersama')}${chip('saya', 'bi-person', 'Saya')}${chip('pasangan', 'bi-heart', esc((partner() || {}).nama || 'Pasangan'))}</div>
+    ${fav ? `<div class="nk-hero" data-action="openGoal" data-id="${fav.goal_id}">
+      <div class="nk-hero-tx"><span class="nk-eyebrow">Goal unggulan</span><h3>${esc(fav.judul)}</h3><p>Sudah ${pctInt(fav)}% · ${dayDiff(today(), fav.tenggat) >= 0 ? `sisa ${dayDiff(today(), fav.tenggat)} hari` : 'lewat tenggat'}</p>
+      ${canLog(fav) ? `<button class="nk-cta" data-action="${fav.tipe_target === 'Checklist' ? 'addTask' : 'logProgress'}" data-id="${fav.goal_id}">${fav.tipe_target === 'Finansial' ? 'Setor sekarang' : 'Catat progres'} <span><i class="bi bi-arrow-up-right"></i></span></button>` : ''}</div>
+      <div class="nk-ring" style="--p:${fp}%"><span style="--c:${esc(goalColor(fav))}">${goalPhoto(fav) ? `<img class="nk-ph-cover" src="${goalPhoto(fav)}" alt="">` : `<i class="bi ${esc(goalIcon(fav))}"></i>`}</span></div></div>` : ''}`;
+}
 function nookHtml(live) {
   const act = nookGoals(live);
   const fav = act.find(g => parseMeta(g.meta).unggulan) || sortGoals(act.filter(g => g.jenis === 'Bersama'), 'prioritas')[0] || act.slice().sort((a, b) => goalPct(b) - goalPct(a))[0];
@@ -211,11 +223,7 @@ function nookHtml(live) {
     <nav class="nk-menu" aria-label="Menu cepat">${[['goals', '', 'bi-bullseye', '#1DB45A', 'Goals'], ['finance', 'rekening', 'bi-bank', '#2E9E6B', 'Rekening'], ['finance', 'investasi', 'bi-graph-up-arrow', '#2B8FD6', 'Investasi'], ['finance', 'pinjaman', 'bi-credit-card', '#8E4FC7', 'Pinjaman'], ['finance', 'harta', 'bi-gem', '#D9A21B', 'Harta'],
       ['reports', '', 'bi-bar-chart-line', '#2C7FA8', 'Laporan'], ['celebrate', '', 'bi-stars', '#E3A21A', 'Perayaan'], ['notifications', '', 'bi-bell', '#E5793B', 'Notifikasi'], ['settings', '', 'bi-sliders', '#6B6B6B', 'Pengaturan']]
       .map(([pg, tb, ic, c, l]) => { const n = pg === 'notifications' ? S.notifications.filter(x => x.dibaca !== 'Ya').length : 0; return `<button class="nk-mi" data-action="nav" data-page="${pg}"${tb ? ` data-tab="${tb}"` : ''}${n ? ` aria-label="${l}, ${n} belum dibaca"` : ''}><span style="--mc:${c}"><i class="bi ${ic}"></i>${n ? `<em class="nk-mi-badge">${n > 99 ? '99+' : n}</em>` : ''}</span>${l}</button>`; }).join('')}</nav>
-    <div class="nk-chips">${chip('semua', '', 'Semua')}${chip('bersama', 'bi-people', 'Bersama')}${chip('saya', 'bi-person', 'Saya')}${chip('pasangan', 'bi-heart', esc((partner() || {}).nama || 'Pasangan'))}</div>
-    ${fav ? `<div class="nk-hero" data-action="openGoal" data-id="${fav.goal_id}">
-      <div class="nk-hero-tx"><span class="nk-eyebrow">Goal unggulan</span><h3>${esc(fav.judul)}</h3><p>Sudah ${pctInt(fav)}% · ${dayDiff(today(), fav.tenggat) >= 0 ? `sisa ${dayDiff(today(), fav.tenggat)} hari` : 'lewat tenggat'}</p>
-      ${canLog(fav) ? `<button class="nk-cta" data-action="${fav.tipe_target === 'Checklist' ? 'addTask' : 'logProgress'}" data-id="${fav.goal_id}">${fav.tipe_target === 'Finansial' ? 'Setor sekarang' : 'Catat progres'} <span><i class="bi bi-arrow-up-right"></i></span></button>` : ''}</div>
-      <div class="nk-ring" style="--p:${fp}%"><span style="--c:${esc(goalColor(fav))}">${goalPhoto(fav) ? `<img class="nk-ph-cover" src="${goalPhoto(fav)}" alt="">` : `<i class="bi ${esc(goalIcon(fav))}"></i>`}</span></div></div>` : ''}
+    ${nookGoalHtml(live)}
   </section>`;
 }
 function renderDashboard() {
@@ -258,6 +266,7 @@ function renderDashboard() {
           <button class="btn btn-mint btn-sm" data-action="logProgress" data-tipe="Finansial"><i class="bi bi-wallet2"></i> Setor tabungan</button>
         </div>` : `<div class="card">${emptyHtml('bi-wallet2', 'Belum ada target finansial.', '<button class="btn btn-dark btn-sm" data-action="newGoal" data-tipe="Finansial">Buat target tabungan</button>')}</div>`}
       </div>
+      <section class="web-nk" aria-label="Goal unggulan">${nookGoalHtml(live)}</section>
       <h2 class="sec-title">Goal Bersama <span class="h-ic" style="--c:#F8CFE0" aria-hidden="true"><i class="bi bi-people"></i></span> <button class="link-btn ms-auto" data-action="nav" data-page="goals" data-tab="bersama">Lihat semua</button></h2>
       ${shared.length ? `<div class="slider"><button type="button" class="slide-btn prev" data-slide="-1" aria-label="Geser ke kiri"><i class="bi bi-chevron-left"></i></button><div class="hscroll">${shared.map((g, i) => goalCard(g, { featured: i === 0 })).join('')}</div><button type="button" class="slide-btn next" data-slide="1" aria-label="Geser ke kanan"><i class="bi bi-chevron-right"></i></button></div>`
         : `<div class="card">${emptyHtml('bi-people', 'Belum ada goal bersama yang berjalan.', '<button class="btn btn-dark btn-sm" data-action="newGoal" data-jenis="Bersama">Buat goal bersama</button>')}</div>`}
