@@ -3278,3 +3278,26 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 }
 @media (max-width: 767.98px) { .web-nk { display: none !important; } }
 .sl-all { white-space: nowrap; } @media (min-width: 768px) { .dash-right .side-title { font-size: 20px; } }
+/* ═════ Web: rincian finansial bergaya rincian goal (hero berwarna + kotak berkolom) ═════ */
+@media (min-width: 768px) {
+  .nkd.ln-detail { max-width: none !important; display: grid !important; grid-template-columns: 300px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; margin: 0 0 16px; }
+  .nkd.ln-detail > .hr-wrap { display: contents; }
+  .ln-detail .nkd-top { grid-column: 1 / -1; margin: 0 !important; }
+  .ln-detail .nkd-ringwrap { grid-column: 1; align-self: stretch; margin: 0 !important; background: var(--hc, #E6E6E1); border-radius: 24px; padding: 24px; display: grid; place-items: center; position: relative; }
+  .ln-detail .nkd-ringwrap .nkd-ring { width: 190px !important; height: 190px !important; }
+  .ln-detail .nkd-ringwrap .nkd-ring::after, .ln-detail .nkd-ringwrap .nkd-ring > div { background: var(--hc, #E6E6E1) !important; }
+  .ln-detail > .nkd-card { grid-column: 2 / -1; margin: 0 !important; align-self: stretch; background: var(--hc, #E6E6E1) !important; border: 0 !important; }
+  .ln-detail > .nkd-card :is(.nkd-kv > div) { background: rgba(255,255,255,.65) !important; border: 0 !important; }
+  .ln-detail > .nkd-card .nkd-chip:not([class*="s-"]) { background: rgba(255,255,255,.75) !important; }
+  .ln-detail > .card, .ln-detail > .hr-wrap > .card, .ln-detail > .hr-wrap > div:not(.nkd-top) { margin: 0 !important; }
+  .ln-detail > .card.ln-sched { grid-column: 1 / -1; }
+  /* Rincian harta */
+  .hr-page .hr-wrap > :nth-child(2) { grid-column: 1 / 3; }
+  .hr-page .hr-wrap > .hr-card:nth-child(2) { background: var(--hc) !important; }
+  .hr-page .hr-wrap > :nth-child(3) { grid-column: 3; }
+  .hr-page .hr-wrap > :nth-child(4) { grid-column: 1 / 3; }
+  .hr-page .hr-wrap > :nth-child(5) { grid-column: 3; }
+  .hr-page .hr-wrap > .hr-card:nth-child(2) .hr-chart { height: 110px; }
+  .hr-page .hr-wrap > .hi-hero { grid-column: 1; background: var(--hc) !important; }
+  .hr-page .hr-wrap > .hi-list { grid-column: 2 / -1; }
+}
