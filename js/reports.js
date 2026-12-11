@@ -26,7 +26,7 @@ function renderReports() {
   const ach = liveAch().filter(a => String(a.tanggal).slice(0, 10) >= start && String(a.tanggal).slice(0, 10) <= end).length;
   const years = Array.from(new Set([today().slice(0, 4)].concat(S.logs.map(l => l.tanggal.slice(0, 4))))).sort().reverse();
   $('#page-reports').innerHTML = `
-    <div class="page-head"><div><p class="eyebrow">Rekap ${esc(label)}</p><h1>Laporan <span class="h-ic" style="--c:#D1E3EC;--ic:#2C7FA8" aria-hidden="true"><i class="bi bi-bar-chart-line"></i></span></h1></div>
+    <div class="page-head"><div><p class="eyebrow">Rekap ${esc(label)}</p><h1>Laporan <span class="h-ic" style="--c:#CFF2D6" aria-hidden="true"><i class="bi bi-bar-chart-line"></i></span></h1></div>
       <div class="d-flex gap-2 flex-wrap align-items-center justify-content-end rep-tools">
         <div class="seg" style="min-width:200px">
           <label><input type="radio" name="rmode" value="bulan" data-change="reportMode" ${u.reportMode === 'bulan' ? 'checked' : ''}><span>Bulanan</span></label>
@@ -306,7 +306,7 @@ function renderSettings() {
       <h1 class="d-flex align-items-center gap-3"><span class="set-h-ic" style="--c:${sec[3]}"><i class="bi ${sec[4]}"></i></span>${sec[1]}</h1><p class="muted mb-0">${sec[2]}</p></div></div>
     <div class="set-detail">${body[sec[0]]}</div>`
   : `
-    <div class="page-head"><div><p class="eyebrow">Atur sesuai kebutuhan kalian</p><h1>Pengaturan <span class="h-ic" style="--c:#DEDEDE;--ic:#6B6B6B" aria-hidden="true"><i class="bi bi-gear"></i></span></h1></div></div>
+    <div class="page-head"><div><p class="eyebrow">Atur sesuai kebutuhan kalian</p><h1>Pengaturan <span class="h-ic" style="--c:#E6E8EE" aria-hidden="true"><i class="bi bi-gear"></i></span></h1></div></div>
     <div class="set-tiles">${SECS.map(([k, t, d, c, ic, extra]) => `<button class="set-tile" style="--c:${c}" data-action="setSec" data-sec="${k}">
         <span class="set-tile-ic"><i class="bi ${ic}"></i></span><b>${t}</b><small>${d}</small>${extra}<i class="bi bi-arrow-up-right set-go"></i></button>`).join('')}</div>`;
 }
@@ -323,7 +323,7 @@ function renderNotifications() {
   const list = S.notifications.slice().sort((a, b) => String(b.dibuat_pada).localeCompare(String(a.dibuat_pada)));
   const unread = list.filter(n => n.dibaca !== 'Ya').length;
   $('#page-notifications').innerHTML = `
-    <div class="page-head"><div><p class="eyebrow">${unread} belum dibaca</p><h1>Notifikasi <span class="h-ic" style="--c:#F9E2D4;--ic:#E5793B" aria-hidden="true"><i class="bi bi-bell"></i></span></h1></div>
+    <div class="page-head"><div><p class="eyebrow">${unread} belum dibaca</p><h1>Notifikasi <span class="h-ic" style="--c:#FBEBB5" aria-hidden="true"><i class="bi bi-bell"></i></span></h1></div>
       ${unread ? '<button class="btn btn-soft btn-sm" data-action="readAll"><i class="bi bi-check2-all"></i> Tandai semua dibaca</button>' : ''}</div>
     <div style="max-width:760px">${list.length ? list.map((n, i) => {
       const [ic, c] = NOTIF_ICON[n.jenis] || NOTIF_ICON.info;
