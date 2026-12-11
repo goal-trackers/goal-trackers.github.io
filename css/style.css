@@ -3370,3 +3370,15 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .ln-detail :is(.card.ln-sched > h3:first-child, .hr-card > .hr-h:first-child) :is(*, .muted), .ln-detail[style*="--hv"] :is(.card.ln-sched > h3:first-child, .hr-card > .hr-h:first-child) :is(*, .muted) { color: var(--text) !important; opacity: 1; }
 #page-detail .card.hc > :first-child .muted, .ln-detail :is(.card.ln-sched > h3:first-child, .hr-card > .hr-h:first-child) .muted, .ln-detail[style*="--hv"] :is(.card.ln-sched > h3:first-child, .hr-card > .hr-h:first-child) .muted { color: var(--muted) !important; }
 [data-theme="dark"] :is(#page-detail .card.hc > :first-child, .ln-detail .card.ln-sched > h3:first-child, .ln-detail .hr-card > .hr-h:first-child) { border-bottom-color: rgba(255,255,255,.1) !important; }
+/* Riwayat kupon/cicilan yang sudah lewat: centang hijau tegas */
+.ln-row.paid .ln-no, [data-theme="dark"] .ln-row.paid .ln-no { background: #1DB45A !important; color: #fff !important; }
+.ln-row.paid .ln-no i { color: #fff !important; }
+/* Kartu "Goal lainnya" (foto): dasar putih, ikon pemilik warna tegas */
+.nk-card[style*="--cv"], [data-theme="dark"] .nk-card[style*="--cv"] { background: #fff !important; }
+[data-theme="dark"] .nk-card[style*="--cv"] { background: #222 !important; border: 1px solid rgba(255,255,255,.08); }
+.nk-card[style*="--cv"] .nk-tag { background: var(--cv) !important; color: #fff !important; }
+.nk-card[style*="--cv"] .nk-tag i { color: #fff !important; }
+.nk-card[style*="--cv"] .nk-bar { background: #EEEBE5 !important; }
+[data-theme="dark"] .nk-card[style*="--cv"] .nk-bar { background: #34342F !important; }
+[data-theme="dark"] .nk-card[style*="--cv"] :is(h3, b, .nk-foot b) { color: #F2F2F2 !important; }
+.gk1 .iv-plus { color: #1DB45A !important; }
