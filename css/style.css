@@ -3382,3 +3382,10 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 [data-theme="dark"] .nk-card[style*="--cv"] .nk-bar { background: #34342F !important; }
 [data-theme="dark"] .nk-card[style*="--cv"] :is(h3, b, .nk-foot b) { color: #F2F2F2 !important; }
 .gk1 .iv-plus { color: #1DB45A !important; }
+/* Galeri Perayaan: kotak lencana warna tegas, daftar pencapaian dasar putih */
+.badge-card.tint[style*="--cv"], [data-theme="dark"] .badge-card.tint[style*="--cv"] { background: var(--cv) !important; color: #fff !important; border: 0 !important; }
+.badge-card.tint[style*="--cv"] :is(b, span, small, p, div, i, .muted) { color: #fff !important; }
+.tl-item.tint[style*="--cv"] { background: #fff !important; }
+[data-theme="dark"] .tl-item.tint[style*="--cv"] { background: #222 !important; border: 1px solid rgba(255,255,255,.08); }
+.tl-item.tint[style*="--cv"] .tl-head > i { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--cv); color: #fff !important; font-size: 13px; }
+[data-theme="dark"] .tl-item.tint[style*="--cv"] :is(p, .tl-head) { color: #F2F2F2 !important; }
