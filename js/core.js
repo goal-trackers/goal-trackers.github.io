@@ -720,3 +720,15 @@ const HeroFx = {
   }
 };
 window.addEventListener('scroll', () => { if (!HeroFx.ticking) { HeroFx.ticking = true; requestAnimationFrame(HeroFx.frame); } }, { passive: true });
+
+/** Isi variabel --cv (versi tegas warna pastel --c) pada setiap elemen bergaya --c, agar CSS bisa memakai warna tegas */
+(() => {
+  const run = root => (root.querySelectorAll ? root : document).querySelectorAll('[style*="--c:"]').forEach(el => {
+    const m = /--c:\s*(#[0-9A-Fa-f]{6})/.exec(el.getAttribute('style') || ''); if (!m) return;
+    const v = vividColor(m[1]); if (el.style.getPropertyValue('--cv') !== v) el.style.setProperty('--cv', v);
+  });
+  let q = false;
+  const mo = new MutationObserver(() => { if (q) return; q = true; requestAnimationFrame(() => { q = false; run(document); }); });
+  const start = () => { run(document); mo.observe(document.body, { childList: true, subtree: true }); };
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();

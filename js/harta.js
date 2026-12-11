@@ -253,7 +253,7 @@ function hartaItemCard(h) {
 /** Harga acuan per jenis — pil ringkas (gaya sama dengan kurs dolar): nilai · sumber/tanggal · Perbarui/Ubah */
 function hartaPriceBox(k) {
   const t = HARTA[k], hp = hargaPasar(k), tgl = S.settings['harga_' + k + '_tgl'];
-  const pill = (ic, label, sub, btns, note = '') => `<div class="harta-price"><span class="kurs-pill" style="--kp:${t.c}"><i class="bi ${ic}"></i> ${label} ${sub ? `<small class="muted">${sub}</small>` : ''}${btns}</span>${note ? `<small class="d-block muted mt-1">${note}</small>` : ''}</div>`;
+  const pill = (ic, label, sub, btns, note = '') => `<div class="harta-price"><span class="kurs-pill" style="--kp:${t.c};--kpv:${vividColor(t.c)}"><i class="bi ${ic}"></i> ${label} ${sub ? `<small class="muted">${sub}</small>` : ''}${btns}</span>${note ? `<small class="d-block muted mt-1">${note}</small>` : ''}</div>`;
   const ubah = (txt = 'Ubah') => `<button type="button" class="link-btn" data-action="hartaHarga" data-jenis="${k}">${txt}</button>`;
   if (t.susut) return pill('bi-graph-down-arrow', `Penyusutan ${fmtN(susutRate(k))}%/tahun`, S.settings['harga_' + k] === undefined || S.settings['harga_' + k] === '' ? 'nilai bawaan' : 'manual', ubah());
   if (!t.harga) return '';
