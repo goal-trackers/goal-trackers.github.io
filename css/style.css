@@ -3312,3 +3312,18 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 }
 @media (min-width: 768px) { .timeline .tl-item { margin-bottom: 4px !important; padding: 8px 14px !important; } .timeline .tl-item + .tl-item { margin-top: 0 !important; } }
 @media (min-width: 768px) { .timeline { gap: 6px !important; } .timeline .tl-item { margin-bottom: 0 !important; } }
+/* Warna utama per bagian (Goals, Rekening, Investasi, Pinjaman, Harta, Laporan, Perayaan, Notifikasi, Pengaturan): ikon berwarna solid di atas latar pastel */
+.qa-ic, .h-ic { color: var(--ic, #1B1B1B); }
+.qa-ic i, .h-ic i { color: inherit !important; }
+[data-theme="dark"] .qa-ic, [data-theme="dark"] .h-ic { color: var(--ic, #1B1B1B) !important; }
+:root { --c-goals: #1DB45A; --c-rek: #2E9E6B; --c-inv: #2B8FD6; --c-loan: #8E4FC7; --c-harta: #D9A21B; --c-lap: #2C7FA8; --c-cel: #E3A21A; --c-notif: #E5793B; --c-set: #6B6B6B; }
+/* Tab Finansial: tab aktif memakai warna bagiannya */
+button[data-action="finTab"][role="tab"].on { background: var(--tc) !important; color: #fff !important; border-color: var(--tc) !important; }
+button[data-action="finTab"][role="tab"].on .n { color: rgba(255,255,255,.8) !important; }
+button[data-action="finTab"][role="tab"] .tab-ic { background: color-mix(in srgb, var(--tc) 22%, #fff) !important; color: var(--tc) !important; }
+button[data-action="finTab"][role="tab"].on .tab-ic { background: rgba(255,255,255,.25) !important; color: #fff !important; }
+.qa-ic[style*="--ic"] .bi, .h-ic[style*="--ic"] .bi { color: var(--ic) !important; }
+.tabs button[data-action="finTab"].on, [data-theme="dark"] .tabs button[data-action="finTab"].on { background: var(--tc) !important; color: #fff !important; }
+.tabs button[data-action="finTab"].on .n, [data-theme="dark"] .tabs button[data-action="finTab"].on .n { color: rgba(255,255,255,.85) !important; background: rgba(255,255,255,.2) !important; }
+.fin-secs .fin-sec-t.on, [data-theme="dark"] .fin-secs .fin-sec-t.on { background: var(--tc, #111) !important; color: #fff !important; }
+.fin-secs .fin-sec-t.on .n { color: rgba(255,255,255,.85) !important; }

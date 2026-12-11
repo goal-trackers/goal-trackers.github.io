@@ -297,23 +297,23 @@ const Actions = {
   },
   checkToggle: (d) => { Actions.toggleMs(d); const m = S.milestones.find(x => x.milestone_id === d.id); if (m) Actions.checkProgress({ id: m.goal_id }); },
   quickAdd: () => openSheet('Tambah', `<div class="menu-list qa-list">
-      <button data-action="logProgress"><span class="qa-ic" style="--c:#CFF2D6"><i class="bi bi-plus-circle"></i></span> Catat progres</button>
-      <button data-action="logProgress" data-tipe="Finansial"><span class="qa-ic" style="--c:#FBEBB5"><i class="bi bi-wallet2"></i></span> Setor tabungan</button>
-      <button data-action="newGoal" data-jenis="Pribadi"><span class="qa-ic" style="--c:#D5F0F7"><i class="bi bi-person"></i></span> Goal pribadi baru</button>
-      <button data-action="newGoal" data-jenis="Bersama"><span class="qa-ic" style="--c:#F8CFE0"><i class="bi bi-people"></i></span> Goal bersama baru</button>
+      <button data-action="logProgress"><span class="qa-ic" style="--c:#CDEEDB;--ic:#1DB45A"><i class="bi bi-plus-circle"></i></span> Catat progres</button>
+      <button data-action="logProgress" data-tipe="Finansial"><span class="qa-ic" style="--c:#CDEEDB;--ic:#1DB45A"><i class="bi bi-wallet2"></i></span> Setor tabungan</button>
+      <button data-action="newGoal" data-jenis="Pribadi"><span class="qa-ic" style="--c:#CDEEDB;--ic:#1DB45A"><i class="bi bi-person"></i></span> Goal pribadi baru</button>
+      <button data-action="newGoal" data-jenis="Bersama"><span class="qa-ic" style="--c:#CDEEDB;--ic:#1DB45A"><i class="bi bi-people"></i></span> Goal bersama baru</button>
       <div class="menu-sep tiny muted">Finansial</div>
-      <button data-action="rekBaru"><span class="qa-ic" style="--c:#E2F4E8"><i class="bi bi-bank"></i></span> Tambah rekening</button>
-      <button data-action="newAsset"><span class="qa-ic" style="--c:#DCE8F6"><i class="bi bi-graph-up-arrow"></i></span> Tambah investasi</button>
-      <button data-action="newLoan"><span class="qa-ic" style="--c:#E8D3F5"><i class="bi bi-credit-card"></i></span> Tambah pinjaman</button>
-      <button data-action="newHarta"><span class="qa-ic" style="--c:#FFE1C7"><i class="bi bi-gem"></i></span> Tambah harta</button></div>`),
+      <button data-action="rekBaru"><span class="qa-ic" style="--c:#D1EADE;--ic:#2E9E6B"><i class="bi bi-bank"></i></span> Tambah rekening</button>
+      <button data-action="newAsset"><span class="qa-ic" style="--c:#D0E6F6;--ic:#2B8FD6"><i class="bi bi-graph-up-arrow"></i></span> Tambah investasi</button>
+      <button data-action="newLoan"><span class="qa-ic" style="--c:#E6D8F3;--ic:#8E4FC7"><i class="bi bi-credit-card"></i></span> Tambah pinjaman</button>
+      <button data-action="newHarta"><span class="qa-ic" style="--c:#F7EBCD;--ic:#D9A21B"><i class="bi bi-gem"></i></span> Tambah harta</button></div>`),
   moreMenu: () => {
     const unread = S.notifications.filter(n => n.dibaca !== 'Ya').length;
     openSheet('Lainnya', `<div class="menu-list qa-list">
-      <button data-action="nav" data-page="celebrate"><span class="qa-ic" style="--c:#FBEBB5"><i class="bi bi-stars"></i></span> Galeri Perayaan</button>
-      <button data-action="nav" data-page="reports"><span class="qa-ic" style="--c:#D5F0F7"><i class="bi bi-bar-chart-line"></i></span> Laporan</button>
-      <button data-action="nav" data-page="notifications"><span class="qa-ic" style="--c:#FFE1C7"><i class="bi bi-bell"></i></span> Notifikasi ${unread ? `<span class="chip ms-auto" style="background:var(--mint)">${unread}</span>` : ''}</button>
-      <button data-action="nav" data-page="settings"><span class="qa-ic" style="--c:#E8D3F5"><i class="bi bi-sliders"></i></span> Pengaturan</button>
-      <button data-action="toggleTheme"><span class="qa-ic" style="--c:#E6E2DB"><i class="bi bi-circle-half"></i></span> Mode ${document.documentElement.getAttribute('data-theme') === 'dark' ? 'terang' : 'gelap'}</button>
+      <button data-action="nav" data-page="celebrate"><span class="qa-ic" style="--c:#F9EBCD;--ic:#E3A21A"><i class="bi bi-stars"></i></span> Galeri Perayaan</button>
+      <button data-action="nav" data-page="reports"><span class="qa-ic" style="--c:#D1E3EC;--ic:#2C7FA8"><i class="bi bi-bar-chart-line"></i></span> Laporan</button>
+      <button data-action="nav" data-page="notifications"><span class="qa-ic" style="--c:#F9E2D4;--ic:#E5793B"><i class="bi bi-bell"></i></span> Notifikasi ${unread ? `<span class="chip ms-auto" style="background:var(--mint)">${unread}</span>` : ''}</button>
+      <button data-action="nav" data-page="settings"><span class="qa-ic" style="--c:#DEDEDE;--ic:#6B6B6B"><i class="bi bi-sliders"></i></span> Pengaturan</button>
+      <button data-action="toggleTheme"><span class="qa-ic" style="--c:#DEDEDE;--ic:#6B6B6B"><i class="bi bi-circle-half"></i></span> Mode ${document.documentElement.getAttribute('data-theme') === 'dark' ? 'terang' : 'gelap'}</button>
       <button class="danger" data-action="logout"><span class="qa-ic" style="--c:#FDDCD8"><i class="bi bi-box-arrow-right"></i></span> Keluar</button></div>`);
   },
   profileMenu: () => openSheet('Akun', `<div class="d-flex align-items-center gap-3 mb-3">${avatarHtml(S.me, 'lg')}<div><b>${esc(S.me.nama)}</b><div class="tiny muted">${esc(S.me.email)} · ${esc(S.me.peran)}</div></div></div>

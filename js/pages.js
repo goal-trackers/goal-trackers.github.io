@@ -125,7 +125,7 @@ function agendaHtml() {
     </div>`;
   }).join('');
   const fin = financeAgendaHtml(), n = (cards + fin).split('class="ev tint').length - 1;
-  return `<h2 class="side-title">Agenda & Tenggat <span class="h-ic" style="--c:#D5F0F7" aria-hidden="true"><i class="bi bi-calendar3"></i></span><button class="sl-all" data-action="nav" data-page="goals">Lihat semua</button></h2>
+  return `<h2 class="side-title">Agenda & Tenggat <span class="h-ic" style="--c:#CDEEDB;--ic:#1DB45A" aria-hidden="true"><i class="bi bi-calendar3"></i></span><button class="sl-all" data-action="nav" data-page="goals">Lihat semua</button></h2>
     ${n ? `<div class="sl-row" data-sl="4000">${cards}${fin}</div>${slDots(n)}` : '<p class="muted">Tidak ada tenggat dekat.</p>'}
     <button class="ev dashed w-100 sl-hide" data-action="newGoal"><i class="bi bi-plus-circle"></i> Tambah goal baru</button>`;
 }
@@ -161,7 +161,7 @@ document.addEventListener('scroll', e => {
 function recentAchHtml() {
   const list = liveAch().sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal))).slice(0, 6);
   if (!list.length) return '';
-  return `<h2 class="side-title">Pencapaian Terbaru <span class="h-ic" style="--c:#FBEBB5" aria-hidden="true"><i class="bi bi-stars"></i></span><button class="sl-all" data-action="nav" data-page="celebrate">Lihat semua</button></h2><div class="sl-row" data-sl="6000" data-sl-delay="2000">` + list.map(a => {
+  return `<h2 class="side-title">Pencapaian Terbaru <span class="h-ic" style="--c:#F9EBCD;--ic:#E3A21A" aria-hidden="true"><i class="bi bi-stars"></i></span><button class="sl-all" data-action="nav" data-page="celebrate">Lihat semua</button></h2><div class="sl-row" data-sl="6000" data-sl-delay="2000">` + list.map(a => {
     const g = goalById(a.goal_id) || {}, ph = g.goal_id ? goalPhoto(g) : '';
     return `<div class="ev tint sl-card" style="--c:${esc(g.kategori_id ? goalColor(g) : '#CFF2D6')}">
       ${ph ? `<img class="sl-ph" src="${ph}" alt="" loading="lazy" decoding="async">` : ''}
@@ -244,7 +244,7 @@ function renderDashboard() {
       <div class="page-head dash-hero">
         <div class="dh-photo" aria-hidden="true"></div><div class="dh-shade" aria-hidden="true"></div>
         <svg class="dh-pattern" aria-hidden="true"><defs><pattern id="dhStar" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M22 2 L27 17 L42 22 L27 27 L22 42 L17 27 L2 22 L17 17 Z" fill="none" stroke="#fff" stroke-width="1.1"/><circle cx="22" cy="22" r="4" fill="none" stroke="#fff" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#dhStar)"/></svg>
-        <div class="dh-text"><p class="eyebrow dh-date">${fmtLong(today())}</p><p class="eyebrow">${greet}</p><h1>Halo, ${esc(me.nama)} <span class="h-ic" style="--c:#E8D3F5" aria-hidden="true"><i class="bi bi-house-heart"></i></span></h1>${motto('dash')}</div>
+        <div class="dh-text"><p class="eyebrow dh-date">${fmtLong(today())}</p><p class="eyebrow">${greet}</p><h1>Halo, ${esc(me.nama)} <span class="h-ic" style="--c:#D1EADE;--ic:#2E9E6B" aria-hidden="true"><i class="bi bi-house-heart"></i></span></h1>${motto('dash')}</div>
         <div class="dash-right">
         <form class="search-pill" data-form="dashSearch" role="search"><i class="bi bi-search"></i><input id="dashSearch" name="q" type="search" placeholder="Cari goal lalu tekan Enter…" aria-label="Cari goal"></form></div>
       </div>
@@ -267,7 +267,7 @@ function renderDashboard() {
         </div>` : `<div class="card">${emptyHtml('bi-wallet2', 'Belum ada target finansial.', '<button class="btn btn-dark btn-sm" data-action="newGoal" data-tipe="Finansial">Buat target tabungan</button>')}</div>`}
       </div>
       <section class="web-nk" aria-label="Goal unggulan">${nookGoalHtml(live)}</section>
-      <h2 class="sec-title">Goal Bersama <span class="h-ic" style="--c:#F8CFE0" aria-hidden="true"><i class="bi bi-people"></i></span> <button class="link-btn ms-auto" data-action="nav" data-page="goals" data-tab="bersama">Lihat semua</button></h2>
+      <h2 class="sec-title">Goal Bersama <span class="h-ic" style="--c:#CDEEDB;--ic:#1DB45A" aria-hidden="true"><i class="bi bi-people"></i></span> <button class="link-btn ms-auto" data-action="nav" data-page="goals" data-tab="bersama">Lihat semua</button></h2>
       ${shared.length ? `<div class="slider"><button type="button" class="slide-btn prev" data-slide="-1" aria-label="Geser ke kiri"><i class="bi bi-chevron-left"></i></button><div class="hscroll">${shared.map((g, i) => goalCard(g, { featured: i === 0 })).join('')}</div><button type="button" class="slide-btn next" data-slide="1" aria-label="Geser ke kanan"><i class="bi bi-chevron-right"></i></button></div>`
         : `<div class="card">${emptyHtml('bi-people', 'Belum ada goal bersama yang berjalan.', '<button class="btn btn-dark btn-sm" data-action="newGoal" data-jenis="Bersama">Buat goal bersama</button>')}</div>`}
       <div class="dash-two mt-2">
@@ -331,7 +331,7 @@ function renderGoals() {
     .map(([k, l]) => `<button role="tab" aria-selected="${u.goalTab === k}" class="${u.goalTab === k ? 'on' : ''}" style="--c:#D5F0F7" data-action="goalTab" data-tab="${k}">${esc(l)}<span class="bt-n">${count[k]}</span></button>`).join('');
   $('#page-goals').innerHTML = `
     <div class="page-head fin-head goals-head">
-      <div><p class="eyebrow">${count.semua} goal berjalan & selesai</p><h1>Goal Kami <span class="h-ic" style="--c:#D5F0F7" aria-hidden="true"><i class="bi bi-bullseye"></i></span></h1>${motto('goals')}</div>
+      <div><p class="eyebrow">${count.semua} goal berjalan & selesai</p><h1>Goal Kami <span class="h-ic" style="--c:#CDEEDB;--ic:#1DB45A" aria-hidden="true"><i class="bi bi-bullseye"></i></span></h1>${motto('goals')}</div>
       <div class="dash-right goals-right">
         <nav class="fin-secs hscroll goal-secs" aria-label="Kelompok goal">${[['semua', 'Semua'], ['saya', 'Milik Saya'], ['pasangan', p ? 'Milik ' + p.nama : 'Pasangan'], ['bersama', 'Bersama'], ['selesai', 'Selesai']].map(([k, l]) => `<button class="fin-sec-t ${u.goalTab === k ? 'on' : ''}" data-action="goalTab" data-tab="${k}" aria-pressed="${u.goalTab === k}">${esc(l)} <span class="n">${count[k]}</span></button>`).join('')}</nav>
         <button class="btn btn-dark btn-sm" data-action="newGoal"><i class="bi bi-plus-lg"></i> Goal baru</button>
@@ -533,7 +533,7 @@ function renderCelebrate() {
     S.users.map(x => `<button class="chip-btn ${u.celebUser === x.user_id ? 'on' : ''}" data-action="celebUser" data-id="${x.user_id}">${avatarHtml(x, 'xs')} ${esc(x.nama)}</button>`).join('');
   const icon = j => j === '100%' ? 'bi-trophy' : j === 'Milestone' ? 'bi-check2-circle' : /^Streak/.test(j) ? 'bi-fire' : 'bi-stars';
   $('#page-celebrate').innerHTML = `
-    <div class="page-head"><div><p class="eyebrow">${liveAch().length} momen tercatat</p><h1>Galeri Perayaan <span class="h-ic" style="--c:#FBEBB5" aria-hidden="true"><i class="bi bi-stars"></i></span></h1>${motto('celebrate')}</div></div>
+    <div class="page-head"><div><p class="eyebrow">${liveAch().length} momen tercatat</p><h1>Galeri Perayaan <span class="h-ic" style="--c:#F9EBCD;--ic:#E3A21A" aria-hidden="true"><i class="bi bi-stars"></i></span></h1>${motto('celebrate')}</div></div>
     <p class="tiny muted mb-2">Angka = berapa kali momen itu tercapai. Setiap goal dirayakan saat progresnya menyentuh 25%, 50%, 75% dan 100%; tugas yang dicentang dihitung sebagai Milestone.</p>
     <div class="badges">${badges}</div>
     <div class="chips mt-3">${chips}</div>
