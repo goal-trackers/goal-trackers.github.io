@@ -483,6 +483,17 @@ const activeCats = () => S.categories.filter(c => c.aktif !== 'Tidak').sort((a, 
 const goalPct = g => { const t = Number(g.nilai_target) || 0; return t > 0 ? Math.min(100, (Number(g.nilai_saat_ini) || 0) / t * 100) : 0; };
 const pctInt = g => Math.floor(goalPct(g) + 1e-9);
 const goalColor = g => g.warna || catById(g.kategori_id).warna;
+/** Versi tegas dari warna pastel kategori (untuk pil & header), selaras dengan warna menu cepat */
+const VIVID = { '#FFE1C7': '#E5793B', '#FBEBB5': '#D9A21B', '#CFF2D6': '#1DB45A', '#D5F0F7': '#2B8FD6', '#F8CFE0': '#D9508A', '#E8D3F5': '#8E4FC7', '#E2F4E8': '#2E9E6B', '#DCE8F6': '#2C7FA8', '#E6E8EE': '#6B6B6B', '#E6E2DB': '#6B6B6B', '#FDDCD8': '#D9534F' };
+function vividColor(c) {
+  c = String(c || '').toUpperCase(); if (VIVID[c]) return VIVID[c];
+  const m = /^#([0-9A-F]{6})$/.exec(c); if (!m) return '#6B6B6B';
+  let [r, g, b] = [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16) / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; let h = 0;
+  if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h = Math.round(h * 60 + 360) % 360;
+  return d < .04 ? '#6B6B6B' : `hsl(${h} 60% 48%)`;
+}
 const goalIcon = g => g.ikon || catById(g.kategori_id).ikon;
 const canEdit = g => g.jenis === 'Bersama' || (S.me && (g.pemilik_id === S.me.user_id || (S.me.peran === 'Admin' && g.visibilitas === 'Terlihat pasangan')));
 const canLog = g => canEdit(g) && g.status !== 'Arsip';

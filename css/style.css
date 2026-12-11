@@ -3312,3 +3312,13 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 }
 @media (min-width: 768px) { .timeline .tl-item { margin-bottom: 4px !important; padding: 8px 14px !important; } .timeline .tl-item + .tl-item { margin-top: 0 !important; } }
 @media (min-width: 768px) { .timeline { gap: 6px !important; } .timeline .tl-item { margin-bottom: 0 !important; } }
+/* Pil kartu & header rincian: warna tegas kategori (selaras warna menu), teks putih */
+:is(.iv-card, .rk2)[style*="--cv"] :is(.iv-pill, .rk2-meta > span), [data-theme="dark"] :is(.iv-card, .rk2)[style*="--cv"] :is(.iv-pill, .rk2-meta > span) { background: var(--cv) !important; color: #fff !important; }
+:is(.iv-card, .rk2)[style*="--cv"] :is(.iv-pill, .rk2-meta > span) *, [data-theme="dark"] :is(.iv-card, .rk2)[style*="--cv"] :is(.iv-pill, .rk2-meta > span) :is(b, small, *) { color: #fff !important; }
+#page-detail .card.hc > :first-child, [data-theme="dark"] #page-detail .card.hc > :first-child { background: var(--gc) !important; color: #fff !important; }
+#page-detail .card.hc > :first-child :is(h3, .hd-t, .hd-ic, i, b, span), [data-theme="dark"] #page-detail .card.hc > :first-child :is(h3, .hd-t, .hd-ic, i, b, span) { color: #fff !important; }
+#page-detail .card.hc > :first-child .muted { color: rgba(255,255,255,.8) !important; }
+.ln-detail[style*="--hv"] .card.ln-sched > h3:first-child, .ln-detail[style*="--hv"] .hr-card > .hr-h:first-child,
+[data-theme="dark"] .ln-detail[style*="--hv"] .card.ln-sched > h3:first-child, [data-theme="dark"] .ln-detail[style*="--hv"] .hr-card > .hr-h:first-child { background: var(--hv) !important; color: #fff !important; }
+.ln-detail[style*="--hv"] :is(.card.ln-sched > h3:first-child, .hr-card > .hr-h:first-child) :is(*, .muted) { color: #fff !important; }
+.ln-detail[style*="--hv"] :is(.card.ln-sched > h3:first-child, .hr-card > .hr-h:first-child) .muted { opacity: .85; }
