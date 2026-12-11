@@ -3357,3 +3357,16 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .set-tile[style*="--cv"] :is(b, h3, h4, p, small, span:not(.avatar):not(.avatar *), .muted, i) { color: #fff !important; }
 .set-tile[style*="--cv"] .set-tile-ic, .set-tile[style*="--cv"] .st-ic { background: rgba(255,255,255,.22) !important; }
 .set-tile[style*="--cv"] :is(.chip, .pill, .tpl-tag, .st-chips > *, .st-pill) { background: rgba(255,255,255,.22) !important; color: #fff !important; border-color: transparent !important; }
+/* Riwayat: pengeluaran merah, setoran hijau sama dengan ikonnya */
+.ln-no.out, [data-theme="dark"] .ln-no.out { background: #E5484D !important; }
+.ln-no.in, [data-theme="dark"] .ln-no.in { background: #1DB45A !important; }
+/* Header kotak di semua rincian: putih dengan garis pemisah */
+#page-detail .card.hc > :first-child, [data-theme="dark"] #page-detail .card.hc > :first-child,
+.ln-detail .card.ln-sched > h3:first-child, .ln-detail .hr-card > .hr-h:first-child,
+.ln-detail[style*="--hv"] .card.ln-sched > h3:first-child, .ln-detail[style*="--hv"] .hr-card > .hr-h:first-child,
+[data-theme="dark"] .ln-detail .card.ln-sched > h3:first-child, [data-theme="dark"] .ln-detail .hr-card > .hr-h:first-child,
+[data-theme="dark"] .ln-detail[style*="--hv"] .card.ln-sched > h3:first-child, [data-theme="dark"] .ln-detail[style*="--hv"] .hr-card > .hr-h:first-child { background: transparent !important; color: var(--text) !important; border-bottom: 1px solid var(--line, #EEEAE3) !important; }
+#page-detail .card.hc > :first-child :is(h3, .hd-t, .hd-ic, i, b, span), [data-theme="dark"] #page-detail .card.hc > :first-child :is(h3, .hd-t, .hd-ic, i, b, span),
+.ln-detail :is(.card.ln-sched > h3:first-child, .hr-card > .hr-h:first-child) :is(*, .muted), .ln-detail[style*="--hv"] :is(.card.ln-sched > h3:first-child, .hr-card > .hr-h:first-child) :is(*, .muted) { color: var(--text) !important; opacity: 1; }
+#page-detail .card.hc > :first-child .muted, .ln-detail :is(.card.ln-sched > h3:first-child, .hr-card > .hr-h:first-child) .muted, .ln-detail[style*="--hv"] :is(.card.ln-sched > h3:first-child, .hr-card > .hr-h:first-child) .muted { color: var(--muted) !important; }
+[data-theme="dark"] :is(#page-detail .card.hc > :first-child, .ln-detail .card.ln-sched > h3:first-child, .ln-detail .hr-card > .hr-h:first-child) { border-bottom-color: rgba(255,255,255,.1) !important; }
