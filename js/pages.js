@@ -534,7 +534,6 @@ function renderCelebrate() {
   const icon = j => j === '100%' ? 'bi-trophy' : j === 'Milestone' ? 'bi-check2-circle' : /^Streak/.test(j) ? 'bi-fire' : 'bi-stars';
   $('#page-celebrate').innerHTML = `
     <div class="page-head"><div><p class="eyebrow">${liveAch().length} momen tercatat</p><h1>Galeri Perayaan <span class="h-ic" style="--c:#FBEBB5" aria-hidden="true"><i class="bi bi-stars"></i></span></h1>${motto('celebrate')}</div></div>
-    <p class="tiny muted mb-2">Angka = berapa kali momen itu tercapai. Setiap goal dirayakan saat progresnya menyentuh 25%, 50%, 75% dan 100%; tugas yang dicentang dihitung sebagai Milestone.</p>
     <div class="badges">${badges}</div>
     <div class="chips mt-3">${chips}</div>
     ${list.length ? `<div class="timeline">${list.map(a => {
