@@ -366,9 +366,9 @@ try { const mo = new MutationObserver(() => syncThemeColor()); ['splash', 'view-
 let _render = null;
 const RENDER = () => _render || (_render = {
   dashboard: renderDashboard, goals: renderGoals, detail: renderDetail, finance: renderFinance,
-  celebrate: renderCelebrate, reports: renderReports, settings: renderSettings, notifications: renderNotifications
+  celebrate: renderCelebrate, reports: renderReports, settings: renderSettings, notifications: renderNotifications, info: () => renderFinInfo()
 });
-const NAV_GROUP = { detail: 'goals', celebrate: 'more', reports: 'more', settings: 'more', notifications: 'more' };
+const NAV_GROUP = { detail: 'goals', celebrate: 'more', reports: 'more', settings: 'more', notifications: 'more', info: 'more' };
 
 function navigateTo(page, opts = {}) {
   if (!RENDER()[page]) page = 'dashboard';

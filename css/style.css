@@ -3415,3 +3415,4 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .fin-info .fi-row .qa-ic { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; }
 .fin-info b { font-size: 14.5px; }
 .fin-info p { margin: 2px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.fin-info .fi-row.card { padding: 12px 14px !important; margin: 0 0 6px !important; border-top: 0 !important; border-radius: 18px !important; }

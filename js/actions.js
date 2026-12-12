@@ -311,7 +311,7 @@ const Actions = {
     openSheet('Lainnya', `<div class="menu-list qa-list">
       <button data-action="nav" data-page="celebrate"><span class="qa-ic" style="--c:#FBEBB5"><i class="bi bi-stars"></i></span> Galeri Perayaan</button>
       <button data-action="nav" data-page="reports"><span class="qa-ic" style="--c:#D5F0F7"><i class="bi bi-bar-chart-line"></i></span> Laporan</button>
-      <button data-action="finInfo"><span class="qa-ic" style="--c:#DCE8F6"><i class="bi bi-info-circle"></i></span> Info Finansial</button>
+      <button data-action="nav" data-page="info"><span class="qa-ic" style="--c:#DCE8F6"><i class="bi bi-info-circle"></i></span> Info Finansial</button>
       <button data-action="nav" data-page="notifications"><span class="qa-ic" style="--c:#FFE1C7"><i class="bi bi-bell"></i></span> Notifikasi ${unread ? `<span class="chip ms-auto" style="background:var(--mint)">${unread}</span>` : ''}</button>
       <button data-action="nav" data-page="settings"><span class="qa-ic" style="--c:#E8D3F5"><i class="bi bi-sliders"></i></span> Pengaturan</button>
       <button data-action="toggleTheme"><span class="qa-ic" style="--c:#E6E2DB"><i class="bi bi-circle-half"></i></span> Mode ${document.documentElement.getAttribute('data-theme') === 'dark' ? 'terang' : 'gelap'}</button>

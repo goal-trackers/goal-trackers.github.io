@@ -1706,6 +1706,8 @@ const FIN_INFO = [
   ['bi-credit-card', '#E8D3F5', 'Pinjaman', 'Cicilan yang dipotong otomatis dari gaji dihitung berdasarkan tanggal potong. Notifikasi muncul setiap kali cicilan terpotong.'],
   ['bi-gem', '#FBEBB5', 'Harta', 'Emas, perak, dinar, tanah, rumah, kendaraan & lainnya — ditaksir dengan harga buyback Antam, harga lokasi, atau penyusutan.']
 ];
-Object.assign(Actions, {
-  finInfo: () => { closeSheet && closeSheet(); setTimeout(() => openSheet('Info Finansial', `<div class="fin-info">${FIN_INFO.map(([ic, c, t, d]) => `<div class="fi-row"><span class="qa-ic" style="--c:${c}"><i class="bi ${ic}"></i></span><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>`), 60); }
-});
+function renderFinInfo() {
+  $('#page-info').innerHTML = `
+    <div class="page-head"><div><p class="eyebrow">Penjelasan tiap bagian</p><h1>Info Finansial <span class="h-ic" style="--c:#DCE8F6" aria-hidden="true"><i class="bi bi-info-circle"></i></span></h1></div></div>
+    <div class="fin-info" style="max-width:760px">${FIN_INFO.map(([ic, c, t, d]) => `<div class="fi-row card"><span class="qa-ic" style="--c:${c}"><i class="bi ${ic}"></i></span><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>`;
+}
