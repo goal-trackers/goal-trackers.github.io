@@ -3428,3 +3428,9 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 [data-theme="dark"] .nkd .nkd-chip:not([class*="s-"]), [data-theme="dark"] .ln-detail > .nkd-card .nkd-chip:not([class*="s-"]) { background: #F2F2F2 !important; color: #1B1B1B !important; }
 [data-theme="dark"] .nkd .nkd-chip:not([class*="s-"]) *, [data-theme="dark"] .ln-detail > .nkd-card .nkd-chip:not([class*="s-"]) * { color: #1B1B1B !important; }
 [data-theme="dark"] .nkd .nkd-kv > div, [data-theme="dark"] .ln-detail > .nkd-card .nkd-kv > div { background: #222 !important; border-color: #F2F2F2 !important; }
+/* Ringkasan harta di kartu: berjajar horizontal */
+@media (max-width: 767.98px) {
+  .fin-row:has(.hx-sum) { column-gap: 16px; }
+  .hx-sum .hx-tot { flex: 1 0 calc(100% - 70px); justify-content: flex-end; margin-left: auto !important; }
+  .hx-sum .hx-it { flex: 0 0 auto !important; }
+}
