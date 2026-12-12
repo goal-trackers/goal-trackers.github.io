@@ -3440,3 +3440,5 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .qa-list button.danger .qa-ic .bi { color: #D9534F !important; }
 /* Galeri Perayaan: tanpa garis & titik hijau di tepi kiri */
 .timeline { padding-left: 0 !important; } .timeline::before, .timeline .tl-item::before { display: none !important; }
+/* Kotak kurs & harga: sudut sama seperti kotak penerima kupon di Investasi */
+.kurs-pill { border-radius: 14px !important; padding: 10px 14px !important; }
