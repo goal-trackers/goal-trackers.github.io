@@ -3404,8 +3404,8 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   #page-celebrate .timeline .tl-item .tl-head .date { font-size: 11px; }
 }
 /* Rincian rekening: riwayat transaksi lebih rapat */
-.ln-detail[aria-label="Rincian rekening"] .ln-row { padding: 6px 0 !important; gap: 10px !important; min-height: 0 !important; }
-.ln-detail[aria-label="Rincian rekening"] .ln-no { width: 30px !important; height: 30px !important; flex: 0 0 30px !important; font-size: 13px !important; }
-.ln-detail[aria-label="Rincian rekening"] .ln-d { font-size: 13.5px !important; line-height: 1.25 !important; }
-.ln-detail[aria-label="Rincian rekening"] .ln-d small { font-size: 11.5px !important; margin-top: 1px; }
-.ln-detail[aria-label="Rincian rekening"] .ln-row > b { font-size: 14px !important; }
+:is(.ln-detail[aria-label="Rincian rekening"], .ln-detail[aria-label="Rincian investasi"]) .ln-row { padding: 6px 0 !important; gap: 10px !important; min-height: 0 !important; }
+:is(.ln-detail[aria-label="Rincian rekening"], .ln-detail[aria-label="Rincian investasi"]) .ln-no { width: 30px !important; height: 30px !important; flex: 0 0 30px !important; font-size: 13px !important; }
+:is(.ln-detail[aria-label="Rincian rekening"], .ln-detail[aria-label="Rincian investasi"]) .ln-d { font-size: 13.5px !important; line-height: 1.25 !important; }
+:is(.ln-detail[aria-label="Rincian rekening"], .ln-detail[aria-label="Rincian investasi"]) .ln-d small { font-size: 11.5px !important; margin-top: 1px; }
+:is(.ln-detail[aria-label="Rincian rekening"], .ln-detail[aria-label="Rincian investasi"]) .ln-row > b { font-size: 14px !important; }
