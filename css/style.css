@@ -3409,3 +3409,9 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 :is(.ln-detail[aria-label="Rincian rekening"], .ln-detail[aria-label="Rincian investasi"]) .ln-d { font-size: 13.5px !important; line-height: 1.25 !important; }
 :is(.ln-detail[aria-label="Rincian rekening"], .ln-detail[aria-label="Rincian investasi"]) .ln-d small { font-size: 11.5px !important; margin-top: 1px; }
 :is(.ln-detail[aria-label="Rincian rekening"], .ln-detail[aria-label="Rincian investasi"]) .ln-row > b { font-size: 14px !important; }
+/* Info Finansial (menu Lainnya) */
+.fin-info .fi-row { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line, #EEEAE3); }
+.fin-info .fi-row:first-child { border-top: 0; padding-top: 2px; }
+.fin-info .fi-row .qa-ic { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; }
+.fin-info b { font-size: 14.5px; }
+.fin-info p { margin: 2px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }

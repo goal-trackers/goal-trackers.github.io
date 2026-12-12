@@ -516,7 +516,7 @@ function finSavingsHtml(f) {
   const list = sortGoals(f.goals, 'tenggat');
   const cards = list.map(savingsCard);
   const cardArr = cards;
-  return `${finSumHead(`Total tabungan terkumpul ${fmtVal(f.saved, 'Rp')}`, `setoran bulan ini ${fmtVal(f.month, 'Rp')}`, 'Target tabungan & rencana keluarga — liburan, sekolah anak, dana darurat, dll. Masing-masing punya target dan tenggat.', '<button class="btn btn-dark btn-sm" data-action="newGoal" data-tipe="Finansial"><i class="bi bi-plus-lg"></i> Target tabungan lain</button>')}
+  return `${finSumHead(`Total tabungan terkumpul ${fmtVal(f.saved, 'Rp')}`, `setoran bulan ini ${fmtVal(f.month, 'Rp')}`, '', '<button class="btn btn-dark btn-sm" data-action="newGoal" data-tipe="Finansial"><i class="bi bi-plus-lg"></i> Target tabungan lain</button>')}
     ${list.length ? finLayout(cardArr, `<div class="glist">${list.map(rowItem).join('')}</div>`) : `<div class="card">${emptyHtml('bi-wallet2', 'Belum ada rencana tabungan. Klik “Target tabungan lain” di kanan atas untuk mulai.')}</div>`}
     <div class="card mt-3"><h3>Tren Tabungan 12 Bulan <span class="muted tiny">batang = setoran per bulan · garis = total terkumpul</span></h3><div class="chart-box"><canvas id="chFin" aria-label="Grafik tren tabungan per bulan" role="img"></canvas></div></div>`;
 }
@@ -582,7 +582,7 @@ const finSumHead = (main, extra, desc, btn = '') => `<div class="d-flex justify-
 function finRekHtml() {
   const list = rekList(), u = utamaGoal();
   const add = `<button class="btn btn-dark btn-sm" data-action="rekBaru"><i class="bi bi-plus-lg"></i> Tambah rekening</button>`;
-  const intro = `<p class="tiny muted mb-0" style="max-width:640px">Rekening bank, RDPU, RDPT, e-wallet, deposito & tabungan dolar. Bukan target — saldo terus bertambah. Satu rekening bisa dipilih sebagai penerima kupon investasi otomatis.</p>`;
+  const intro = '';
   if (!list.length) return `<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">${intro}${add}</div>
     <div class="card">${emptyHtml('bi-bank', 'Belum ada rekening. Tambahkan rekening bank, RDPU, e-wallet, deposito atau tabungan dolar.', add)}</div>`;
   const ym = today().slice(0, 7), ids = new Set(list.map(g => g.goal_id));
@@ -935,7 +935,7 @@ function finLoansHtml() {
     sub: `${esc(l.pemberi)} · ${fmtShort(i.c, 'Rp')}/bln · sisa ${fmtShort(i.sisaBayar, 'Rp')}`, pct: i.pct, right: i.k + '/' + i.n }); }).join('')}</div>`;
   const runL = S.loans.filter(l => l.status !== 'Lunas' && !loanInfo(l).done);
   return `${finSumHead(`Sisa cicilan ${fmtVal(runL.reduce((s, l) => s + loanInfo(l).sisaBayar, 0), 'Rp')}`, `${fmtVal(runL.reduce((s, l) => s + loanInfo(l).c, 0), 'Rp')}/bln`,
-      'Cicilan yang dipotong otomatis dari gaji dihitung berdasarkan tanggal potong. Notifikasi muncul setiap kali cicilan terpotong.',
+      '',
       '<button class="btn btn-dark btn-sm" data-action="newLoan"><i class="bi bi-plus-lg"></i> Tambah pinjaman</button>')}
     ${list.length ? finLayout(cards, rowsL) : `<div class="card">${emptyHtml('bi-credit-card', 'Belum ada pinjaman tercatat.', '<button class="btn btn-dark btn-sm" data-action="newLoan">Tambah pinjaman</button>')}</div>`}`;
 }
@@ -1697,3 +1697,15 @@ Object.assign(Forms, {
   const _rf = renderFinance; renderFinance = function () { const r = _rf.apply(this, arguments); mobileTools('finance'); return r; };
   const _rg = renderGoals; renderGoals = function () { const r = _rg.apply(this, arguments); mobileTools('goals'); return r; };
 })();
+
+/** Info Finansial: penjelasan tiap bagian (dipindah dari halaman Finansial ke menu Lainnya) */
+const FIN_INFO = [
+  ['bi-bank', '#E2F4E8', 'Rekening', 'Rekening bank, RDPU, RDPT, e-wallet, deposito & tabungan dolar. Bukan target — saldo terus bertambah. Satu rekening bisa dipilih sebagai penerima kupon investasi otomatis.'],
+  ['bi-wallet2', '#FFE1C7', 'Tabungan & Rencana', 'Target tabungan & rencana keluarga — liburan, sekolah anak, dana darurat, dll. Masing-masing punya target dan tenggat.'],
+  ['bi-graph-up-arrow', '#D5F0F7', 'Investasi', 'Catat SBN, Sukuk Ritel, ORI, ST, deposito, dll. Kupon bersih tiap bulan otomatis masuk ke rekening pilihan (diproses pukul 07.00 WITA pada tanggal kupon).'],
+  ['bi-credit-card', '#E8D3F5', 'Pinjaman', 'Cicilan yang dipotong otomatis dari gaji dihitung berdasarkan tanggal potong. Notifikasi muncul setiap kali cicilan terpotong.'],
+  ['bi-gem', '#FBEBB5', 'Harta', 'Emas, perak, dinar, tanah, rumah, kendaraan & lainnya — ditaksir dengan harga buyback Antam, harga lokasi, atau penyusutan.']
+];
+Object.assign(Actions, {
+  finInfo: () => { closeSheet && closeSheet(); setTimeout(() => openSheet('Info Finansial', `<div class="fin-info">${FIN_INFO.map(([ic, c, t, d]) => `<div class="fi-row"><span class="qa-ic" style="--c:${c}"><i class="bi ${ic}"></i></span><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>`), 60); }
+});

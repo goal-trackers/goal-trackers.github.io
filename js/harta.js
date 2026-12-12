@@ -292,7 +292,7 @@ function hartaTotalBlock() {
   const total = Object.keys(sum).reduce((s, k) => s + sum[k].nilai, 0);
   const hsub = ['Emas', 'Tanah'].filter(j => sum[j]).map(j => qtyText(sum[j].qty)).join(' · ');
   return `<div style="min-width:0"><div class="fw-bold fin-total">Taksiran total semua harta ${fmtVal(Math.round(total), 'Rp')}${hsub ? ` <span class="tiny muted fw-normal">· ${hsub}</span>` : ''}</div>
-    <p class="tiny muted mb-0" style="max-width:640px">Emas, perak, dinar, tanah, rumah, kendaraan & lainnya — ditaksir dengan harga buyback Antam, harga lokasi, atau penyusutan.</p></div>`;
+</div>`;
 }
 function hartaHeadNav() {
   return `<div class="harta-nav-wrap"><div class="harta-nav"><button class="btn btn-soft btn-sm" data-action="newHarta"><i class="bi bi-plus-lg"></i> Harta lain</button></div></div>`;
