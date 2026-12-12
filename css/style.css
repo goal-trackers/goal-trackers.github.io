@@ -3421,3 +3421,10 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .rek-hint :is(b, i:not(.bi-star-fill), a, button, .link-btn, span), [data-theme="dark"] .rek-hint :is(b, i:not(.bi-star-fill), a, button, .link-btn, span) { color: #fff !important; }
 .rek-hint .bi-star-fill { color: #FFD43B !important; }
 .fin-sub { margin-top: 2px; }
+/* Rincian: pil hitam + kotak putih bergaris hitam (pilihan no. 6) */
+.nkd .nkd-chip:not([class*="s-"]), .ln-detail > .nkd-card .nkd-chip:not([class*="s-"]), .nkd .nkd-tint .nkd-chip:not([class*="s-"]) { background: #1B1B1B !important; color: #fff !important; border: 0 !important; box-shadow: none !important; }
+.nkd .nkd-chip:not([class*="s-"]) *, .ln-detail > .nkd-card .nkd-chip:not([class*="s-"]) * { color: #fff !important; }
+.nkd .nkd-kv > div, .ln-detail > .nkd-card .nkd-kv > div, .nkd .nkd-tint .nkd-kv > div { background: #fff !important; border: 1.5px solid #1B1B1B !important; box-shadow: none !important; }
+[data-theme="dark"] .nkd .nkd-chip:not([class*="s-"]), [data-theme="dark"] .ln-detail > .nkd-card .nkd-chip:not([class*="s-"]) { background: #F2F2F2 !important; color: #1B1B1B !important; }
+[data-theme="dark"] .nkd .nkd-chip:not([class*="s-"]) *, [data-theme="dark"] .ln-detail > .nkd-card .nkd-chip:not([class*="s-"]) * { color: #1B1B1B !important; }
+[data-theme="dark"] .nkd .nkd-kv > div, [data-theme="dark"] .ln-detail > .nkd-card .nkd-kv > div { background: #222 !important; border-color: #F2F2F2 !important; }
