@@ -578,7 +578,7 @@ function alignHartaSummary() {
 window.addEventListener('resize', () => { if (S.ui && S.ui.page === 'finance' && S.ui.finTab === 'harta') alignHartaSummary(); });
 /** Ringkasan di atas tiap bagian Finansial: total besar + keterangan (gaya sama dengan Rekening) */
 const finSumHead = (main, extra, desc, btn = '') => `<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
-    <div style="min-width:0"><div class="fw-bold fin-total">${main}${extra ? ` <span class="tiny muted fw-normal">· ${extra}</span>` : ''}</div>${desc ? `<p class="tiny muted mb-0" style="max-width:640px">${desc}</p>` : ''}</div>${btn}</div>`;
+    <div style="min-width:0"><div class="fw-bold fin-total">${main}</div>${extra ? `<div class="tiny muted fin-sub">${extra.charAt(0).toUpperCase() + extra.slice(1)}</div>` : ''}${desc ? `<p class="tiny muted mb-0" style="max-width:640px">${desc}</p>` : ''}</div>${btn}</div>`;
 function finRekHtml() {
   const list = rekList(), u = utamaGoal();
   const add = `<button class="btn btn-dark btn-sm" data-action="rekBaru"><i class="bi bi-plus-lg"></i> Tambah rekening</button>`;
@@ -623,7 +623,7 @@ function finRekHtml() {
         ${canDelRek(g) ? `<button class="icon-btn sm" data-action="rekHapus" data-id="${g.goal_id}" title="Hapus" aria-label="Hapus ${esc(g.judul)}"><i class="bi bi-trash3"></i></button>` : ''}
       </div></div>`; }).join('');
   return `<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
-      <div><div class="fw-bold fin-total">Total saldo ${fmtVal(saldo, 'Rp')} <span class="tiny muted fw-normal">· kupon masuk bulan ini ${fmtVal(bulanIni, 'Rp')}</span></div>${intro}${list.some(isUsdRek) ? `<div class="mt-2">${kursInfoHtml()}</div>` : ''}</div>${add}</div>
+      <div><div class="fw-bold fin-total">Total saldo ${fmtVal(saldo, 'Rp')}</div><div class="tiny muted fin-sub">Kupon masuk bulan ini ${fmtVal(bulanIni, 'Rp')}</div>${intro}${list.some(isUsdRek) ? `<div class="mt-2">${kursInfoHtml()}</div>` : ''}</div>${add}</div>
     ${lain.length && u ? `<div class="price-box mb-3"><div><small class="muted">${lain.length} investasi aktif belum mengirim kupon ke rekening mana pun</small><b style="font-size:14px">${lain.map(a => esc(a.nama)).join(', ')}</b></div>
       <button class="btn btn-dark btn-sm" data-action="utamaArahkan"><i class="bi bi-arrow-down-circle"></i> Arahkan ke ${esc(u.judul)}</button></div>` : ''}
     ${finLayout(cards, `<div class="card"><div class="rek-list">${rows}</div></div>`)}`;

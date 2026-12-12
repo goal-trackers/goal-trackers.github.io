@@ -3416,3 +3416,8 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .fin-info b { font-size: 14.5px; }
 .fin-info p { margin: 2px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
 .fin-info .fi-row.card { padding: 12px 14px !important; margin: 0 0 6px !important; border-top: 0 !important; border-radius: 18px !important; }
+/* Info penerima kupon: hijau tegas, teks putih */
+.rek-hint, [data-theme="dark"] .rek-hint { background: #2E9E6B !important; color: #fff !important; border: 0 !important; }
+.rek-hint :is(b, i:not(.bi-star-fill), a, button, .link-btn, span), [data-theme="dark"] .rek-hint :is(b, i:not(.bi-star-fill), a, button, .link-btn, span) { color: #fff !important; }
+.rek-hint .bi-star-fill { color: #FFD43B !important; }
+.fin-sub { margin-top: 2px; }
