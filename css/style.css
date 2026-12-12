@@ -3451,3 +3451,9 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .lg2-d .log-thumb { margin-top: 6px; }
 .lg2-v { font-size: 14px; font-weight: 800; white-space: nowrap; }
 .log-item.lg2 .icon-btn.sm { width: 28px; height: 28px; min-height: 0; flex: none; }
+/* Semua riwayat: ikon tanpa bulatan, cukup ikon berwarna */
+.ln-no.in, .ln-no.out, .ln-row.paid .ln-no, [data-theme="dark"] .ln-no.in, [data-theme="dark"] .ln-no.out, [data-theme="dark"] .ln-row.paid .ln-no { background: transparent !important; font-size: 18px !important; }
+.ln-no.in, .ln-no.in i, [data-theme="dark"] .ln-no.in i { color: #1DB45A !important; }
+.ln-no.out, .ln-no.out i, [data-theme="dark"] .ln-no.out i { color: #E5484D !important; }
+.ln-row.paid .ln-no, .ln-row.paid .ln-no i, [data-theme="dark"] .ln-row.paid .ln-no i { color: #1DB45A !important; }
+.ln-no.in i, .ln-no.out i, .ln-row.paid .ln-no i { -webkit-text-stroke: .6px currentColor; }
