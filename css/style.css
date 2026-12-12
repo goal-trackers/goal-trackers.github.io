@@ -3442,3 +3442,12 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .timeline { padding-left: 0 !important; } .timeline::before, .timeline .tl-item::before { display: none !important; }
 /* Kotak kurs & harga: sudut sama seperti kotak penerima kupon di Investasi */
 .kurs-pill { border-radius: 14px !important; padding: 10px 14px !important; }
+/* Riwayat Progres goal: rapat seperti riwayat transaksi rekening */
+.log-item.lg2 { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.log-item.lg2 .ln-no { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; }
+.lg2-d { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+.lg2-d b { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lg2-d small { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.lg2-d .log-thumb { margin-top: 6px; }
+.lg2-v { font-size: 14px; font-weight: 800; white-space: nowrap; }
+.log-item.lg2 .icon-btn.sm { width: 28px; height: 28px; min-height: 0; flex: none; }

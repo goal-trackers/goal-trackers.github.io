@@ -431,11 +431,12 @@ function renderDetail() {
 
   const logHtml = logs.length ? logs.slice(0, 60).map(l => {
     const u = userById(l.user_id), n = Number(l.nilai_tambah);
-    return `<div class="log-item">${avatarHtml(u, 'sm')}
-      <div><div><span class="val ${n < 0 ? 'neg' : ''}">${n > 0 ? '+' : ''}${fmtVal(n, g.satuan)}</span> <span class="muted tiny">· ${esc(u.nama)} · ${fmtDate(l.tanggal)}</span></div>
-        ${l.catatan ? `<p>${esc(l.catatan)}</p>` : ''}
+    const up = n >= 0;
+    return `<div class="log-item lg2"><span class="ln-no ${up ? 'in' : 'out'}"><i class="bi bi-arrow-${up ? 'down-left' : 'up-right'}"></i></span>
+      <div class="lg2-d"><b>${esc(l.catatan || (up ? 'Setoran' : 'Penarikan'))}</b><small>${fmtDate(l.tanggal)} · ${esc(u.nama)}</small>
         ${l.foto_url ? `<img class="log-thumb" src="${esc(l.foto_url)}" alt="Foto progres" loading="lazy" data-action="previewPhoto" data-src="${esc(l.foto_url)}">` : ''}</div>
-      ${l.user_id === S.me.user_id && g.status !== 'Arsip' ? `<button class="icon-btn sm ghost" data-action="deleteLog" data-id="${l.log_id}" aria-label="Hapus catatan"><i class="bi bi-trash3"></i></button>` : '<span></span>'}
+      <b class="lg2-v" style="color:${up ? '#1DB45A' : '#E5484D'}">${up ? '+' : '−'}${g.satuan === 'Rp' ? fmtShort(Math.abs(n), 'Rp') : fmtVal(Math.abs(n), g.satuan)}</b>
+      ${l.user_id === S.me.user_id && g.status !== 'Arsip' ? `<button class="icon-btn sm ghost" data-action="deleteLog" data-id="${l.log_id}" aria-label="Hapus catatan"><i class="bi bi-trash3"></i></button>` : ''}
     </div>`;
   }).join('') : `<p class="muted tiny mb-0">${checklist ? 'Goal checklist dicatat lewat centang tugas di atas.' : 'Belum ada catatan progres.'}</p>`;
 
