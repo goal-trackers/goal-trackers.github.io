@@ -3434,3 +3434,7 @@ input::-ms-reveal, input::-ms-clear { display: none; }
   .hx-sum .hx-tot { flex: 1 0 calc(100% - 70px); justify-content: flex-end; margin-left: auto !important; }
   .hx-sum .hx-it { flex: 0 0 auto !important; }
 }
+/* Menu Tambah/Lainnya: ikon tanpa kotak, berwarna */
+.qa-list .qa-ic[style*="--cv"], [data-theme="dark"] .qa-list .qa-ic[style*="--cv"], .qa-list button.danger .qa-ic { background: transparent !important; width: 28px !important; height: 28px !important; font-size: 22px !important; }
+.qa-list .qa-ic[style*="--cv"] .bi, [data-theme="dark"] .qa-list .qa-ic[style*="--cv"] .bi { color: var(--cv) !important; }
+.qa-list button.danger .qa-ic .bi { color: #D9534F !important; }
