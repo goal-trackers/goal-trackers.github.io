@@ -217,8 +217,9 @@ function nookPinHtml() {
       <span class="pn-th" style="--c:${esc(goalColor(g))}">${goalPhoto(g) ? `<img src="${goalPhoto(g)}" alt="" decoding="async">` : `<i class="bi ${esc(goalIcon(g))}"></i>`}</span>
       <span class="pn-tx"><b>${esc(g.judul)}</b><small>${st === 'done' ? 'Selesai' : left >= 0 ? `Sisa ${left} hari` : `Lewat ${-left} hari`} · ${pctInt(g)}%</small><i class="pn-bar" style="--p:${Math.min(100, goalPct(g))}%"></i></span>
       ${canEdit(g) ? `<button class="pn-un" data-action="togglePinGoal" data-id="${g.goal_id}" aria-label="Lepas sematan ${esc(g.judul)}" title="Lepas sematan"><i class="bi bi-pin-angle-fill"></i></button>` : ''}</div>`; };
+  if (!pins.length) return '';
   return `<section class="nk-pin" aria-label="Goal disematkan"><h3><i class="bi bi-pin-angle"></i>Disematkan</h3>
-    ${pins.length ? pins.map(row).join('') : '<p class="pn-empty">Belum ada goal yang disematkan. Pilih <b>⋯ → Sematkan di Beranda</b> pada kartu goal.</p>'}</section>`;
+    ${pins.map(row).join('')}</section>`;
 }
 function nookHtml(live) {
   const act = nookGoals(live);
