@@ -3495,3 +3495,5 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .prep-body .tiny.muted { font-size: 11px !important; line-height: 1.25; margin-top: 1px; }
 .prep-chk { width: 22px !important; height: 22px !important; border-radius: 7px !important; font-size: 13px; }
 .prep-st { font-size: 10.5px !important; padding: 2px 8px !important; }
+/* Pelaksanaan: ukuran huruf sama dengan Persiapan */
+.exec-when { line-height: 1.3; } .exec-when b { font-size: 13.5px; font-weight: 700; } .exec-when .muted { font-size: 11px; }
