@@ -73,8 +73,8 @@ function pengeluaranCardHtml(g) {
   a.list.forEach(x => { byKat[x.kategori] = (byKat[x.kategori] || 0) + Number(x.jumlah); });
   const kats = Object.keys(byKat).sort((x, y) => byKat[y] - byKat[x]);
   const verdict = !a.pakai ? '' : lebih
-    ? `<div class="verdict bad"><i class="bi bi-exclamation-triangle"></i><span>${a.selesai && pkProfile(g) === 'liburan' ? 'Liburan selesai — ' : ''}pengeluaran <b>lebih ${fmtVal(-a.sisa, 'Rp')}</b> dari anggaran.</span></div>`
-    : `<div class="verdict good"><i class="bi bi-emoji-smile"></i><span>${a.selesai && pkProfile(g) === 'liburan' ? 'Liburan selesai — ' : 'Masih '}${a.selesai && pkProfile(g) === 'liburan' ? '<b>hemat ' + fmtVal(a.sisa, 'Rp') + '</b> dari anggaran 🎉' : 'tersisa <b>' + fmtVal(a.sisa, 'Rp') + '</b> dari anggaran.'}</span></div>`;
+    ? `<div class="verdict bad"><i class="bi bi-exclamation-triangle"></i><span>Pengeluaran <b>lebih ${fmtVal(-a.sisa, 'Rp')}</b> dari anggaran.</span></div>`
+    : `<div class="verdict good"><i class="bi bi-emoji-smile"></i><span>${a.selesai && pkProfile(g) === 'liburan' ? '' : 'Masih '}${a.selesai && pkProfile(g) === 'liburan' ? '<b>Hemat ' + fmtVal(a.sisa, 'Rp') + '</b> dari anggaran 🎉' : 'tersisa <b>' + fmtVal(a.sisa, 'Rp') + '</b> dari anggaran.'}</span></div>`;
   const rows = a.list.slice().sort((x, y) => String(y.tanggal).localeCompare(String(x.tanggal)) || String(y.dibuat_pada).localeCompare(String(x.dibuat_pada))).map(x => {
     const k = pkLook(x.kategori);
     return `<div class="exp-row">
