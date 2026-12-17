@@ -189,7 +189,7 @@ function nookCard(g) {
     const sub = `${valueText(g)}${targetText(g) ? ' dari ' + targetText(g) : ''}`;
     const plus = canLog(g) && st !== 'done' ? `<button class="nk-plus" data-action="${g.tipe_target === 'Checklist' ? 'addTask' : 'logProgress'}" data-id="${g.goal_id}" aria-label="Catat progres ${esc(g.judul)}"><i class="bi bi-plus-lg"></i></button>` : '';
     const chk = g.tipe_target === 'Checklist', ed = canEdit(g) && g.status !== 'Arsip';
-    const menu = cardMenuBtn(`<button data-action="openGoal" data-id="${g.goal_id}"><i class="bi bi-list-ul"></i> Rincian</button>${canLog(g) && !chk && st !== 'done' ? `<button data-action="logProgress" data-id="${g.goal_id}"><i class="bi bi-plus-circle"></i> Catat progres</button>` : ''}${chk && ed ? `<button data-action="addTask" data-id="${g.goal_id}"><i class="bi bi-list-check"></i> Tambah tugas</button>` : ''}${canEdit(g) ? `<button data-action="editGoal" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit</button>` : ''}`, g.judul);
+    const menu = cardMenuBtn(`<button data-action="openGoal" data-id="${g.goal_id}"><i class="bi bi-list-ul"></i> Rincian</button>${canLog(g) && !chk && st !== 'done' ? `<button data-action="logProgress" data-id="${g.goal_id}"><i class="bi bi-plus-circle"></i> Catat progres</button>` : ''}${chk && ed ? `<button data-action="addTask" data-id="${g.goal_id}"><i class="bi bi-list-check"></i> Tambah tugas</button>` : ''}${ed ? pinBtnHtml(g) : ''}${canEdit(g) ? `<button data-action="editGoal" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit</button>` : ''}`, g.judul);
     return `<article class="nk-card tap-card" data-action="openGoal" data-id="${g.goal_id}" role="button" tabindex="0" style="--c:${esc(goalColor(g))}" aria-label="Rincian ${esc(g.judul)}">
       <div class="nk-thumb${goalPhoto(g) ? ' has-ph' : ''}" style="--c:${esc(goalColor(g))}">${goalPhoto(g) ? `<img class="nk-ph-cover" src="${goalPhoto(g)}" alt="" decoding="async">` : `<i class="bi ${esc(goalIcon(g))}"></i>`}${g.jenis === 'Bersama' ? '<span class="nk-tag"><i class="bi bi-people"></i></span>' : ''}</div>
       <h4>${esc(g.judul)}</h4><p>${sub}</p><p class="${st === 'overdue' ? 'nk-late' : ''}">${st === 'done' ? 'Selesai' : left >= 0 ? `Sisa ${left} hari` : `Lewat ${-left} hari`}</p>
@@ -206,7 +206,19 @@ function nookGoalHtml(live) {
     ${fav ? `<div class="nk-hero" data-action="openGoal" data-id="${fav.goal_id}">
       <div class="nk-hero-tx"><span class="nk-eyebrow">Goal unggulan</span><h3>${esc(fav.judul)}</h3><p>Sudah ${pctInt(fav)}% · ${dayDiff(today(), fav.tenggat) >= 0 ? `sisa ${dayDiff(today(), fav.tenggat)} hari` : 'lewat tenggat'}</p>
       ${canLog(fav) ? `<button class="nk-cta" data-action="${fav.tipe_target === 'Checklist' ? 'addTask' : 'logProgress'}" data-id="${fav.goal_id}">${fav.tipe_target === 'Finansial' ? 'Setor sekarang' : 'Catat progres'} <span><i class="bi bi-arrow-up-right"></i></span></button>` : ''}</div>
-      <div class="nk-ring" style="--p:${fp}%"><span style="--c:${esc(goalColor(fav))}">${goalPhoto(fav) ? `<img class="nk-ph-cover" src="${goalPhoto(fav)}" alt="">` : `<i class="bi ${esc(goalIcon(fav))}"></i>`}</span></div></div>` : ''}`;
+      <div class="nk-ring" style="--p:${fp}%"><span style="--c:${esc(goalColor(fav))}">${goalPhoto(fav) ? `<img class="nk-ph-cover" src="${goalPhoto(fav)}" alt="">` : `<i class="bi ${esc(goalIcon(fav))}"></i>`}</span></div></div>` : ''}
+    ${nookPinHtml()}`;
+}
+/** Kotak "Disematkan" di bawah goal unggulan — goal dengan meta.pin */
+function nookPinHtml() {
+  const pins = S.goals.filter(g => g.status !== 'Arsip' && isPinned(g));
+  const row = g => { const st = goalState(g), left = dayDiff(today(), g.tenggat);
+    return `<div class="pn-row" data-action="openGoal" data-id="${g.goal_id}" role="button" tabindex="0">
+      <span class="pn-th" style="--c:${esc(goalColor(g))}">${goalPhoto(g) ? `<img src="${goalPhoto(g)}" alt="" decoding="async">` : `<i class="bi ${esc(goalIcon(g))}"></i>`}</span>
+      <span class="pn-tx"><b>${esc(g.judul)}</b><small>${st === 'done' ? 'Selesai' : left >= 0 ? `Sisa ${left} hari` : `Lewat ${-left} hari`} · ${pctInt(g)}%</small><i class="pn-bar" style="--p:${Math.min(100, goalPct(g))}%"></i></span>
+      ${canEdit(g) ? `<button class="pn-un" data-action="togglePinGoal" data-id="${g.goal_id}" aria-label="Lepas sematan ${esc(g.judul)}" title="Lepas sematan"><i class="bi bi-pin-angle-fill"></i></button>` : ''}</div>`; };
+  return `<section class="nk-pin" aria-label="Goal disematkan"><h3><i class="bi bi-pin-angle"></i>Disematkan</h3>
+    ${pins.length ? pins.map(row).join('') : '<p class="pn-empty">Belum ada goal yang disematkan. Pilih <b>⋯ → Sematkan di Beranda</b> pada kartu goal.</p>'}</section>`;
 }
 function nookHtml(live) {
   const act = nookGoals(live);

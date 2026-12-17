@@ -251,16 +251,28 @@ function openCategoryForm(id) {
 // AKSI (event delegation — satu listener untuk seluruh app)
 // ============================================================
 /** Isi menu ⋯ goal (dipakai menu pop-up di rincian goal & lembar opsi) */
+/* ═════════ Pin goal ke kotak "Disematkan" di Beranda — disimpan di meta.pin ═════════ */
+const isPinned = g => !!parseMeta(g.meta).pin;
+const pinBtnHtml = g => `<button data-action="togglePinGoal" data-id="${g.goal_id}"><i class="bi ${isPinned(g) ? 'bi-pin-angle-fill' : 'bi-pin-angle'}"></i> ${isPinned(g) ? 'Lepas sematan' : 'Sematkan di Beranda'}</button>`;
 function goalMenuItems(g) {
   const chk = g.tipe_target === 'Checklist', ed = canEdit(g) && g.status !== 'Arsip';
   return `
       ${chk && ed ? `<button data-action="addTask" data-id="${g.goal_id}"><i class="bi bi-list-check"></i> Tambah tugas</button>` : ''}
       ${ed && typeof bisaPengeluaran === 'function' && bisaPengeluaran(g) ? `<button data-action="newPengeluaran" data-id="${g.goal_id}"><i class="bi bi-receipt"></i> ${PKAT_INFO[pkProfile(g)].btn}</button>` : ''}
+      ${ed ? pinBtnHtml(g) : ''}
       ${canEdit(g) ? `<button data-action="editGoal" data-id="${g.goal_id}"><i class="bi bi-pencil"></i> Edit</button>` : ''}
       ${canEdit(g) ? `<button data-action="archiveGoal" data-id="${g.goal_id}"><i class="bi ${g.status === 'Arsip' ? 'bi-arrow-counterclockwise' : 'bi-archive'}"></i> ${g.status === 'Arsip' ? 'Pulihkan dari arsip' : 'Arsipkan'}</button>` : ''}
       ${canDelete(g) ? `<button class="danger" data-action="deleteGoal" data-id="${g.goal_id}"><i class="bi bi-trash3"></i> Hapus</button>` : '<p class="tiny muted mb-0 px-2">Hanya Admin yang bisa menghapus goal bersama.</p>'}`;
 }
 const Actions = {
+  togglePinGoal: d => {
+    const g = goalById(d.id); if (!g || !canEdit(g)) return;
+    const m = parseMeta(g.meta), on = !m.pin;
+    if (on) m.pin = true; else delete m.pin;
+    g.meta = Object.keys(m).length ? JSON.stringify(m) : ''; g.diubah_pada = nowIso();
+    saveSnapshot(); renderAll(); Outbox.push('saveGoal', goalSaveArgs_(g));
+    toast(on ? 'Goal disematkan di Beranda 📌' : 'Sematan dilepas');
+  },
   setSec: d => { S.ui.setSec = d.sec || ''; renderSettings(); window.scrollTo({ top: 0 }); },
   nkdLog: () => { const el = document.querySelector('#page-detail .dg-log'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
   nkFocusSearch: () => { const i = document.querySelector('#page-dashboard .nk-search input'); if (i) { i.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => i.focus(), 300); } },

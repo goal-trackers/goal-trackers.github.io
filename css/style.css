@@ -3499,3 +3499,19 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .exec-when { line-height: 1.3; } .exec-when b { font-size: 13.5px; font-weight: 700; } .exec-when .muted { font-size: 11px; }
 /* Tombol ⋯ di header kotak (mis. Pelaksanaan) sejajar dengan judul */
 .card.hc > h3 > .card-more { position: static !important; flex: none; width: 34px !important; height: 34px !important; font-size: 16px !important; background: var(--soft, #F2F0EC) !important; border: 0 !important; box-shadow: none !important; margin: -4px 0 !important; color: var(--text) !important; }
+/* Kotak "Disematkan" di bawah goal unggulan */
+.nk-pin { background: var(--card, #fff); border-radius: 22px; padding: 14px 16px 6px; margin-top: 12px; border: 1px solid var(--line, #ECEAE5); }
+.nk-pin h3 { font-size: 15px; font-weight: 700; margin: 0 0 6px; display: flex; align-items: center; gap: 7px; color: var(--text); }
+.nk-pin h3 .bi { color: #1DB45A; font-size: 15px; }
+.pn-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line, #ECEAE5); cursor: pointer; }
+.nk-pin h3 + .pn-row { border-top: 0; }
+.pn-th { flex: none; width: 42px; height: 42px; border-radius: 12px; overflow: hidden; display: grid; place-items: center; background: var(--c); color: #1B1B1B; font-size: 18px; }
+.pn-th img { width: 100%; height: 100%; object-fit: cover; }
+.pn-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.pn-tx b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pn-tx small { font-size: 11.5px; color: var(--muted); }
+.pn-bar { display: block; height: 5px; border-radius: 99px; background: var(--soft, #F2F0EC); overflow: hidden; position: relative; }
+.pn-bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: #1DB45A; border-radius: inherit; }
+.pn-un { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: #1DB45A; font-size: 16px; display: grid; place-items: center; }
+.pn-un:hover { background: var(--soft, #F2F0EC); }
+.pn-empty { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
