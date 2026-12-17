@@ -1632,6 +1632,7 @@ new MutationObserver(() => itinTabsSync_()).observe(document.body, { childList: 
 /* ═════════ Persiapan perjalanan (tiket, hotel, rental) — tugas bercentang, disimpan di meta.prep ═════════ */
 const PREP_JENIS = [['pesawat', 'Tiket pesawat', 'bi-airplane', 'Sudah dibeli'], ['kereta', 'Tiket kereta/bus', 'bi-train-front', 'Sudah dibeli'], ['travel', 'Mobil travel', 'bi-car-front-fill', 'Sudah dibooking'], ['hotel', 'Hotel', 'bi-building', 'Sudah dibooking'], ['mobil', 'Rental mobil', 'bi-car-front', 'Sudah dibooking'], ['lain', 'Lainnya', 'bi-check2-square', 'Sudah beres']];
 const prepOf = g => { const a = parseMeta(g.meta).prep; return Array.isArray(a) ? a : []; };
+const PREP_C = { pesawat: '#2B8FD6', kereta: '#8E4FC7', travel: '#E5793B', hotel: '#D9A21B', mobil: '#2E9E6B', lain: '#6B6B6B' };
 const prepKind = k => PREP_JENIS.find(x => x[0] === k) || PREP_JENIS[PREP_JENIS.length - 1];
 function prepSave_(g, list) {
   const m = parseMeta(g.meta); if (list.length) m.prep = list; else delete m.prep;
@@ -1658,7 +1659,7 @@ function prepCardHtml(g) {
       return `<li class="${p.ok ? 'done' : ''}">
         <button class="prep-chk" ${ed ? `data-action="prepToggle" data-id="${g.goal_id}" data-i="${i}"` : 'disabled'} aria-pressed="${!!p.ok}" aria-label="${p.ok ? 'Tandai belum' : 'Tandai sudah'}"><i class="bi bi-check-lg"></i></button>
         <div class="prep-body" ${ed ? `data-action="prepEdit" data-id="${g.goal_id}" data-i="${i}" role="button" tabindex="0"` : ''}>
-          <div class="prep-t"><i class="bi ${k[2]}"></i><b>${esc(p.n || k[1])}</b>${p.r ? `<span class="muted"> · ${esc(p.r)}</span>` : ''}</div>
+          <div class="prep-t"><i class="bi ${k[2]}" style="color:${PREP_C[k[0]] || '#6B6B6B'}"></i><b>${esc(p.n || k[1])}</b>${p.r ? `<span class="muted"> · ${esc(p.r)}</span>` : ''}</div>
           ${prepWhen_(p) ? `<div class="tiny muted">${esc(prepWhen_(p))}</div>` : ''}
         </div>
         <span class="prep-st ${p.ok ? 'ok' : ''}">${p.ok ? k[3] : 'Belum'}</span>
