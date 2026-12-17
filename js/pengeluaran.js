@@ -92,7 +92,7 @@ function pengeluaranCardHtml(g) {
     </div>
     <div class="mt-3"></div>
     ${kats.length ? expDonutHtml(kats, byKat, a.pakai) : ''}
-    <div class="mt-3">${verdict}</div>
+
     ${rows ? `<button class="exp-toggle mt-3 ${(S.ui.expOpen || {})[g.goal_id] ? 'open' : ''}" data-action="expToggle" data-id="${g.goal_id}" aria-expanded="${(S.ui.expOpen || {})[g.goal_id] ? 'true' : 'false'}"><span>${(S.ui.expOpen || {})[g.goal_id] ? 'Sembunyikan rincian' : 'Lihat rincian'} <span class="muted">(${a.list.length} catatan)</span></span><i class="bi bi-chevron-down"></i></button>
     <div class="exp-list mt-2" ${(S.ui.expOpen || {})[g.goal_id] ? '' : 'hidden'}>${rows}</div>` : `<p class="tiny muted mt-3 mb-0">${pkProfile(g) === 'pendidikan' ? 'Belum ada pembayaran. Catat uang semester, les, ngaji, buku, dll. supaya terlihat sisa dananya.' : pkProfile(g) === 'liburan' ? 'Belum ada pengeluaran. Catat tiket, hotel, makan, oleh-oleh, dll. supaya setelah liburan terlihat hemat atau lebih.' : 'Belum ada catatan. Catat setiap pemakaian dana supaya terlihat sisanya.'}</p>`}
   </div>`;
