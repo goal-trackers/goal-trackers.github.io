@@ -1547,7 +1547,10 @@ function itinDate_(g, i) { if (!g.tgl_pelaksanaan) return ''; const d = new Date
 function isLiburan_(g) { const c = catById(g.kategori_id) || {}; return g.kategori_id === 'cat-liburan' || /liburan|wisata|travel/i.test(c.nama || '') || g.template === 'liburan'; }
 function itinCardHtml(g) {
   const days = itinOf(g), ed = canEdit(g);
-  let sel = S.ui.itinSel && S.ui.itinSel.g === g.goal_id ? S.ui.itinSel.i : 0; if (sel >= days.length) sel = Math.max(0, days.length - 1);
+  // Tanpa pilihan manual: otomatis ke hari yang sedang berjalan (bila hari ini dalam rentang itinerary)
+  const run = g.tgl_pelaksanaan ? dayDiff(g.tgl_pelaksanaan, today()) : -1;
+  let sel = S.ui.itinSel && S.ui.itinSel.g === g.goal_id ? S.ui.itinSel.i : (run >= 0 && run < days.length ? run : 0); if (sel >= days.length) sel = Math.max(0, days.length - 1);
+  setTimeout(() => { const t = document.querySelector('.itin-tab.on'), r = t && t.parentElement; if (r && r.scrollWidth > r.clientWidth) r.scrollLeft = Math.max(0, t.offsetLeft - r.offsetLeft - 48); }, 0);
   const d = days[sel], c = ITIN_C[sel % ITIN_C.length];
   const tabs = days.map((x, i) => `<button class="itin-tab ${i === sel ? 'on' : ''}" style="--c:${ITIN_C[i % ITIN_C.length]}" data-action="itinSel" data-id="${g.goal_id}" data-i="${i}"><b>Hari ${i + 1}</b>${itinDate_(g, i) ? `<small>${esc(itinDate_(g, i))}</small>` : ''}</button>`).join('')
     + (ed ? `<button class="itin-tab add" data-action="itinAddDay" data-id="${g.goal_id}" title="Tambah hari" aria-label="Tambah hari"><i class="bi bi-plus-lg"></i></button>` : '');

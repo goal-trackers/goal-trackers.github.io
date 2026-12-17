@@ -268,7 +268,7 @@ const Actions = {
   dashGo: d => { S.ui.goalStatus = d.status; S.ui.goalTab = 'semua'; S.ui.goalCat = ''; S.ui.goalQuery = ''; navigateTo('goals'); },
   nav: d => { if (d.page === 'goals' && d.tab) { S.ui.goalTab = d.tab; S.ui.goalStatus = 'aktif'; } if (d.page === 'settings') S.ui.setSec = ''; if (d.page === 'finance') S.ui.finTab = d.tab || 'rekening'; navigateTo(d.page); },
   back: () => goBack(),
-  openGoal: d => { if (d.id) navigateTo('detail', { detailId: d.id }); },
+  openGoal: d => { S.ui.itinSel = null; if (d.id) navigateTo('detail', { detailId: d.id }); },
   newGoal: d => openGoalForm(null, { jenis: d.jenis, tipe: d.tipe, tpl: d.tpl }),
   editGoal: d => { const g = goalById(d.id); if (g) openGoalForm(g); },
   logProgress: d => { openProgressForm(d.id, d.tipe); if (d.arah === '-1') { const r = document.querySelector('#sheet input[name=arah][value="-1"]'); if (r) r.checked = true; } },
