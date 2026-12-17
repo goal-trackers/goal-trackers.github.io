@@ -57,6 +57,15 @@ function anggaranBarHtml(g) {
   const a = anggaranInfo(g), lebih = a.sisa < 0;
   return `<div class="hero-budget"><div class="exp-bar" role="img" aria-label="Terpakai ${Math.round(a.pct)}% dari anggaran"><span style="width:${Math.min(100, a.pct)}%;background:${lebih ? 'var(--red-ink)' : a.pct > 85 ? '#E8A33B' : 'var(--green)'}"></span></div><div class="hb-lbl"><b>${fmtN(Math.round(a.pct))}% anggaran terpakai</b><span>${fmtShort(a.pakai, 'Rp')} dari ${fmtShort(a.anggaran, 'Rp')} · ${lebih ? 'lebih' : 'sisa'} <b style="color:${lebih ? 'var(--red-ink)' : 'var(--green-ink,#1B7F3A)'}">${fmtShort(Math.abs(a.sisa), 'Rp')}</b></span></div></div>`;
 }
+/** Donat komposisi pengeluaran per kategori + keterangan (warna tegas kategori) */
+function expDonutHtml(kats, byKat, total) {
+  let acc = 0;
+  const seg = kats.map(k => { const c = vividColor(pkLook(k).c), a0 = acc; acc += total ? byKat[k] / total * 100 : 0; return `${c} ${a0.toFixed(2)}% ${acc.toFixed(2)}%`; }).join(', ');
+  return `<div class="exp-donut-wrap">
+    <div class="exp-donut" style="background:conic-gradient(${seg})" role="img" aria-label="Komposisi pengeluaran per kategori"><div><b>${fmtShort(total, 'Rp').replace(/^Rp\s*/, '')}</b><span>terpakai</span></div></div>
+    <ul class="exp-legend">${kats.map(k => `<li><i style="background:${vividColor(pkLook(k).c)}"></i><span>${esc(k)}</span><b>${fmtShort(byKat[k], 'Rp').replace(/^Rp\s*/, '')}</b><small>${total ? Math.round(byKat[k] / total * 100) : 0}%</small></li>`).join('')}</ul>
+  </div>`;
+}
 function pengeluaranCardHtml(g) {
   if (!punyaPengeluaran(g)) return '';
   const a = anggaranInfo(g), lebih = a.sisa < 0;
@@ -82,8 +91,8 @@ function pengeluaranCardHtml(g) {
 
     </div>
     <div class="mt-3"></div>
-    ${verdict}
-    ${kats.length ? `<div class="exp-kats mt-3">${kats.map(k => `<span class="chip tint" style="--c:${pkLook(k).c}">${pkLook(k).e} ${esc(k)} · <b>${fmtShort(byKat[k], 'Rp')}</b></span>`).join('')}</div>` : ''}
+    ${kats.length ? expDonutHtml(kats, byKat, a.pakai) : ''}
+    <div class="mt-3">${verdict}</div>
     ${rows ? `<button class="exp-toggle mt-3 ${(S.ui.expOpen || {})[g.goal_id] ? 'open' : ''}" data-action="expToggle" data-id="${g.goal_id}" aria-expanded="${(S.ui.expOpen || {})[g.goal_id] ? 'true' : 'false'}"><span>${(S.ui.expOpen || {})[g.goal_id] ? 'Sembunyikan rincian' : 'Lihat rincian'} <span class="muted">(${a.list.length} catatan)</span></span><i class="bi bi-chevron-down"></i></button>
     <div class="exp-list mt-2" ${(S.ui.expOpen || {})[g.goal_id] ? '' : 'hidden'}>${rows}</div>` : `<p class="tiny muted mt-3 mb-0">${pkProfile(g) === 'pendidikan' ? 'Belum ada pembayaran. Catat uang semester, les, ngaji, buku, dll. supaya terlihat sisa dananya.' : pkProfile(g) === 'liburan' ? 'Belum ada pengeluaran. Catat tiket, hotel, makan, oleh-oleh, dll. supaya setelah liburan terlihat hemat atau lebih.' : 'Belum ada catatan. Catat setiap pemakaian dana supaya terlihat sisanya.'}</p>`}
   </div>`;

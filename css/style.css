@@ -3473,3 +3473,17 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 [data-theme="dark"] .exp-row { border-bottom-color: rgba(255,255,255,.08); }
 /* Itinerary: ikon kegiatan tanpa bulatan, berwarna sesuai jenis */
 #page-detail .itin-panel .itin-ic, [data-theme="dark"] #page-detail .itin-panel .itin-ic, .itin-ic { background: transparent !important; font-size: 18px !important; }
+/* Catatan Pengeluaran: donat + keterangan */
+.exp-donut-wrap { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+.exp-donut { width: 116px; height: 116px; flex: none; border-radius: 50%; display: grid; place-items: center; }
+.exp-donut > div { width: 78px; height: 78px; border-radius: 50%; background: var(--card, #fff); display: grid; place-content: center; text-align: center; line-height: 1.15; }
+.exp-donut b { font-size: 15px; font-weight: 800; }
+.exp-donut span { font-size: 11px; color: var(--muted); }
+.exp-legend { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; display: grid; gap: 6px; }
+.exp-legend li { display: flex; align-items: center; gap: 7px; font-size: 12.5px; }
+.exp-legend i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.exp-legend span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.exp-legend b { font-weight: 800; white-space: nowrap; }
+.exp-legend small { width: 30px; text-align: right; color: var(--muted); font-size: 11px; }
+[data-theme="dark"] .exp-donut > div { background: #222; }
+.exp-donut-wrap { gap: 12px; } .exp-donut { width: 104px; height: 104px; } .exp-donut > div { width: 70px; height: 70px; } .exp-legend small { width: 28px; }
