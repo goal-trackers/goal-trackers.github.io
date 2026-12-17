@@ -1560,7 +1560,7 @@ function itinCardHtml(g) {
       <div class="itin-ph"><div class="itin-pt"><b>${d.t ? esc(d.t) : 'Hari ' + (sel + 1)}</b>${itinDate_(g, sel) ? `<span>${esc(itinDate_(g, sel))}</span>` : ''}</div>
         ${ed ? `<button class="card-more itin-more" data-action="cardMenu" aria-label="Opsi hari ${sel + 1}"><i class="bi bi-three-dots"></i></button><template class="cm-items"><button data-action="itinDay" data-id="${g.goal_id}" data-i="${sel}"><i class="bi bi-pencil"></i> Ubah judul hari</button><button class="danger" data-action="itinDelDay" data-id="${g.goal_id}" data-i="${sel}"><i class="bi bi-trash3"></i> Hapus hari</button></template>` : ''}</div>
       <ul class="itin-list">${acts.map(({ a, idx }) => { const k = ITIN_JENIS.find(x => x[0] === a.k) || ITIN_JENIS[ITIN_JENIS.length - 1];
-        return `<li ${ed ? `data-action="itinAct" data-id="${g.goal_id}" data-i="${sel}" data-x="${idx}" title="Ubah"` : ''}><span class="itin-j">${esc(a.j || '–')}</span><span class="itin-ic"><i class="bi ${k[2]}"></i></span>
+        return `<li ${ed ? `data-action="itinAct" data-id="${g.goal_id}" data-i="${sel}" data-x="${idx}" title="Ubah"` : ''}><span class="itin-j">${esc(a.j || '–')}</span><span class="itin-ic"><i class="bi ${k[2]}" style="color:${ITIN_IC_C[k[0]] || '#6B6B6B'}"></i></span>
           <span class="itin-n"><b>${esc(a.n)}</b>${a.l ? `<small> · ${esc(a.l)}</small>` : ''}${a.c ? `<small class="d-block">${esc(a.c)}</small>` : ''}</span></li>`; }).join('') || '<li class="itin-empty">Belum ada kegiatan.</li>'}</ul>
       ${ed ? `<button class="itin-add" data-action="itinAct" data-id="${g.goal_id}" data-i="${sel}"><i class="bi bi-plus-lg"></i> Kegiatan</button>` : ''}</div>`;
   })() : '';
@@ -1632,7 +1632,9 @@ new MutationObserver(() => itinTabsSync_()).observe(document.body, { childList: 
 /* ═════════ Persiapan perjalanan (tiket, hotel, rental) — tugas bercentang, disimpan di meta.prep ═════════ */
 const PREP_JENIS = [['pesawat', 'Tiket pesawat', 'bi-airplane', 'Sudah dibeli'], ['kereta', 'Tiket kereta/bus', 'bi-train-front', 'Sudah dibeli'], ['travel', 'Mobil travel', 'bi-car-front-fill', 'Sudah dibooking'], ['hotel', 'Hotel', 'bi-building', 'Sudah dibooking'], ['mobil', 'Rental mobil', 'bi-car-front', 'Sudah dibooking'], ['lain', 'Lainnya', 'bi-check2-square', 'Sudah beres']];
 const prepOf = g => { const a = parseMeta(g.meta).prep; return Array.isArray(a) ? a : []; };
-const PREP_C = { pesawat: '#2B8FD6', kereta: '#8E4FC7', travel: '#E5793B', hotel: '#D9A21B', mobil: '#2E9E6B', lain: '#6B6B6B' };
+// Warna ikon mengikuti kategori Catatan Pengeluaran (Transportasi biru, Penginapan ungu, Makan oranye, Tiket & wisata hijau, Belanja emas, Lainnya abu)
+const PREP_C = { pesawat: '#2B8FD6', kereta: '#2B8FD6', travel: '#2B8FD6', hotel: '#8E4FC7', mobil: '#2B8FD6', lain: '#6B6B6B' };
+const ITIN_IC_C = { wisata: '#1DB45A', makan: '#E5793B', transport: '#2B8FD6', mobil: '#2B8FD6', inap: '#8E4FC7', belanja: '#D9A21B', lain: '#6B6B6B' };
 const prepKind = k => PREP_JENIS.find(x => x[0] === k) || PREP_JENIS[PREP_JENIS.length - 1];
 function prepSave_(g, list) {
   const m = parseMeta(g.meta); if (list.length) m.prep = list; else delete m.prep;

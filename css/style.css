@@ -3471,3 +3471,5 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .exp-row:last-child { border-bottom: 0; }
 .exp-list { gap: 0 !important; }
 [data-theme="dark"] .exp-row { border-bottom-color: rgba(255,255,255,.08); }
+/* Itinerary: ikon kegiatan tanpa bulatan, berwarna sesuai jenis */
+#page-detail .itin-panel .itin-ic, [data-theme="dark"] #page-detail .itin-panel .itin-ic, .itin-ic { background: transparent !important; font-size: 18px !important; }
