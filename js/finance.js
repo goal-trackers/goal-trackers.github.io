@@ -852,7 +852,7 @@ function loanDetailHtml(l) {
   </section>`;
 }
 function loanBebasDetailHtml(l, i, J) {
-  const rows = i.pays.map(x => { const r = goalById(x.goal_id); return `<div class="ln-row paid"><span class="ln-no in"><i class="bi bi-arrow-down-left"></i></span><span class="ln-d">${fmtDate(x.tanggal)}<small>${x.cat !== undefined ? 'Pembayaran' : 'ke ' + esc(r ? r.judul : 'rekening')}${String(x.catatan).includes(' · ') ? ' · ' + esc(String(x.catatan).split(' · ').slice(1).join(' · ')) : ''}</small></span><b class="text-success">+${fmtShort(x.nilai_tambah, 'Rp')}</b>${x.cat !== undefined ? `<button class="icon-btn sm ghost" data-action="plCatDel" data-id="${l.pinjaman_id}" data-i="${x.cat}" aria-label="Hapus pembayaran"><i class="bi bi-trash3"></i></button>` : x.user_id === S.me.user_id ? `<button class="icon-btn sm ghost" data-action="deleteLog" data-id="${x.log_id}" aria-label="Hapus pembayaran"><i class="bi bi-trash3"></i></button>` : ''}</div>`; }).join('');
+  const rows = i.pays.map(x => { const r = goalById(x.goal_id); return `<div class="ln-row paid"><span class="ln-no in"><i class="bi bi-arrow-down-left"></i></span><span class="ln-d">${fmtDate(x.tanggal)}<small>${x.cat !== undefined ? 'Pembayaran' : 'ke ' + esc(r ? r.judul : 'rekening')}${String(x.catatan).includes(' · ') ? ' · ' + esc(String(x.catatan).split(' · ').slice(1).join(' · ')) : ''}</small></span><b class="text-success">+${fmtShort(x.nilai_tambah, 'Rp')}</b>${x.cat !== undefined ? `<button class="icon-btn sm ghost" data-action="loanBayar" data-id="${l.pinjaman_id}" data-i="${x.cat}" aria-label="Edit pembayaran"><i class="bi bi-pencil"></i></button><button class="icon-btn sm ghost" data-action="plCatDel" data-id="${l.pinjaman_id}" data-i="${x.cat}" aria-label="Hapus pembayaran"><i class="bi bi-trash3"></i></button>` : x.user_id === S.me.user_id ? `<button class="icon-btn sm ghost" data-action="deleteLog" data-id="${x.log_id}" aria-label="Hapus pembayaran"><i class="bi bi-trash3"></i></button>` : ''}</div>`; }).join('');
   return `<section class="nkd ln-detail" style="--hc:${J.c};--hv:${J.v}" aria-label="Rincian piutang">
     <div class="nkd-top"><button class="nkd-ib" data-action="loanClose" aria-label="Kembali"><i class="bi bi-arrow-left"></i></button>
       <div class="nkd-tt"><b>Rincian piutang</b><span>${esc(l.pemberi)} · ${esc(ownerName(l.pemilik_id))}</span></div>
@@ -869,15 +869,15 @@ function loanBebasDetailHtml(l, i, J) {
     <div class="card mt-3 ln-sched"><h3>Riwayat pembayaran <span class="muted tiny">${i.n} kali</span></h3>${rows || '<p class="muted tiny mb-0">Belum ada pembayaran. Ketuk <b>Catat pembayaran</b> setiap kali menerima uang.</p>'}</div>
   </section>`;
 }
-function openLoanBayar(id) {
+function openLoanBayar(id, idx) {
   const l = S.loans.find(x => x.pinjaman_id === id); if (!l) return;
-  const i = loanInfo(l);
-  openSheet('Catat Pembayaran Piutang', `<form data-form="loanBayar" novalidate>
-    <input type="hidden" name="pinjaman_id" value="${esc(id)}">
+  const i = loanInfo(l), ed = idx !== undefined && idx !== '' ? plCatGet(l)[Number(idx)] : null;
+  openSheet(ed ? 'Edit Pembayaran Piutang' : 'Catat Pembayaran Piutang', `<form data-form="loanBayar" novalidate>
+    <input type="hidden" name="pinjaman_id" value="${esc(id)}"><input type="hidden" name="idx" value="${ed ? Number(idx) : ''}">
     <p class="muted tiny">${esc(l.nama)} · sisa ${fmtVal(i.sisaBayar, 'Rp')}</p>
     <div class="grid-2">
-      <label class="field"><span>Jumlah diterima (Rp)</span><input name="jumlah" inputmode="numeric" data-money placeholder="${fmtN(Math.min(i.sisaBayar, 1000000))}" required><em class="field-err"></em></label>
-      <label class="field"><span>Tanggal</span><input type="date" name="tanggal" value="${today()}"></label>
+      <label class="field"><span>Jumlah diterima (Rp)</span><input name="jumlah" inputmode="numeric" data-money placeholder="${fmtN(Math.min(i.sisaBayar, 1000000))}" value="${ed ? fmtN(ed.nilai_tambah) : ''}" required><em class="field-err"></em></label>
+      <label class="field"><span>Tanggal</span><input type="date" name="tanggal" value="${ed ? ed.tanggal : today()}"></label>
     </div>
     <div class="sheet-foot"><button type="button" class="btn btn-soft" data-action="closeSheet">Batal</button><button class="btn btn-dark" type="submit">Simpan</button></div>
   </form>`);
@@ -888,11 +888,13 @@ Object.assign(Forms, {
     const n = parseNum(f.jumlah.value, true), fd = f.jumlah.closest('.field');
     if (!(n > 0)) { fd.classList.add('invalid'); fd.querySelector('.field-err').textContent = 'Isi jumlah yang diterima.'; return; }
     if (!g) {
-      const arr = plCatGet(l).concat({ tanggal: f.tanggal.value || today(), nilai_tambah: n });
+      const arr = plCatGet(l), rec = { tanggal: f.tanggal.value || today(), nilai_tambah: n }, ei = f.idx.value;
+      if (ei !== '' && arr[Number(ei)]) arr[Number(ei)] = rec; else arr.push(rec);
       const old = l.catatan; plCatSet(l, arr);
       if (l.catatan.length > 300) { l.catatan = old; fd.classList.add('invalid'); fd.querySelector('.field-err').textContent = 'Ruang penyimpanan pembayaran piutang ini sudah penuh.'; return; }
+      if (l.status === 'Lunas') l.status = 'Berjalan';
       const i = loanInfo(l); if (i.done) l.status = 'Lunas'; l.diubah_pada = nowIso();
-      saveSnapshot(); closeSheet(); renderAll(); toast(i.done ? 'Piutang lunas 🎉' : `+${fmtShort(n, 'Rp')} diterima · sisa ${fmtShort(i.sisaBayar, 'Rp')}`);
+      saveSnapshot(); closeSheet(); renderAll(); toast(i.done ? 'Piutang lunas 🎉' : ei !== '' ? `Pembayaran diperbarui · sisa ${fmtShort(i.sisaBayar, 'Rp')}` : `+${fmtShort(n, 'Rp')} diterima · sisa ${fmtShort(i.sisaBayar, 'Rp')}`);
       Outbox.push('saveLoan', [l]); return;
     }
     const t = f.tanggal.value || today(), cat = `Terima piutang ${l.nama}${f.catatan.value.trim() ? ' · ' + f.catatan.value.trim() : ''}`.slice(0, 300);
@@ -904,7 +906,7 @@ Object.assign(Forms, {
   }
 });
 Object.assign(Actions, {
-  loanBayar: d => openLoanBayar(d.id),
+  loanBayar: d => openLoanBayar(d.id, d.i),
   plCatDel: d => confirmBox({ title: 'Hapus pembayaran ini?', text: 'Sisa piutang akan bertambah lagi.', ok: 'Hapus', danger: true }, () => {
     const l = S.loans.find(x => x.pinjaman_id === d.id); if (!l) return;
     const arr = plCatGet(l); arr.splice(Number(d.i), 1); plCatSet(l, arr);
