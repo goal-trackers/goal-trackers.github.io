@@ -926,7 +926,7 @@ function finLoansHtml() {
     const tile = j => { const L = j === 'Piutang' ? piutangList() : utangList(), J = LOAN_JENIS[j];
       const run = L.filter(l => l.status !== 'Lunas' && !loanInfo(l).done), sisa = run.reduce((s, l) => s + loanInfo(l).sisaBayar, 0), bln = run.reduce((s, l) => s + loanInfo(l).c, 0);
       return `<article class="nk-card hx-tile ln-tile" data-action="loanJenisPilih" data-jenis="${j}" style="--c:${J.c}" role="button" tabindex="0" aria-label="Buka ${j}">
-        <div class="nk-thumb" style="--c:${J.c}"><i class="bi ${J.ic}" style="color:${J.v}"></i><span class="nk-tag">${L.length}</span></div>
+        <div class="nk-thumb has-ph" style="--c:${J.c}"><img class="nk-ph-cover" src="img/ph/${j.toLowerCase()}.webp" alt="" decoding="async"><span class="nk-tag">${L.length}</span></div>
         <h4>${j}</h4><p>${run.length ? `${fmtShort(bln, 'Rp')}/bln · ${run.length} berjalan` : L.length ? 'Semua lunas' : J.sub}</p>
         <div class="nk-foot"><b>${run.length ? fmtShort(sisa, 'Rp') : '—'}</b><span class="nk-plus"><i class="bi bi-arrow-up-right"></i></span></div></article>`; };
     const ru = utangList().filter(l => l.status !== 'Lunas' && !loanInfo(l).done), rp = piutangList().filter(l => l.status !== 'Lunas' && !loanInfo(l).done);
