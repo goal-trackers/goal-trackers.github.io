@@ -107,6 +107,11 @@ function assetInfo(a) {
   const posted = S.assetIncome.filter(x => x.aset_id === a.aset_id).reduce((s, x) => s + Number(x.jumlah), 0);
   return { n, k, left: n - k, net, maturity, next, posted, received: k * net, pct: k / n * 100, done: k >= n || a.status !== 'Aktif' };
 }
+// ── Utang / Piutang: penanda disimpan di awal catatan "[piutang]" (tanpa ubah backend) ──
+const isPiutang = l => /^\[piutang\]/i.test(String((l && l.catatan) || ''));
+const loanNote = l => String((l && l.catatan) || '').replace(/^\[piutang\]\s*/i, '');
+const utangList = () => S.loans.filter(l => !isPiutang(l));
+const piutangList = () => S.loans.filter(isPiutang);
 // ── Perhitungan pinjaman ──
 function loanCalc(pokok, bunga, n, metode) {
   const P = Number(pokok) || 0, r = (Number(bunga) || 0) / 100 / 12;
@@ -353,8 +358,8 @@ function financeAgendaHtml() {
     if (dayDiff(t, i.maturity) >= 0 && dayDiff(t, i.maturity) <= 60) ev.push({ ph: INV_PH[a.jenis], d: i.maturity, c: '#FBEBB5', head: '<i class="bi bi-bank ag-ic"></i> Jatuh tempo', body: a.nama + ' · pokok ' + (isUsd(a) ? fmtUsd(a.nominal) : fmtShort(a.nominal, 'Rp')) + ' kembali', foot: 'Sisa ' + dayDiff(t, i.maturity) + ' hari', act: 'data-action="nav" data-page="finance" data-fintab="investasi"' });
   });
   S.loans.filter(l => l.status !== 'Lunas').forEach(l => {
-    const i = loanInfo(l);
-    if (i.next && dayDiff(t, i.next) <= 10) ev.push({ d: i.next, c: '#E8D3F5', head: '<i class="bi bi-credit-card ag-ic"></i> Potong cicilan', body: l.nama + ' · ke-' + (i.k + 1) + '/' + i.n + ' · ' + fmtShort(i.c, 'Rp'), foot: dayDiff(t, i.next) ? 'Sisa ' + dayDiff(t, i.next) + ' hari' : 'Hari ini', act: 'data-action="nav" data-page="finance" data-fintab="pinjaman"' });
+    const i = loanInfo(l), pi = isPiutang(l);
+    if (i.next && dayDiff(t, i.next) <= 10) ev.push({ d: i.next, c: pi ? '#CFF2D6' : '#E8D3F5', head: pi ? '<i class="bi bi-cash-coin ag-ic"></i> Terima cicilan piutang' : '<i class="bi bi-credit-card ag-ic"></i> Potong cicilan', body: l.nama + ' · ke-' + (i.k + 1) + '/' + i.n + ' · ' + fmtShort(i.c, 'Rp'), foot: dayDiff(t, i.next) ? 'Sisa ' + dayDiff(t, i.next) + ' hari' : 'Hari ini', act: 'data-action="nav" data-page="finance" data-fintab="pinjaman"' });
   });
   return ev.sort((a, b) => a.d.localeCompare(b.d)).slice(0, 4).map(e => `<div class="ev tint sl-card" style="--c:${esc(e.c)}">${e.ph ? `<img class="sl-ph${/inv-/.test(e.ph) ? ' sl-logo' : ''}" src="${e.ph}" alt="" loading="lazy" decoding="async">` : ''}
     <div class="ev-head"><span>${e.head}</span><span class="date">${fmtDay(e.d)}</span></div>
@@ -363,7 +368,7 @@ function financeAgendaHtml() {
 }
 function finExtraHtml() {
   const act = S.assets.filter(a => a.status === 'Aktif');
-  const loans = S.loans.filter(l => l.status !== 'Lunas' && !loanInfo(l).done);
+  const loans = utangList().filter(l => l.status !== 'Lunas' && !loanInfo(l).done);
   const rk = rekList().filter(g => ['RDPU', 'RDPT', 'Dolar'].includes(rekJenis(g)));
   const rdpu = rk.filter(g => ['RDPU', 'RDPT'].includes(rekJenis(g))).reduce((s, g) => s + rekRp(g), 0);
   const usd = rk.filter(isUsdRek).reduce((s, g) => s + rekUsd(g), 0), usdRp = rk.filter(isUsdRek).reduce((s, g) => s + rekRp(g), 0);
@@ -388,7 +393,7 @@ function renderFinance() {
   const act = S.assets.filter(a => a.status === 'Aktif');
   const invest = act.reduce((s, a) => s + nomRp(a), 0);
   const kupon = act.reduce((s, a) => s + assetInfo(a).net, 0);
-  const runLoans = S.loans.filter(l => l.status !== 'Lunas' && !loanInfo(l).done);
+  const runLoans = utangList().filter(l => l.status !== 'Lunas' && !loanInfo(l).done);
   const sisaPinjam = runLoans.reduce((s, l) => s + loanInfo(l).sisaBayar, 0);
   const cicilan = runLoans.reduce((s, l) => s + loanInfo(l).c, 0);
   const tabs = [['rekening', 'Rekening', rekList().length, 'bi-bank', '#E2F4E8'], ['investasi', 'Investasi', S.assets.length, 'bi-graph-up-arrow', '#D5F0F7'],
@@ -805,24 +810,24 @@ Object.assign(Actions, {
 });
 /** Detail pinjaman (gaya detail goal): cincin besar, kartu info, jadwal cicilan */
 function loanDetailHtml(l) {
-  const i = loanInfo(l), t = today();
+  const i = loanInfo(l), t = today(), pi = isPiutang(l), J = LOAN_JENIS[pi ? 'Piutang' : 'Utang'];
   const sched = Array.from({ length: i.n }, (_, x) => ({ no: x + 1, tgl: addMonthsDay(l.tgl_mulai, x, l.tgl_potong) }));
   const all = S.ui.loanAll === l.pinjaman_id, from = all ? 0 : Math.max(0, i.k - 2), to = all ? i.n : Math.min(i.n, i.k + 6);
   const rows = sched.slice(from, to).map(r => { const paid = r.no <= i.k; return `<div class="ln-row ${paid ? 'paid' : ''}${!paid && r.no === i.k + 1 ? ' next' : ''}"><span class="ln-no">${paid ? '<i class="bi bi-check-lg"></i>' : r.no}</span><span class="ln-d">Cicilan ke-${r.no}<small>${fmtDate(r.tgl)}</small></span><b>${fmtShort(i.c, 'Rp')}</b></div>`; }).join('');
-  return `<section class="nkd ln-detail" style="--hc:#E8D3F5;--hv:#8E4FC7" aria-label="Rincian pinjaman">
+  return `<section class="nkd ln-detail" style="--hc:${J.c};--hv:${J.v}" aria-label="Rincian ${pi ? 'piutang' : 'utang'}">
     <div class="nkd-top"><button class="nkd-ib" data-action="loanClose" aria-label="Kembali"><i class="bi bi-arrow-left"></i></button>
-      <div class="nkd-tt"><b>Rincian pinjaman</b><span>${esc(l.pemberi)} · ${esc(ownerName(l.pemilik_id))}</span></div>
+      <div class="nkd-tt"><b>Rincian ${pi ? 'piutang' : 'utang'}</b><span>${esc(l.pemberi)} · ${esc(ownerName(l.pemilik_id))}</span></div>
       ${cardMenuBtn(`${!i.done ? `<button data-action="loanLunas" data-id="${l.pinjaman_id}"><i class="bi bi-check2-circle"></i> Tandai lunas</button>` : ''}<button data-action="editLoan" data-id="${l.pinjaman_id}"><i class="bi bi-pencil"></i> Edit</button><button class="danger" data-action="delLoan" data-id="${l.pinjaman_id}"><i class="bi bi-trash3"></i> Hapus</button>`, l.nama)}</div>
-    <div class="nkd-ringwrap"><div class="nkd-ring" style="--p:${Math.min(100, i.pct)}%"><div><b>${i.k}<span class="ln-of">/${i.n}</span></b><small>bulan terbayar</small></div></div></div>
+    <div class="nkd-ringwrap"><div class="nkd-ring" style="--p:${Math.min(100, i.pct)}%"><div><b>${i.k}<span class="ln-of">/${i.n}</span></b><small>bulan ${pi ? 'diterima' : 'terbayar'}</small></div></div></div>
     <div class="nkd-card">
-      <div class="nkd-chips"><span class="nkd-chip"><i class="bi bi-building"></i>${esc(l.pemberi)}</span><span class="nkd-chip"><i class="bi bi-percent"></i>${esc(l.metode)}${Number(l.bunga_persen) ? ' ' + fmtN(l.bunga_persen) + '%' : ''}</span>${i.done ? '<span class="badge-s s-lunas">Lunas</span>' : '<span class="badge-s s-active">Berjalan</span>'}</div>
+      <div class="nkd-chips"><span class="nkd-chip"><i class="bi ${pi ? 'bi-person' : 'bi-building'}"></i>${esc(l.pemberi)}</span><span class="nkd-chip"><i class="bi bi-percent"></i>${esc(l.metode)}${Number(l.bunga_persen) ? ' ' + fmtN(l.bunga_persen) + '%' : ''}</span>${i.done ? '<span class="badge-s s-lunas">Lunas</span>' : '<span class="badge-s s-active">Berjalan</span>'}</div>
       <h1>${esc(l.nama)}</h1>
       <div class="nkd-kv"><div><small>Cicilan</small><b>${fmtShort(i.c, 'Rp')}</b></div><div><small>${i.done ? 'Status' : 'Berikutnya'}</small><b>${i.done ? 'Lunas' : fmtDay(i.next)}</b></div><div><small>Lunas</small><b>${MONTHS[+i.lunas.slice(5, 7) - 1]} ${i.lunas.slice(0, 4)}</b></div></div>
-      <div class="nkd-val"><div><small>Sisa bayar</small><b>${fmtShort(i.sisaBayar, 'Rp')} <span>/ ${fmtShort(i.c * i.n, 'Rp')}</span></b></div>
+      <div class="nkd-val"><div><small>${pi ? 'Sisa diterima' : 'Sisa bayar'}</small><b>${fmtShort(i.sisaBayar, 'Rp')} <span>/ ${fmtShort(i.c * i.n, 'Rp')}</span></b></div>
         <div class="ln-side"><small>Sisa pokok</small><b>${fmtShort(i.sisaPokok, 'Rp')}</b></div></div>
       <div class="ln-meta">Pokok ${fmtVal(l.pokok, 'Rp')} · ${i.n} bulan · potong tiap tgl ${esc(l.tgl_potong)} · mulai ${fmtDate(l.tgl_mulai)}</div>
     </div>
-    <div class="card mt-3 ln-sched"><h3>Riwayat cicilan <span class="muted tiny">${i.k} dari ${i.n} terbayar</span></h3>${rows}
+    <div class="card mt-3 ln-sched"><h3>Riwayat cicilan <span class="muted tiny">${i.k} dari ${i.n} ${pi ? 'diterima' : 'terbayar'}</span></h3>${rows}
       ${i.n > to - from ? `<button class="ln-more" data-action="loanAll" data-id="${l.pinjaman_id}">${all ? 'Ringkas riwayat' : `Lihat semua ${i.n} cicilan`}</button>` : all ? `<button class="ln-more" data-action="loanAll" data-id="${l.pinjaman_id}">Ringkas riwayat</button>` : ''}</div>
   </section>`;
 }
@@ -911,33 +916,56 @@ Object.assign(Actions, {
   assetClose: () => { if (Hist.backSub()) return; S.ui.assetOpen = null; renderFinance(); window.scrollTo(0, 0); },
   assetAll: d => { S.ui.assetAll = S.ui.assetAll === d.id ? null : d.id; const y = window.scrollY; renderFinance(); window.scrollTo(0, y); }
 });
+const LOAN_JENIS = {
+  Utang: { c: '#E8D3F5', v: '#8E4FC7', fg: '#7E3FB3', ic: 'bi-credit-card', sub: 'Pinjaman perusahaan, bank, dll', who: 'Pemberi' },
+  Piutang: { c: '#CFF2D6', v: '#1DB45A', fg: '#178A47', ic: 'bi-cash-coin', sub: 'Uang yang dipinjam orang lain', who: 'Peminjam' }
+};
 function finLoansHtml() {
-  const list = S.loans.slice().sort((a, b) => (loanInfo(a).done ? 1 : 0) - (loanInfo(b).done ? 1 : 0));
+  const jn = LOAN_JENIS[S.ui.loanJenis] ? S.ui.loanJenis : null;
+  if (!jn) {
+    const tile = j => { const L = j === 'Piutang' ? piutangList() : utangList(), J = LOAN_JENIS[j];
+      const run = L.filter(l => l.status !== 'Lunas' && !loanInfo(l).done), sisa = run.reduce((s, l) => s + loanInfo(l).sisaBayar, 0), bln = run.reduce((s, l) => s + loanInfo(l).c, 0);
+      return `<article class="nk-card hx-tile ln-tile" data-action="loanJenisPilih" data-jenis="${j}" style="--c:${J.c}" role="button" tabindex="0" aria-label="Buka ${j}">
+        <div class="nk-thumb" style="--c:${J.c}"><i class="bi ${J.ic}" style="color:${J.v}"></i><span class="nk-tag">${L.length}</span></div>
+        <h4>${j}</h4><p>${run.length ? `${fmtShort(bln, 'Rp')}/bln · ${run.length} berjalan` : L.length ? 'Semua lunas' : J.sub}</p>
+        <div class="nk-foot"><b>${run.length ? fmtShort(sisa, 'Rp') : '—'}</b><span class="nk-plus"><i class="bi bi-arrow-up-right"></i></span></div></article>`; };
+    const ru = utangList().filter(l => l.status !== 'Lunas' && !loanInfo(l).done), rp = piutangList().filter(l => l.status !== 'Lunas' && !loanInfo(l).done);
+    return `${finSumHead(`Sisa utang ${fmtVal(ru.reduce((s, l) => s + loanInfo(l).sisaBayar, 0), 'Rp')}`, rp.length ? `Sisa piutang ${fmtVal(rp.reduce((s, l) => s + loanInfo(l).sisaBayar, 0), 'Rp')}` : '', '',
+        '<button class="btn btn-dark btn-sm" data-action="newLoan"><i class="bi bi-plus-lg"></i> Tambah</button>')}
+      <div class="nk-grid hx-tiles mt-3">${tile('Utang')}${tile('Piutang')}</div>`;
+  }
+  const J = LOAN_JENIS[jn], pi = jn === 'Piutang';
+  const list = (pi ? piutangList() : utangList()).sort((a, b) => (loanInfo(a).done ? 1 : 0) - (loanInfo(b).done ? 1 : 0));
   const cards = list.map(l => {
     const i = loanInfo(l);
     const aktif = !i.done && i.next, prev = i.k > 0 ? addMonthsDay(l.tgl_mulai, i.k - 1, l.tgl_potong) : l.tgl_mulai;
     const tot = aktif ? Math.max(1, dayDiff(prev, i.next)) : 1, sisaH = aktif ? Math.max(0, dayDiff(today(), i.next)) : 0, rp = aktif ? Math.round(Math.min(tot, Math.max(0, tot - sisaH)) / tot * 100) : 100;
-    return `<div class="card tint fin-note iv-card loan-card tap-card" data-action="loanOpen" data-id="${l.pinjaman_id}" role="button" tabindex="0" style="--c:#E8D3F5;--cv:#8E4FC7;--fg:#7E3FB3">
+    return `<div class="card tint fin-note iv-card loan-card tap-card" data-action="loanOpen" data-id="${l.pinjaman_id}" role="button" tabindex="0" style="--c:${J.c};--cv:${J.v};--fg:${J.fg}">
       <div class="iv-top">
-        <span class="iv-logo ln-logo"><i class="bi bi-credit-card"></i></span>
+        <span class="iv-logo ln-logo"><i class="bi ${J.ic}"></i></span>
         <div class="iv-id"><div class="iv-name">${esc(l.nama)}</div><div class="iv-pills"><span class="iv-pill">${esc(l.pemberi)}</span><span class="iv-pill"><i class="bi bi-person"></i> ${esc(ownerName(l.pemilik_id))}</span></div></div>
         <div class="iv-amt"><b>${fmtShort(l.pokok, 'Rp')}</b><small>pokok${Number(l.bunga_persen) ? ' · ' + fmtN(l.bunga_persen) + '%' : ''}</small></div>
       </div>
-      ${aktif ? `<div class="iv-next"><span class="iv-ring" style="--rp:${rp}%"><span>${i.k + 1}</span></span><div class="iv-nx"><small>Cicilan berikutnya</small><b>${fmtDay(i.next)} · ${sisaH ? sisaH + ' hari lagi' : 'hari ini'}</b></div><b class="iv-plus ln-minus">−${fmtShort(i.c, 'Rp')}</b></div>`
-        : `<div class="iv-next done"><i class="bi bi-check2-circle"></i><div class="iv-nx"><b>Lunas</b><small>${i.n} cicilan terbayar</small></div></div>`}
+      ${aktif ? `<div class="iv-next"><span class="iv-ring" style="--rp:${rp}%"><span>${i.k + 1}</span></span><div class="iv-nx"><small>${pi ? 'Cicilan masuk berikutnya' : 'Cicilan berikutnya'}</small><b>${fmtDay(i.next)} · ${sisaH ? sisaH + ' hari lagi' : 'hari ini'}</b></div><b class="iv-plus${pi ? '' : ' ln-minus'}">${pi ? '+' : '−'}${fmtShort(i.c, 'Rp')}</b></div>`
+        : `<div class="iv-next done"><i class="bi bi-check2-circle"></i><div class="iv-nx"><b>Lunas</b><small>${i.n} cicilan ${pi ? 'diterima' : 'terbayar'}</small></div></div>`}
       <div class="iv-bar"><i style="width:${Math.min(100, i.pct)}%"></i></div>
       <div class="iv-foot"><span>${i.k} dari ${i.n} cicilan</span><span>lunas ${MONTHS[+i.lunas.slice(5, 7) - 1]} ${i.lunas.slice(0, 4)}</span></div>
     </div>`;
   });
-  const rowsL = `<div class="glist">${list.map(l => { const i = loanInfo(l); return finRow({ act: `data-action="loanOpen" data-id="${l.pinjaman_id}"`, ic: '<i class="bi bi-credit-card"></i>', c: '#E8D3F5', title: l.nama,
+  const rowsL = `<div class="glist">${list.map(l => { const i = loanInfo(l); return finRow({ act: `data-action="loanOpen" data-id="${l.pinjaman_id}"`, ic: `<i class="bi ${J.ic}"></i>`, c: J.c, title: l.nama,
     badge: i.done ? '<span class="badge-s s-lunas" style="padding:2px 8px">Lunas</span>' : '<span class="badge-s s-active" style="padding:2px 8px">Berjalan</span>',
     sub: `${esc(l.pemberi)} · ${fmtShort(i.c, 'Rp')}/bln · sisa ${fmtShort(i.sisaBayar, 'Rp')}`, pct: i.pct, right: i.k + '/' + i.n }); }).join('')}</div>`;
-  const runL = S.loans.filter(l => l.status !== 'Lunas' && !loanInfo(l).done);
-  return `${finSumHead(`Sisa cicilan ${fmtVal(runL.reduce((s, l) => s + loanInfo(l).sisaBayar, 0), 'Rp')}`, `${fmtVal(runL.reduce((s, l) => s + loanInfo(l).c, 0), 'Rp')}/bln`,
-      '',
-      '<button class="btn btn-dark btn-sm" data-action="newLoan"><i class="bi bi-plus-lg"></i> Tambah pinjaman</button>')}
-    ${list.length ? finLayout(cards, rowsL) : `<div class="card">${emptyHtml('bi-credit-card', 'Belum ada pinjaman tercatat.', '<button class="btn btn-dark btn-sm" data-action="newLoan">Tambah pinjaman</button>')}</div>`}`;
+  const runL = list.filter(l => l.status !== 'Lunas' && !loanInfo(l).done);
+  const head = `<div class="ln-jhead"><button class="inv-back" data-action="loanJenisTutup" aria-label="Kembali ke Utang & Piutang"><i class="bi bi-arrow-left"></i></button>
+    <div class="inv-ht"><b>${jn}</b><span>${pi ? 'Sisa diterima' : 'Sisa cicilan'} ${fmtShort(runL.reduce((s, l) => s + loanInfo(l).sisaBayar, 0), 'Rp')} · ${fmtShort(runL.reduce((s, l) => s + loanInfo(l).c, 0), 'Rp')}/bln</span></div>
+    <button class="btn btn-dark btn-sm" data-action="newLoan" data-jenis="${jn}"><i class="bi bi-plus-lg"></i> Tambah</button></div>`;
+  return `${head}
+    ${list.length ? finLayout(cards, rowsL) : `<div class="card">${emptyHtml(J.ic, `Belum ada ${jn.toLowerCase()} tercatat.`, `<button class="btn btn-dark btn-sm" data-action="newLoan" data-jenis="${jn}">Tambah ${jn.toLowerCase()}</button>`)}</div>`}`;
 }
+Object.assign(Actions, {
+  loanJenisPilih: d => { Hist.onSub(); S.ui.loanJenis = d.jenis; renderFinance(); window.scrollTo(0, 0); },
+  loanJenisTutup: () => { if (Hist.backSub()) return; S.ui.loanJenis = null; renderFinance(); window.scrollTo(0, 0); }
+});
 
 // ============================================================
 // FORM: INVESTASI, PINJAMAN, TANGGAL PELAKSANAAN
@@ -979,9 +1007,10 @@ function assetFromForm(f) {
     aset_id: f.aset_id.value, nama: f.nama.value.trim(), jenis: f.jenis.value, pemilik_id: f.pemilik_id.value,
     nominal: f.jenis.value === 'USD' ? parseUsd(f.nominal.value) : parseNum(f.nominal.value, true), kupon_persen: parseNum(f.kupon_persen.value), pajak_persen: parseNum(f.pajak_persen.value),
     tenor_bulan: parseInt(f.tenor_bulan.value, 10) || 0, tgl_mulai: f.tgl_mulai.value, tgl_kupon: parseInt(f.tgl_kupon.value, 10) || 1,
-    goal_tujuan_id: f.goal_tujuan_id.value, status: f.status.value, catatan: f.catatan.value.trim()
+    goal_tujuan_id: f.goal_tujuan_id.value, status: f.status.value, catatan: ((loanFormPi_(f) ? '[piutang] ' : '') + f.catatan.value.trim()).trim()
   };
 }
+const loanFormPi_ = f => !!(f.querySelector('[name=jenis]:checked') || {}).value && f.querySelector('[name=jenis]:checked').value === 'Piutang';
 function assetPreview(f) {
   const el = $('#assetPreview');
   if (!el || !f) return;
@@ -1005,14 +1034,18 @@ function submitAsset(f) {
   toast('Investasi disimpan 🏦');
   Outbox.push('saveAsset', [a]);
 }
-function openLoanForm(id) {
-  const l = S.loans.find(x => x.pinjaman_id === id) || { pinjaman_id: uid(), nama: 'Pinjaman Kantor', pemberi: 'Perusahaan', pemilik_id: S.me.user_id, pokok: '', bunga_persen: 0, metode: 'Tanpa bunga', tenor_bulan: 24, cicilan: '', tgl_mulai: addMonthsDay(today(), 1, 25), tgl_potong: 25, status: 'Berjalan', catatan: '' };
-  openSheet(id ? 'Edit Pinjaman' : 'Pinjaman Baru', `
+function openLoanForm(id, jenis) {
+  const pi0 = jenis === 'Piutang';
+  const l = S.loans.find(x => x.pinjaman_id === id) || { pinjaman_id: uid(), nama: pi0 ? '' : 'Pinjaman Kantor', pemberi: pi0 ? '' : 'Perusahaan', catatan: pi0 ? '[piutang]' : '', pemilik_id: S.me.user_id, pokok: '', bunga_persen: 0, metode: 'Tanpa bunga', tenor_bulan: 24, cicilan: '', tgl_mulai: addMonthsDay(today(), 1, 25), tgl_potong: 25, status: 'Berjalan' };
+  const pi = isPiutang(l);
+  openSheet(id ? `Edit ${pi ? 'Piutang' : 'Utang'}` : `${pi ? 'Piutang' : 'Utang'} Baru`, `
   <form data-form="loan" novalidate>
     <input type="hidden" name="pinjaman_id" value="${esc(l.pinjaman_id)}">
+    <div class="field"><span>Jenis</span><div class="seg ln-seg" role="radiogroup">${['Utang', 'Piutang'].map(j => `<label><input type="radio" name="jenis" value="${j}" data-change="loanJenisForm" ${(j === 'Piutang') === pi ? 'checked' : ''}><span><i class="bi ${LOAN_JENIS[j].ic}"></i> ${j}</span></label>`).join('')}</div>
+      <small class="muted ln-seg-hint">${pi ? 'Uang kita yang dipinjam orang lain — cicilannya kita terima.' : 'Pinjaman yang kita bayar, mis. pinjaman perusahaan.'}</small></div>
     <div class="grid-2">
-      <label class="field"><span>Nama pinjaman</span><input name="nama" maxlength="60" required value="${esc(l.nama)}"><em class="field-err"></em></label>
-      <label class="field"><span>Pemberi pinjaman</span><input name="pemberi" maxlength="60" value="${esc(l.pemberi)}"></label>
+      <label class="field"><span class="ln-l-nama">${pi ? 'Nama piutang' : 'Nama pinjaman'}</span><input name="nama" maxlength="60" required value="${esc(l.nama)}" placeholder="${pi ? 'Pinjaman ke Budi' : 'Pinjaman Kantor'}"><em class="field-err"></em></label>
+      <label class="field"><span class="ln-l-who">${pi ? 'Peminjam' : 'Pemberi pinjaman'}</span><input name="pemberi" maxlength="60" value="${esc(l.pemberi)}"></label>
       <label class="field"><span>Pokok pinjaman (Rp)</span><input name="pokok" inputmode="numeric" data-money data-input="loanCalc" value="${l.pokok ? fmtN(l.pokok) : ''}" placeholder="30.000.000"><em class="field-err"></em></label>
       <label class="field"><span>Tenor (bulan)</span><input name="tenor_bulan" type="number" min="1" max="600" data-input="loanCalc" value="${esc(l.tenor_bulan)}"></label>
       <label class="field"><span>Metode bunga</span><select name="metode" data-change="loanCalc">${LOAN_METODE.map(m => `<option ${l.metode === m ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
@@ -1025,7 +1058,7 @@ function openLoanForm(id) {
       <label class="field"><span>Atas nama</span><select name="pemilik_id">${ownerOptions(l.pemilik_id)}</select></label>
       ${id ? `<label class="field"><span>Status</span><select name="status">${['Berjalan', 'Lunas'].map(s => `<option ${l.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label>` : '<input type="hidden" name="status" value="Berjalan">'}
     </div>
-    <label class="field"><span>Catatan <small>(opsional)</small></span><input name="catatan" maxlength="300" value="${esc(l.catatan)}"></label>
+    <label class="field"><span>Catatan <small>(opsional)</small></span><input name="catatan" maxlength="290" value="${esc(loanNote(l))}"></label>
     <div class="card" style="box-shadow:none;background:var(--soft)"><p class="mb-0 tiny fw-bold" id="loanPreview"></p></div>
     <div class="sheet-foot"><button type="button" class="btn btn-soft" data-action="closeSheet">Batal</button><button class="btn btn-dark" type="submit">Simpan</button></div>
   </form>`);
@@ -1033,7 +1066,7 @@ function openLoanForm(id) {
 }
 function loanFromForm(f) {
   return {
-    pinjaman_id: f.pinjaman_id.value, nama: f.nama.value.trim(), pemberi: f.pemberi.value.trim() || 'Perusahaan', pemilik_id: f.pemilik_id.value,
+    pinjaman_id: f.pinjaman_id.value, nama: f.nama.value.trim(), pemberi: f.pemberi.value.trim() || (loanFormPi_(f) ? 'Perorangan' : 'Perusahaan'), pemilik_id: f.pemilik_id.value,
     pokok: parseNum(f.pokok.value, true), bunga_persen: parseNum(f.bunga_persen.value), metode: f.metode.value,
     tenor_bulan: parseInt(f.tenor_bulan.value, 10) || 0, cicilan: parseNum(f.cicilan.value, true),
     tgl_mulai: f.tgl_mulai.value, tgl_potong: parseInt(f.tgl_potong.value, 10) || 1, status: f.status.value, catatan: f.catatan.value.trim()
@@ -1058,8 +1091,8 @@ function submitLoan(f) {
   if (!l.cicilan) l.cicilan = loanCalc(l.pokok, l.bunga_persen, l.tenor_bulan, l.metode);
   const ex = S.loans.find(x => x.pinjaman_id === l.pinjaman_id);
   if (ex) Object.assign(ex, l, { diubah_pada: nowIso() }); else S.loans.push(Object.assign({ dibuat_pada: nowIso(), diubah_pada: nowIso() }, l));
-  saveSnapshot(); closeSheet(); S.ui.finTab = 'pinjaman'; navigateTo('finance', { noHistory: S.ui.page === 'finance' });
-  toast('Pinjaman disimpan 💳');
+  saveSnapshot(); closeSheet(); S.ui.finTab = 'pinjaman'; S.ui.loanJenis = isPiutang(l) ? 'Piutang' : 'Utang'; navigateTo('finance', { noHistory: S.ui.page === 'finance' });
+  toast(isPiutang(l) ? 'Piutang disimpan 💵' : 'Utang disimpan 💳');
   Outbox.push('saveLoan', [l]);
 }
 function goalPayload(g) {
@@ -1176,7 +1209,7 @@ Object.assign(Actions, {
     S.assets = S.assets.filter(x => x.aset_id !== d.id); S.assetIncome = S.assetIncome.filter(x => x.aset_id !== d.id);
     saveSnapshot(); renderAll(); toast('Investasi dihapus'); Outbox.push('deleteAsset', [d.id]);
   }),
-  newLoan: () => openLoanForm(),
+  newLoan: d => openLoanForm(null, (d && d.jenis) || S.ui.loanJenis || 'Utang'),
   editLoan: d => openLoanForm(d.id),
   delLoan: d => confirmBox({ title: 'Hapus pinjaman ini?', text: 'Data pinjaman akan dihapus permanen.', ok: 'Hapus', danger: true }, () => {
     S.loans = S.loans.filter(x => x.pinjaman_id !== d.id); saveSnapshot(); renderAll(); toast('Pinjaman dihapus'); Outbox.push('deleteLoan', [d.id]);
@@ -1193,6 +1226,15 @@ Object.assign(Actions, {
 const _navOrig = Actions.nav;
 Actions.nav = (d, el, e) => { if (d.fintab === 'tabungan') { S.ui.goalTab = 'semua'; navigateTo('goals'); return; } if (d.fintab) S.ui.finTab = d.fintab; _navOrig(d, el, e); };
 Object.assign(Changes, {
+  loanJenisForm: el => {
+    const f = el.form, pi = el.value === 'Piutang';
+    $('.ln-l-nama', f).textContent = pi ? 'Nama piutang' : 'Nama pinjaman';
+    $('.ln-l-who', f).textContent = pi ? 'Peminjam' : 'Pemberi pinjaman';
+    $('.ln-seg-hint', f).textContent = pi ? 'Uang kita yang dipinjam orang lain — cicilannya kita terima.' : 'Pinjaman yang kita bayar, mis. pinjaman perusahaan.';
+    if (pi && f.pemberi.value === 'Perusahaan') f.pemberi.value = '';
+    if (pi && f.nama.value === 'Pinjaman Kantor') { f.nama.value = ''; f.nama.placeholder = 'Pinjaman ke Budi'; }
+    const t = $('#sheet .sheet-title, #sheet h2'); if (t && !/^Edit/.test(t.textContent)) t.textContent = (pi ? 'Piutang' : 'Utang') + ' Baru';
+  },
   assetJenis: el => {
     const f = el.form, usd = el.value === 'USD';
     $('#nomLbl', f).textContent = usd ? 'Saldo (USD)' : 'Nominal (Rp)';

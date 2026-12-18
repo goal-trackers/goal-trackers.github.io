@@ -3515,3 +3515,13 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .pn-un { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: #1DB45A; font-size: 16px; display: grid; place-items: center; }
 .pn-un:hover { background: var(--soft, #F2F0EC); }
 .pn-empty { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+/* Pinjaman: Utang & Piutang */
+.ln-jhead { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.ln-jhead .inv-ht { flex: 1; min-width: 0; }
+.ln-jhead .btn { flex: none; white-space: nowrap; }
+.iv-card.loan-card .ln-logo { color: var(--fg, #7E3FB3); }
+.ln-jhead .inv-back { width: 44px; height: 44px; font-size: 18px; }
+.ln-tile .nk-thumb .bi { font-size: 42px; }
+.ln-seg { margin-top: 4px; }
+.ln-seg span { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.ln-seg-hint { display: block; margin-top: 6px; font-size: 12px; }
