@@ -123,6 +123,7 @@ const PL_RE = n => new RegExp('^Terima piutang ' + String(n || '').replace(/[.*+
 const piutangBayar = l => { const re = PL_RE(l.nama);
   return S.logs.filter(x => re.test(String(x.catatan || '')) && Number(x.nilai_tambah) > 0)
     .concat(plCatGet(l).map((x, i) => Object.assign(x, { cat: i, goal_id: '', catatan: '' })))
+    .concat((S.loanPays || []).filter(x => x.pinjaman_id === l.pinjaman_id).map(x => ({ pay: x.bayar_id, tanggal: String(x.tanggal).slice(0, 10), nilai_tambah: Number(x.jumlah) || 0, note: x.catatan || '', goal_id: '' })))
     .sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal))); };
 const utangList = () => S.loans.filter(l => !isPiutang(l));
 const piutangList = () => S.loans.filter(isPiutang);
@@ -852,7 +853,7 @@ function loanDetailHtml(l) {
   </section>`;
 }
 function loanBebasDetailHtml(l, i, J) {
-  const rows = i.pays.map(x => { const r = goalById(x.goal_id); return `<div class="ln-row pl-row"><span class="ln-no in"><i class="bi bi-arrow-down-left"></i></span><span class="ln-d">${fmtDate(x.tanggal)}<small>${x.cat !== undefined ? 'Pembayaran' : 'ke ' + esc(r ? r.judul : 'rekening')}${String(x.catatan).includes(' · ') ? ' · ' + esc(String(x.catatan).split(' · ').slice(1).join(' · ')) : ''}</small></span><b class="text-success">+${fmtShort(x.nilai_tambah, 'Rp')}</b><span class="pl-acts">${x.cat !== undefined ? `<button class="icon-btn sm ghost" data-action="loanBayar" data-id="${l.pinjaman_id}" data-i="${x.cat}" aria-label="Edit pembayaran"><i class="bi bi-pencil"></i></button><button class="icon-btn sm ghost" data-action="plCatDel" data-id="${l.pinjaman_id}" data-i="${x.cat}" aria-label="Hapus pembayaran"><i class="bi bi-trash3"></i></button>` : x.user_id === S.me.user_id ? `<button class="icon-btn sm ghost" data-action="deleteLog" data-id="${x.log_id}" aria-label="Hapus pembayaran"><i class="bi bi-trash3"></i></button>` : ''}</span></div>`; }).join('');
+  const rows = i.pays.map(x => { const r = goalById(x.goal_id); return `<div class="ln-row pl-row"><span class="ln-no in"><i class="bi bi-arrow-down-left"></i></span><span class="ln-d">${fmtDate(x.tanggal)}<small>${x.pay ? esc(x.note || 'Pembayaran') : x.cat !== undefined ? 'Pembayaran' : 'ke ' + esc(r ? r.judul : 'rekening')}${String(x.catatan).includes(' · ') ? ' · ' + esc(String(x.catatan).split(' · ').slice(1).join(' · ')) : ''}</small></span><b class="text-success">+${fmtShort(x.nilai_tambah, 'Rp')}</b><span class="pl-acts">${x.pay ? `<button class="icon-btn sm ghost" data-action="loanBayar" data-id="${l.pinjaman_id}" data-pay="${x.pay}" aria-label="Edit pembayaran"><i class="bi bi-pencil"></i></button><button class="icon-btn sm ghost" data-action="plPayDel" data-id="${x.pay}" aria-label="Hapus pembayaran"><i class="bi bi-trash3"></i></button>` : x.cat !== undefined ? `<button class="icon-btn sm ghost" data-action="loanBayar" data-id="${l.pinjaman_id}" data-i="${x.cat}" aria-label="Edit pembayaran"><i class="bi bi-pencil"></i></button><button class="icon-btn sm ghost" data-action="plCatDel" data-id="${l.pinjaman_id}" data-i="${x.cat}" aria-label="Hapus pembayaran"><i class="bi bi-trash3"></i></button>` : x.user_id === S.me.user_id ? `<button class="icon-btn sm ghost" data-action="deleteLog" data-id="${x.log_id}" aria-label="Hapus pembayaran"><i class="bi bi-trash3"></i></button>` : ''}</span></div>`; }).join('');
   return `<section class="nkd ln-detail" style="--hc:${J.c};--hv:${J.v}" aria-label="Rincian piutang">
     <div class="nkd-top"><button class="nkd-ib" data-action="loanClose" aria-label="Kembali"><i class="bi bi-arrow-left"></i></button>
       <div class="nkd-tt"><b>Rincian piutang</b><span>${esc(l.pemberi)} · ${esc(ownerName(l.pemilik_id))}</span></div>
@@ -869,16 +870,19 @@ function loanBebasDetailHtml(l, i, J) {
     <div class="card mt-3 ln-sched"><h3>Riwayat pembayaran <span class="muted tiny">${i.n} kali</span></h3>${rows || '<p class="muted tiny mb-0">Belum ada pembayaran. Ketuk <b>Catat pembayaran</b> setiap kali menerima uang.</p>'}</div>
   </section>`;
 }
-function openLoanBayar(id, idx) {
+function openLoanBayar(id, idx, payId) {
   const l = S.loans.find(x => x.pinjaman_id === id); if (!l) return;
-  const i = loanInfo(l), ed = idx !== undefined && idx !== '' ? plCatGet(l)[Number(idx)] : null;
+  const pr = payId ? (S.loanPays || []).find(x => x.bayar_id === payId) : null;
+  const i = loanInfo(l), ed = pr ? { tanggal: String(pr.tanggal).slice(0, 10), nilai_tambah: Number(pr.jumlah), note: pr.catatan || '' } : idx !== undefined && idx !== '' ? plCatGet(l)[Number(idx)] : null;
+  const srv = Array.isArray(S.loanPays);
   openSheet(ed ? 'Edit Pembayaran Piutang' : 'Catat Pembayaran Piutang', `<form data-form="loanBayar" novalidate>
-    <input type="hidden" name="pinjaman_id" value="${esc(id)}"><input type="hidden" name="idx" value="${ed ? Number(idx) : ''}">
+    <input type="hidden" name="pinjaman_id" value="${esc(id)}"><input type="hidden" name="idx" value="${ed && !pr ? Number(idx) : ''}"><input type="hidden" name="pay" value="${pr ? esc(pr.bayar_id) : ''}">
     <p class="muted tiny">${esc(l.nama)} · sisa ${fmtVal(i.sisaBayar, 'Rp')}</p>
     <div class="grid-2">
       <label class="field"><span>Jumlah diterima (Rp)</span><input name="jumlah" inputmode="numeric" data-money placeholder="${fmtN(Math.min(i.sisaBayar, 1000000))}" value="${ed ? fmtN(ed.nilai_tambah) : ''}" required><em class="field-err"></em></label>
       <label class="field"><span>Tanggal</span><input type="date" name="tanggal" value="${ed ? ed.tanggal : today()}"></label>
     </div>
+    ${srv ? `<label class="field"><span>Catatan <small>(opsional)</small></span><input name="catatan" maxlength="120" value="${esc(ed && ed.note || '')}" placeholder="mis. transfer, tunai"></label>` : ''}
     <div class="sheet-foot"><button type="button" class="btn btn-soft" data-action="closeSheet">Batal</button><button class="btn btn-dark" type="submit">Simpan</button></div>
   </form>`);
 }
@@ -887,6 +891,19 @@ Object.assign(Forms, {
     const l = S.loans.find(x => x.pinjaman_id === f.pinjaman_id.value), g = null; if (!l) return;
     const n = parseNum(f.jumlah.value, true), fd = f.jumlah.closest('.field');
     if (!(n > 0)) { fd.classList.add('invalid'); fd.querySelector('.field-err').textContent = 'Isi jumlah yang diterima.'; return; }
+    if (!g && Array.isArray(S.loanPays)) {
+      const ex = f.pay.value ? S.loanPays.find(x => x.bayar_id === f.pay.value) : null;
+      const rec = Object.assign(ex || { bayar_id: uid(), pinjaman_id: l.pinjaman_id, dibuat_oleh: S.me.user_id, dibuat_pada: nowIso() },
+        { tanggal: f.tanggal.value || today(), jumlah: n, catatan: f.catatan ? f.catatan.value.trim() : '', diubah_pada: nowIso() });
+      if (!ex) S.loanPays.push(rec);
+      const st0 = l.status; if (l.status === 'Lunas') l.status = 'Berjalan';
+      const i = loanInfo(l); if (i.done) l.status = 'Lunas';
+      const stChanged = st0 !== l.status;
+      saveSnapshot(); closeSheet(); renderAll(); toast(i.done ? 'Piutang lunas 🎉' : ex ? `Pembayaran diperbarui · sisa ${fmtShort(i.sisaBayar, 'Rp')}` : `+${fmtShort(n, 'Rp')} diterima · sisa ${fmtShort(i.sisaBayar, 'Rp')}`);
+      Outbox.push('saveLoanPay', [{ bayar_id: rec.bayar_id, pinjaman_id: rec.pinjaman_id, tanggal: rec.tanggal, jumlah: rec.jumlah, catatan: rec.catatan }]);
+      if (stChanged) { l.diubah_pada = nowIso(); Outbox.push('saveLoan', [l]); }
+      return;
+    }
     if (!g) {
       const arr = plCatGet(l), rec = { tanggal: f.tanggal.value || today(), nilai_tambah: n }, ei = f.idx.value;
       if (ei !== '' && arr[Number(ei)]) arr[Number(ei)] = rec; else arr.push(rec);
@@ -906,7 +923,14 @@ Object.assign(Forms, {
   }
 });
 Object.assign(Actions, {
-  loanBayar: d => openLoanBayar(d.id, d.i),
+  loanBayar: d => openLoanBayar(d.id, d.i, d.pay),
+  plPayDel: d => confirmBox({ title: 'Hapus pembayaran ini?', text: 'Sisa piutang akan bertambah lagi.', ok: 'Hapus', danger: true }, () => {
+    const p = (S.loanPays || []).find(x => x.bayar_id === d.id); if (!p) return;
+    S.loanPays = S.loanPays.filter(x => x.bayar_id !== d.id);
+    const l = S.loans.find(x => x.pinjaman_id === p.pinjaman_id);
+    if (l && l.status === 'Lunas' && !loanInfo(Object.assign({}, l, { status: 'Berjalan' })).done) { l.status = 'Berjalan'; l.diubah_pada = nowIso(); Outbox.push('saveLoan', [l]); }
+    saveSnapshot(); renderAll(); toast('Pembayaran dihapus'); Outbox.push('deleteLoanPay', [d.id]);
+  }),
   plCatDel: d => confirmBox({ title: 'Hapus pembayaran ini?', text: 'Sisa piutang akan bertambah lagi.', ok: 'Hapus', danger: true }, () => {
     const l = S.loans.find(x => x.pinjaman_id === d.id); if (!l) return;
     const arr = plCatGet(l); arr.splice(Number(d.i), 1); plCatSet(l, arr);
@@ -1300,7 +1324,7 @@ Object.assign(Actions, {
   newLoan: d => openLoanForm(null, (d && d.jenis) || S.ui.loanJenis || 'Utang'),
   editLoan: d => openLoanForm(d.id),
   delLoan: d => confirmBox({ title: 'Hapus pinjaman ini?', text: 'Data pinjaman akan dihapus permanen.', ok: 'Hapus', danger: true }, () => {
-    S.loans = S.loans.filter(x => x.pinjaman_id !== d.id); saveSnapshot(); renderAll(); toast('Pinjaman dihapus'); Outbox.push('deleteLoan', [d.id]);
+    S.loans = S.loans.filter(x => x.pinjaman_id !== d.id); if (S.loanPays) S.loanPays = S.loanPays.filter(x => x.pinjaman_id !== d.id); saveSnapshot(); renderAll(); toast('Pinjaman dihapus'); Outbox.push('deleteLoan', [d.id]);
   }),
   loanLunas: d => confirmBox({ title: 'Tandai pinjaman lunas?', text: 'Gunakan bila pinjaman dilunasi lebih cepat.', ok: 'Ya, lunas' }, () => {
     const l = S.loans.find(x => x.pinjaman_id === d.id);
@@ -1855,3 +1879,28 @@ function renderFinInfo() {
     <div class="page-head"><div><p class="eyebrow">Penjelasan tiap bagian</p><h1>Info Finansial <span class="h-ic" style="--c:#DCE8F6" aria-hidden="true"><i class="bi bi-info-circle"></i></span></h1></div></div>
     <div class="fin-info" style="max-width:760px">${FIN_INFO.map(([ic, c, t, d]) => `<div class="fi-row card"><span class="qa-ic" style="--c:${c}"><i class="bi ${ic}"></i></span><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>`;
 }
+
+/** Pindahkan pembayaran piutang lama (tersimpan ringkas di catatan "[b:...]") ke sheet Loan_Pay
+ *  begitu backend sudah mendukungnya (payload memuat loanPays). ID tetap → aman diulang. */
+function plMigrate_() {
+  if (!Array.isArray(S.loanPays) || !S.me) return;
+  let any = false;
+  S.loans.forEach(l => {
+    const arr = plCatGet(l); if (!arr.length) return;
+    arr.forEach((x, i) => {
+      const id = 'plm-' + l.pinjaman_id + '-' + i;
+      if (!S.loanPays.some(p => p.bayar_id === id)) {
+        const rec = { bayar_id: id, pinjaman_id: l.pinjaman_id, tanggal: x.tanggal, jumlah: x.nilai_tambah, catatan: '', dibuat_oleh: S.me.user_id, dibuat_pada: nowIso(), diubah_pada: nowIso() };
+        S.loanPays.push(rec);
+        Outbox.push('saveLoanPay', [{ bayar_id: id, pinjaman_id: l.pinjaman_id, tanggal: x.tanggal, jumlah: x.nilai_tambah, catatan: '' }]);
+      }
+    });
+    l.catatan = ('[piutang:bebas] ' + loanNote(l)).trim(); l.diubah_pada = nowIso();
+    Outbox.push('saveLoan', [l]); any = true;
+  });
+  if (any) saveSnapshot();
+}
+(function () {
+  const ap = applyPayload;
+  applyPayload = function (p) { if (p && p.loanPays !== undefined) { S.loanPays = p.loanPays; S.loans = p.loans || S.loans; plMigrate_(); } return ap(p); };
+})();
