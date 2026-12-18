@@ -1007,7 +1007,7 @@ function assetFromForm(f) {
     aset_id: f.aset_id.value, nama: f.nama.value.trim(), jenis: f.jenis.value, pemilik_id: f.pemilik_id.value,
     nominal: f.jenis.value === 'USD' ? parseUsd(f.nominal.value) : parseNum(f.nominal.value, true), kupon_persen: parseNum(f.kupon_persen.value), pajak_persen: parseNum(f.pajak_persen.value),
     tenor_bulan: parseInt(f.tenor_bulan.value, 10) || 0, tgl_mulai: f.tgl_mulai.value, tgl_kupon: parseInt(f.tgl_kupon.value, 10) || 1,
-    goal_tujuan_id: f.goal_tujuan_id.value, status: f.status.value, catatan: ((loanFormPi_(f) ? '[piutang] ' : '') + f.catatan.value.trim()).trim()
+    goal_tujuan_id: f.goal_tujuan_id.value, status: f.status.value, catatan: f.catatan.value.trim()
   };
 }
 const loanFormPi_ = f => !!(f.querySelector('[name=jenis]:checked') || {}).value && f.querySelector('[name=jenis]:checked').value === 'Piutang';
@@ -1069,7 +1069,7 @@ function loanFromForm(f) {
     pinjaman_id: f.pinjaman_id.value, nama: f.nama.value.trim(), pemberi: f.pemberi.value.trim() || (loanFormPi_(f) ? 'Perorangan' : 'Perusahaan'), pemilik_id: f.pemilik_id.value,
     pokok: parseNum(f.pokok.value, true), bunga_persen: parseNum(f.bunga_persen.value), metode: f.metode.value,
     tenor_bulan: parseInt(f.tenor_bulan.value, 10) || 0, cicilan: parseNum(f.cicilan.value, true),
-    tgl_mulai: f.tgl_mulai.value, tgl_potong: parseInt(f.tgl_potong.value, 10) || 1, status: f.status.value, catatan: f.catatan.value.trim()
+    tgl_mulai: f.tgl_mulai.value, tgl_potong: parseInt(f.tgl_potong.value, 10) || 1, status: f.status.value, catatan: ((loanFormPi_(f) ? '[piutang] ' : '') + f.catatan.value.trim()).trim()
   };
 }
 function loanPreview(f) {
