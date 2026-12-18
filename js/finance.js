@@ -108,8 +108,12 @@ function assetInfo(a) {
   return { n, k, left: n - k, net, maturity, next, posted, received: k * net, pct: k / n * 100, done: k >= n || a.status !== 'Aktif' };
 }
 // ── Utang / Piutang: penanda disimpan di awal catatan "[piutang]" (tanpa ubah backend) ──
-const isPiutang = l => /^\[piutang\]/i.test(String((l && l.catatan) || ''));
-const loanNote = l => String((l && l.catatan) || '').replace(/^\[piutang\]\s*/i, '');
+const isPiutang = l => /^\[piutang(:bebas)?\]/i.test(String((l && l.catatan) || ''));
+/** Piutang "cicilan tidak tentu": tanpa tenor; sisa = pokok − pembayaran yang dicatat masuk ke rekening */
+const isBebas = l => /^\[piutang:bebas\]/i.test(String((l && l.catatan) || ''));
+const loanNote = l => String((l && l.catatan) || '').replace(/^\[piutang(:bebas)?\]\s*/i, '');
+const PL_RE = n => new RegExp('^Terima piutang ' + String(n || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '( · |$)');
+const piutangBayar = l => { const re = PL_RE(l.nama); return S.logs.filter(x => re.test(String(x.catatan || '')) && Number(x.nilai_tambah) > 0).sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal))); };
 const utangList = () => S.loans.filter(l => !isPiutang(l));
 const piutangList = () => S.loans.filter(isPiutang);
 // ── Perhitungan pinjaman ──
@@ -121,6 +125,11 @@ function loanCalc(pokok, bunga, n, metode) {
   return Math.round(P / n);
 }
 function loanInfo(l) {
+  if (isBebas(l)) {
+    const pays = piutangBayar(l), paid = pays.reduce((t, x) => t + Number(x.nilai_tambah), 0), P = Number(l.pokok) || 0, sisa = Math.max(0, P - paid);
+    const done = l.status === 'Lunas' || (P > 0 && sisa <= 0);
+    return { bebas: true, pays, paid, n: pays.length, k: pays.length, left: 0, c: 0, sisaPokok: done ? 0 : sisa, sisaBayar: done ? 0 : sisa, pct: done ? 100 : P ? paid / P * 100 : 0, done, lunas: pays[0] ? pays[0].tanggal : '', next: null };
+  }
   const n = Math.max(1, Number(l.tenor_bulan) || 1), t = today();
   const c = Number(l.cicilan) || loanCalc(l.pokok, l.bunga_persen, n, l.metode);
   let k = 0;
@@ -811,6 +820,7 @@ Object.assign(Actions, {
 /** Detail pinjaman (gaya detail goal): cincin besar, kartu info, jadwal cicilan */
 function loanDetailHtml(l) {
   const i = loanInfo(l), t = today(), pi = isPiutang(l), J = LOAN_JENIS[pi ? 'Piutang' : 'Utang'];
+  if (i.bebas) return loanBebasDetailHtml(l, i, J);
   const sched = Array.from({ length: i.n }, (_, x) => ({ no: x + 1, tgl: addMonthsDay(l.tgl_mulai, x, l.tgl_potong) }));
   const all = S.ui.loanAll === l.pinjaman_id, from = all ? 0 : Math.max(0, i.k - 2), to = all ? i.n : Math.min(i.n, i.k + 6);
   const rows = sched.slice(from, to).map(r => { const paid = r.no <= i.k; return `<div class="ln-row ${paid ? 'paid' : ''}${!paid && r.no === i.k + 1 ? ' next' : ''}"><span class="ln-no">${paid ? '<i class="bi bi-check-lg"></i>' : r.no}</span><span class="ln-d">Cicilan ke-${r.no}<small>${fmtDate(r.tgl)}</small></span><b>${fmtShort(i.c, 'Rp')}</b></div>`; }).join('');
@@ -831,7 +841,56 @@ function loanDetailHtml(l) {
       ${i.n > to - from ? `<button class="ln-more" data-action="loanAll" data-id="${l.pinjaman_id}">${all ? 'Ringkas riwayat' : `Lihat semua ${i.n} cicilan`}</button>` : all ? `<button class="ln-more" data-action="loanAll" data-id="${l.pinjaman_id}">Ringkas riwayat</button>` : ''}</div>
   </section>`;
 }
+function loanBebasDetailHtml(l, i, J) {
+  const rows = i.pays.map(x => { const r = goalById(x.goal_id); return `<div class="ln-row paid"><span class="ln-no in"><i class="bi bi-arrow-down-left"></i></span><span class="ln-d">${fmtDate(x.tanggal)}<small>ke ${esc(r ? r.judul : 'rekening')}${String(x.catatan).includes(' · ') ? ' · ' + esc(String(x.catatan).split(' · ').slice(1).join(' · ')) : ''}</small></span><b class="text-success">+${fmtShort(x.nilai_tambah, 'Rp')}</b>${x.user_id === S.me.user_id ? `<button class="icon-btn sm ghost" data-action="deleteLog" data-id="${x.log_id}" aria-label="Hapus pembayaran"><i class="bi bi-trash3"></i></button>` : ''}</div>`; }).join('');
+  return `<section class="nkd ln-detail" style="--hc:${J.c};--hv:${J.v}" aria-label="Rincian piutang">
+    <div class="nkd-top"><button class="nkd-ib" data-action="loanClose" aria-label="Kembali"><i class="bi bi-arrow-left"></i></button>
+      <div class="nkd-tt"><b>Rincian piutang</b><span>${esc(l.pemberi)} · ${esc(ownerName(l.pemilik_id))}</span></div>
+      ${cardMenuBtn(`${!i.done ? `<button data-action="loanBayar" data-id="${l.pinjaman_id}"><i class="bi bi-plus-lg"></i> Catat pembayaran</button><button data-action="loanLunas" data-id="${l.pinjaman_id}"><i class="bi bi-check2-circle"></i> Tandai lunas</button>` : ''}<button data-action="editLoan" data-id="${l.pinjaman_id}"><i class="bi bi-pencil"></i> Edit</button><button class="danger" data-action="delLoan" data-id="${l.pinjaman_id}"><i class="bi bi-trash3"></i> Hapus</button>`, l.nama)}</div>
+    <div class="nkd-ringwrap"><div class="nkd-ring" style="--p:${Math.min(100, i.pct)}%"><div><b>${Math.round(i.pct)}<span class="ln-of">%</span></b><small>sudah diterima</small></div></div></div>
+    <div class="nkd-card">
+      <div class="nkd-chips"><span class="nkd-chip"><i class="bi bi-person"></i>${esc(l.pemberi)}</span><span class="nkd-chip"><i class="bi bi-shuffle"></i>Cicilan tidak tentu</span>${i.done ? '<span class="badge-s s-lunas">Lunas</span>' : '<span class="badge-s s-active">Berjalan</span>'}</div>
+      <h1>${esc(l.nama)}</h1>
+      <div class="nkd-kv"><div><small>Diterima</small><b>${fmtShort(i.paid, 'Rp')}</b></div><div><small>Pembayaran</small><b>${i.n}×</b></div><div><small>Terakhir</small><b>${i.lunas ? fmtDay(i.lunas) : '—'}</b></div></div>
+      <div class="nkd-val"><div><small>Sisa diterima</small><b>${fmtShort(i.sisaBayar, 'Rp')} <span>/ ${fmtShort(l.pokok, 'Rp')}</span></b></div>
+        ${!i.done ? `<button class="btn btn-dark btn-sm ln-bayar" data-action="loanBayar" data-id="${l.pinjaman_id}"><i class="bi bi-plus-lg"></i> Catat bayar</button>` : ''}</div>
+      <div class="ln-meta">Pokok ${fmtVal(l.pokok, 'Rp')} · dipinjam ${fmtDate(l.tgl_mulai)}${loanNote(l) ? ' · ' + esc(loanNote(l)) : ''}</div>
+    </div>
+    <div class="card mt-3 ln-sched"><h3>Riwayat pembayaran <span class="muted tiny">${i.n} kali</span></h3>${rows || '<p class="muted tiny mb-0">Belum ada pembayaran. Ketuk <b>Catat pembayaran</b> setiap kali menerima uang.</p>'}</div>
+  </section>`;
+}
+function openLoanBayar(id) {
+  const l = S.loans.find(x => x.pinjaman_id === id); if (!l) return;
+  const i = loanInfo(l), reks = rekList();
+  if (!reks.length) { toast('Buat rekening dulu — pembayaran piutang dicatat masuk ke rekening.', 'error'); return; }
+  const last = S.ui.plRek && reks.some(r => r.goal_id === S.ui.plRek) ? S.ui.plRek : reks[0].goal_id;
+  openSheet('Catat Pembayaran Piutang', `<form data-form="loanBayar" novalidate>
+    <input type="hidden" name="pinjaman_id" value="${esc(id)}">
+    <p class="muted tiny">${esc(l.nama)} · sisa ${fmtVal(i.sisaBayar, 'Rp')}</p>
+    <div class="grid-2">
+      <label class="field"><span>Jumlah diterima (Rp)</span><input name="jumlah" inputmode="numeric" data-money placeholder="${fmtN(Math.min(i.sisaBayar, 1000000))}" required><em class="field-err"></em></label>
+      <label class="field"><span>Tanggal</span><input type="date" name="tanggal" value="${today()}"></label>
+    </div>
+    <label class="field"><span>Masuk ke rekening</span><select name="goal_id">${reks.map(r => `<option value="${r.goal_id}" ${r.goal_id === last ? 'selected' : ''}>${esc(r.judul)}</option>`).join('')}</select></label>
+    <label class="field"><span>Catatan <small>(opsional)</small></span><input name="catatan" maxlength="120"></label>
+    <div class="sheet-foot"><button type="button" class="btn btn-soft" data-action="closeSheet">Batal</button><button class="btn btn-dark" type="submit">Simpan</button></div>
+  </form>`);
+}
+Object.assign(Forms, {
+  loanBayar: f => {
+    const l = S.loans.find(x => x.pinjaman_id === f.pinjaman_id.value), g = goalById(f.goal_id.value); if (!l || !g) return;
+    const n = parseNum(f.jumlah.value, true), fd = f.jumlah.closest('.field');
+    if (!(n > 0)) { fd.classList.add('invalid'); fd.querySelector('.field-err').textContent = 'Isi jumlah yang diterima.'; return; }
+    const t = f.tanggal.value || today(), cat = `Terima piutang ${l.nama}${f.catatan.value.trim() ? ' · ' + f.catatan.value.trim() : ''}`.slice(0, 300);
+    const log = { log_id: uid(), goal_id: g.goal_id, tanggal: t, user_id: S.me.user_id, nilai_tambah: n, catatan: cat, foto_url: '', dibuat_pada: nowIso() };
+    S.logs.push(log); g.nilai_saat_ini = Number(g.nilai_saat_ini) + n; syncStatusLocal(g); S.ui.plRek = g.goal_id;
+    const i = loanInfo(l); if (i.done && l.status !== 'Lunas') { l.status = 'Lunas'; l.diubah_pada = nowIso(); Outbox.push('saveLoan', [l]); }
+    saveSnapshot(); closeSheet(); renderAll(); toast(i.done ? 'Piutang lunas 🎉' : `+${fmtShort(n, 'Rp')} diterima · sisa ${fmtShort(i.sisaBayar, 'Rp')}`);
+    Outbox.push('addProgress', [{ log_id: log.log_id, goal_id: g.goal_id, nilai_tambah: n, catatan: cat, tanggal: t }, null]);
+  }
+});
 Object.assign(Actions, {
+  loanBayar: d => openLoanBayar(d.id),
   loanOpen: d => { Hist.onSub(); S.ui.loanOpen = d.id; renderFinance(); window.scrollTo(0, 0); },
   loanAll: d => { S.ui.loanAll = S.ui.loanAll === d.id ? null : d.id; const y = window.scrollY; renderFinance(); window.scrollTo(0, y); },
   loanClose: () => { if (Hist.backSub()) return; S.ui.loanOpen = null; renderFinance(); window.scrollTo(0, 0); }
@@ -946,15 +1005,16 @@ function finLoansHtml() {
         <div class="iv-id"><div class="iv-name">${esc(l.nama)}</div><div class="iv-pills"><span class="iv-pill">${esc(l.pemberi)}</span><span class="iv-pill"><i class="bi bi-person"></i> ${esc(ownerName(l.pemilik_id))}</span></div></div>
         <div class="iv-amt"><b>${fmtShort(l.pokok, 'Rp')}</b><small>pokok${Number(l.bunga_persen) ? ' · ' + fmtN(l.bunga_persen) + '%' : ''}</small></div>
       </div>
-      ${aktif ? `<div class="iv-next"><span class="iv-ring" style="--rp:${rp}%"><span>${i.k + 1}</span></span><div class="iv-nx"><small>${pi ? 'Cicilan masuk berikutnya' : 'Cicilan berikutnya'}</small><b>${fmtDay(i.next)} · ${sisaH ? sisaH + ' hari lagi' : 'hari ini'}</b></div><b class="iv-plus${pi ? '' : ' ln-minus'}">${pi ? '+' : '−'}${fmtShort(i.c, 'Rp')}</b></div>`
+      ${i.bebas ? `<div class="iv-next${i.done ? ' done' : ''}">${i.done ? '<i class="bi bi-check2-circle"></i>' : `<span class="iv-ring" style="--rp:${Math.round(i.pct)}%"><span>${Math.round(i.pct)}</span></span>`}<div class="iv-nx"><small>${i.done ? 'Lunas' : 'Sudah diterima'}</small><b>${fmtShort(i.paid, 'Rp')} · sisa ${fmtShort(i.sisaBayar, 'Rp')}</b></div>${i.done ? '' : `<button class="btn btn-dark btn-sm ln-bayar" data-action="loanBayar" data-id="${l.pinjaman_id}"><i class="bi bi-plus-lg"></i> Bayar</button>`}</div>`
+      : aktif ? `<div class="iv-next"><span class="iv-ring" style="--rp:${rp}%"><span>${i.k + 1}</span></span><div class="iv-nx"><small>${pi ? 'Cicilan masuk berikutnya' : 'Cicilan berikutnya'}</small><b>${fmtDay(i.next)} · ${sisaH ? sisaH + ' hari lagi' : 'hari ini'}</b></div><b class="iv-plus${pi ? '' : ' ln-minus'}">${pi ? '+' : '−'}${fmtShort(i.c, 'Rp')}</b></div>`
         : `<div class="iv-next done"><i class="bi bi-check2-circle"></i><div class="iv-nx"><b>Lunas</b><small>${i.n} cicilan ${pi ? 'diterima' : 'terbayar'}</small></div></div>`}
       <div class="iv-bar"><i style="width:${Math.min(100, i.pct)}%"></i></div>
-      <div class="iv-foot"><span>${i.k} dari ${i.n} cicilan</span><span>lunas ${MONTHS[+i.lunas.slice(5, 7) - 1]} ${i.lunas.slice(0, 4)}</span></div>
+      <div class="iv-foot">${i.bebas ? `<span>${i.n} pembayaran</span><span>${i.lunas ? 'terakhir ' + fmtDay(i.lunas) : 'dipinjam ' + fmtDay(l.tgl_mulai)}</span>` : `<span>${i.k} dari ${i.n} cicilan</span><span>lunas ${MONTHS[+i.lunas.slice(5, 7) - 1]} ${i.lunas.slice(0, 4)}</span>`}</div>
     </div>`;
   });
   const rowsL = `<div class="glist">${list.map(l => { const i = loanInfo(l); return finRow({ act: `data-action="loanOpen" data-id="${l.pinjaman_id}"`, ic: `<i class="bi ${J.ic}"></i>`, c: J.c, title: l.nama,
     badge: i.done ? '<span class="badge-s s-lunas" style="padding:2px 8px">Lunas</span>' : '<span class="badge-s s-active" style="padding:2px 8px">Berjalan</span>',
-    sub: `${esc(l.pemberi)} · ${fmtShort(i.c, 'Rp')}/bln · sisa ${fmtShort(i.sisaBayar, 'Rp')}`, pct: i.pct, right: i.k + '/' + i.n }); }).join('')}</div>`;
+    sub: `${esc(l.pemberi)} · ${i.bebas ? 'tidak tentu' : fmtShort(i.c, 'Rp') + '/bln'} · sisa ${fmtShort(i.sisaBayar, 'Rp')}`, pct: i.pct, right: i.bebas ? Math.round(i.pct) + '%' : i.k + '/' + i.n }); }).join('')}</div>`;
   const runL = list.filter(l => l.status !== 'Lunas' && !loanInfo(l).done);
   const head = `<div class="ln-jhead"><button class="inv-back" data-action="loanJenisTutup" aria-label="Kembali ke Utang & Piutang"><i class="bi bi-arrow-left"></i></button>
     <div class="inv-ht"><b>${jn}</b><span>${pi ? 'Sisa diterima' : 'Sisa cicilan'} ${fmtShort(runL.reduce((s, l) => s + loanInfo(l).sisaBayar, 0), 'Rp')} · ${fmtShort(runL.reduce((s, l) => s + loanInfo(l).c, 0), 'Rp')}/bln</span></div>
@@ -1043,28 +1103,34 @@ function openLoanForm(id, jenis) {
     <input type="hidden" name="pinjaman_id" value="${esc(l.pinjaman_id)}">
     <div class="field"><span>Jenis</span><div class="seg ln-seg" role="radiogroup">${['Utang', 'Piutang'].map(j => `<label><input type="radio" name="jenis" value="${j}" data-change="loanJenisForm" ${(j === 'Piutang') === pi ? 'checked' : ''}><span><i class="bi ${LOAN_JENIS[j].ic}"></i> ${j}</span></label>`).join('')}</div>
       <small class="muted ln-seg-hint">${pi ? 'Uang kita yang dipinjam orang lain — cicilannya kita terima.' : 'Pinjaman yang kita bayar, mis. pinjaman perusahaan.'}</small></div>
+    <div class="field ln-pola" ${pi ? '' : 'hidden'}><span>Cicilan</span><div class="seg ln-seg" role="radiogroup">${[['tetap', 'Tetap tiap bulan', 'bi-calendar-check'], ['bebas', 'Tidak tentu', 'bi-shuffle']].map(([v, t, ic]) => `<label><input type="radio" name="pola" value="${v}" data-change="loanPolaForm" ${(v === 'bebas') === isBebas(l) ? 'checked' : ''}><span><i class="bi ${ic}"></i> ${t}</span></label>`).join('')}</div>
+      <small class="muted ln-pola-hint">${isBebas(l) ? 'Tanpa tenor — catat tiap pembayaran yang masuk; sisa piutang dihitung otomatis.' : 'Jumlah & tanggal cicilan sama tiap bulan.'}</small></div>
     <div class="grid-2">
       <label class="field"><span class="ln-l-nama">${pi ? 'Nama piutang' : 'Nama pinjaman'}</span><input name="nama" maxlength="60" required value="${esc(l.nama)}" placeholder="${pi ? 'Pinjaman ke Budi' : 'Pinjaman Kantor'}"><em class="field-err"></em></label>
       <label class="field"><span class="ln-l-who">${pi ? 'Peminjam' : 'Pemberi pinjaman'}</span><input name="pemberi" maxlength="60" value="${esc(l.pemberi)}"></label>
       <label class="field"><span>Pokok pinjaman (Rp)</span><input name="pokok" inputmode="numeric" data-money data-input="loanCalc" value="${l.pokok ? fmtN(l.pokok) : ''}" placeholder="30.000.000"><em class="field-err"></em></label>
-      <label class="field"><span>Tenor (bulan)</span><input name="tenor_bulan" type="number" min="1" max="600" data-input="loanCalc" value="${esc(l.tenor_bulan)}"></label>
-      <label class="field"><span>Metode bunga</span><select name="metode" data-change="loanCalc">${LOAN_METODE.map(m => `<option ${l.metode === m ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
-      <label class="field"><span>Bunga per tahun (%)</span><input name="bunga_persen" inputmode="decimal" data-input="loanCalc" value="${esc(l.bunga_persen)}"></label>
-      <label class="field"><span>Potongan pertama</span><input type="date" name="tgl_mulai" data-change="loanCalc" value="${esc(l.tgl_mulai)}"></label>
-      <label class="field"><span>Dipotong tiap tanggal</span><input name="tgl_potong" type="number" min="1" max="31" data-input="loanCalc" value="${esc(l.tgl_potong)}"></label>
+      <label class="field ln-fix" ${isBebas(l) ? 'hidden' : ''}><span>Tenor (bulan)</span><input name="tenor_bulan" type="number" min="1" max="600" data-input="loanCalc" value="${esc(l.tenor_bulan)}"></label>
+      <label class="field ln-fix" ${isBebas(l) ? 'hidden' : ''}><span>Metode bunga</span><select name="metode" data-change="loanCalc">${LOAN_METODE.map(m => `<option ${l.metode === m ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
+      <label class="field ln-fix" ${isBebas(l) ? 'hidden' : ''}><span>Bunga per tahun (%)</span><input name="bunga_persen" inputmode="decimal" data-input="loanCalc" value="${esc(l.bunga_persen)}"></label>
+      <label class="field"><span class="ln-l-mulai">${isBebas(l) ? 'Tanggal dipinjam' : 'Potongan pertama'}</span><input type="date" name="tgl_mulai" data-change="loanCalc" value="${esc(l.tgl_mulai)}"></label>
+      <label class="field ln-fix" ${isBebas(l) ? 'hidden' : ''}><span>Dipotong tiap tanggal</span><input name="tgl_potong" type="number" min="1" max="31" data-input="loanCalc" value="${esc(l.tgl_potong)}"></label>
     </div>
-    <label class="field"><span>Cicilan per bulan (Rp) <small>(kosongkan = dihitung otomatis)</small></span><input name="cicilan" inputmode="numeric" data-money data-input="loanCalc" value="${l.cicilan ? fmtN(l.cicilan) : ''}"></label>
+    <label class="field ln-fix" ${isBebas(l) ? 'hidden' : ''}><span>Cicilan per bulan (Rp) <small>(kosongkan = dihitung otomatis)</small></span><input name="cicilan" inputmode="numeric" data-money data-input="loanCalc" value="${l.cicilan ? fmtN(l.cicilan) : ''}"></label>
     <div class="grid-2">
       <label class="field"><span>Atas nama</span><select name="pemilik_id">${ownerOptions(l.pemilik_id)}</select></label>
       ${id ? `<label class="field"><span>Status</span><select name="status">${['Berjalan', 'Lunas'].map(s => `<option ${l.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label>` : '<input type="hidden" name="status" value="Berjalan">'}
     </div>
     <label class="field"><span>Catatan <small>(opsional)</small></span><input name="catatan" maxlength="290" value="${esc(loanNote(l))}"></label>
-    <div class="card" style="box-shadow:none;background:var(--soft)"><p class="mb-0 tiny fw-bold" id="loanPreview"></p></div>
+    <div class="card ln-fix" style="box-shadow:none;background:var(--soft)" ${isBebas(l) ? 'hidden' : ''}><p class="mb-0 tiny fw-bold" id="loanPreview"></p></div>
     <div class="sheet-foot"><button type="button" class="btn btn-soft" data-action="closeSheet">Batal</button><button class="btn btn-dark" type="submit">Simpan</button></div>
   </form>`);
   loanPreview($('#sheet form'));
 }
 function loanFromForm(f) {
+  const bebas = loanFormPi_(f) && (f.querySelector('[name=pola]:checked') || {}).value === 'bebas';
+  if (bebas) { const tm = f.tgl_mulai.value || today(); return { pinjaman_id: f.pinjaman_id.value, nama: f.nama.value.trim(), pemberi: f.pemberi.value.trim() || 'Perorangan', pemilik_id: f.pemilik_id.value,
+    pokok: parseNum(f.pokok.value, true), bunga_persen: 0, metode: 'Tanpa bunga', tenor_bulan: 600, cicilan: 0, tgl_mulai: tm, tgl_potong: Number(tm.slice(8, 10)) || 1,
+    status: f.status.value, catatan: ('[piutang:bebas] ' + f.catatan.value.trim()).trim() }; }
   return {
     pinjaman_id: f.pinjaman_id.value, nama: f.nama.value.trim(), pemberi: f.pemberi.value.trim() || (loanFormPi_(f) ? 'Perorangan' : 'Perusahaan'), pemilik_id: f.pemilik_id.value,
     pokok: parseNum(f.pokok.value, true), bunga_persen: parseNum(f.bunga_persen.value), metode: f.metode.value,
@@ -1088,7 +1154,7 @@ function submitLoan(f) {
   if (!(l.pokok > 0)) ok = err('pokok', 'Isi pokok pinjaman.');
   if (!(l.tenor_bulan > 0) || !l.tgl_mulai) { toast('Tenor dan potongan pertama wajib diisi.', 'error'); ok = false; }
   if (!ok) return;
-  if (!l.cicilan) l.cicilan = loanCalc(l.pokok, l.bunga_persen, l.tenor_bulan, l.metode);
+  if (!l.cicilan && !isBebas(l)) l.cicilan = loanCalc(l.pokok, l.bunga_persen, l.tenor_bulan, l.metode);
   const ex = S.loans.find(x => x.pinjaman_id === l.pinjaman_id);
   if (ex) Object.assign(ex, l, { diubah_pada: nowIso() }); else S.loans.push(Object.assign({ dibuat_pada: nowIso(), diubah_pada: nowIso() }, l));
   saveSnapshot(); closeSheet(); S.ui.finTab = 'pinjaman'; S.ui.loanJenis = isPiutang(l) ? 'Piutang' : 'Utang'; navigateTo('finance', { noHistory: S.ui.page === 'finance' });
@@ -1226,8 +1292,17 @@ Object.assign(Actions, {
 const _navOrig = Actions.nav;
 Actions.nav = (d, el, e) => { if (d.fintab === 'tabungan') { S.ui.goalTab = 'semua'; navigateTo('goals'); return; } if (d.fintab) S.ui.finTab = d.fintab; _navOrig(d, el, e); };
 Object.assign(Changes, {
+  loanPolaForm: el => {
+    const f = el.form, b = el.value === 'bebas';
+    f.querySelectorAll('.ln-fix').forEach(x => { x.hidden = b; });
+    $('.ln-l-mulai', f).textContent = b ? 'Tanggal dipinjam' : 'Potongan pertama';
+    $('.ln-pola-hint', f).textContent = b ? 'Tanpa tenor — catat tiap pembayaran yang masuk; sisa piutang dihitung otomatis.' : 'Jumlah & tanggal cicilan sama tiap bulan.';
+    if (b && (!f.tgl_mulai.value || f.tgl_mulai.value > today())) f.tgl_mulai.value = today();
+  },
   loanJenisForm: el => {
     const f = el.form, pi = el.value === 'Piutang';
+    $('.ln-pola', f).hidden = !pi;
+    if (!pi) { const t = f.querySelector('[name=pola][value=tetap]'); t.checked = true; Changes.loanPolaForm(t); }
     $('.ln-l-nama', f).textContent = pi ? 'Nama piutang' : 'Nama pinjaman';
     $('.ln-l-who', f).textContent = pi ? 'Peminjam' : 'Pemberi pinjaman';
     $('.ln-seg-hint', f).textContent = pi ? 'Uang kita yang dipinjam orang lain — cicilannya kita terima.' : 'Pinjaman yang kita bayar, mis. pinjaman perusahaan.';

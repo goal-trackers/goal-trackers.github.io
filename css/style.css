@@ -3525,3 +3525,4 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .ln-seg { margin-top: 4px; }
 .ln-seg span { display: flex; align-items: center; justify-content: center; gap: 6px; }
 .ln-seg-hint { display: block; margin-top: 6px; font-size: 12px; }
+.ln-bayar { white-space: nowrap; flex: none; }
