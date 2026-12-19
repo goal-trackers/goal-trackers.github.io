@@ -5,7 +5,7 @@
 const PKAT_SET = {
   liburan: {
     'Transportasi': { e: '<i class="bi bi-airplane"></i>', c: '#D5F0F7' }, 'Penginapan': { e: '<i class="bi bi-building"></i>', c: '#E8D3F5' }, 'Makan & minum': { e: '<i class="bi bi-cup-hot"></i>', c: '#FFE1C7' },
-    'Tiket & wisata': { e: '<i class="bi bi-ticket-perforated"></i>', c: '#CFF2D6' }, 'Oleh-oleh': { e: '<i class="bi bi-gift"></i>', c: '#F8D3E3' }, 'Belanja': { e: '<i class="bi bi-bag"></i>', c: '#FBEBB5' }, 'Lainnya': { e: '<i class="bi bi-pin-angle"></i>', c: '#E6E8EE' }
+    'Tiket & wisata': { e: '<i class="bi bi-ticket-perforated"></i>', c: '#CFF2D6' }, 'Oleh-oleh': { e: '<i class="bi bi-gift"></i>', c: '#F8D3E3' }, 'Belanja': { e: '<i class="bi bi-bag"></i>', c: '#FBEBB5' }, 'Laundry': { e: '<i class="bi bi-basket"></i>', c: '#DCE8F6' }, 'Lainnya': { e: '<i class="bi bi-pin-angle"></i>', c: '#E6E8EE' }
   },
   pendidikan: {
     'Uang semester / SPP': { e: '<i class="bi bi-buildings"></i>', c: '#D5F0F7' }, 'Uang pangkal': { e: '<i class="bi bi-mortarboard"></i>', c: '#E8D3F5' }, 'Les / bimbel': { e: '<i class="bi bi-book"></i>', c: '#CFF2D6' },
