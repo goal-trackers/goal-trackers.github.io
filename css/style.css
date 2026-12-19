@@ -3529,3 +3529,5 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .ln-row.pl-row > b { margin-left: auto; color: #1DB45A !important; }
 .pl-acts { display: flex; align-items: center; justify-content: flex-end; gap: 0; flex: 0 0 60px; margin-right: -6px; }
 .pl-acts .icon-btn.sm { width: 30px; height: 30px; min-height: 0; font-size: 14px; }
+/* Lihat rincian pengeluaran: tanpa pil abu */
+.exp-toggle, .exp-toggle:hover, [data-theme="dark"] .exp-toggle { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 10px 0 !important; border-radius: 0 !important; }
